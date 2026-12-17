@@ -295,8 +295,8 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
-        // Samsung Home standardizes legacy bitmap icons at the final drawable-binding point. Adaptive/vector
-        // icons and sparse transparent glyphs are left unchanged.
+        // Normalize app icons at the final drawable-binding point. Adaptive icons are rebuilt from their
+        // background/foreground layers; legacy drawables are fitted to the same tray before the common mask.
         val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconViewImpl;")
         val iconBinder = iconView?.methods?.firstOrNull {
             it.name == "setCompoundDrawable" &&
