@@ -1,0 +1,54 @@
+name: Fetch linked Postimages image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch page and extract original image
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://postimg.cc/njL5Lf9H"
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "$url" --output postimg-page.html
+          python3 - <<'PY'
+          import html, re
+          from pathlib import Path
+          source = Path("postimg-page.html").read_text(errors="replace")
+          patterns = [
+              r'<meta[^>]+property=["\\']og:image["\\'][^>]+content=["\\']([^"\\']+)',
+              r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image["\\']',
+              r'<meta[^>]+name=["\\']twitter:image["\\'][^>]+content=["\\']([^"\\']+)',
+              r'<a[^>]+id=["\\']download["\\'][^>]+href=["\\']([^"\\']+)',
+          ]
+          found = None
+          for pattern in patterns:
+              match = re.search(pattern, source, re.I)
+              if match:
+                  found = html.unescape(match.group(1))
+                  break
+          if not found:
+              Path("extract-error.txt").write_text("Could not locate og:image/download URL. Page excerpt:\\n" + source[:20000])
+              raise SystemExit(2)
+          Path("image-url.txt").write_text(found)
+          print("IMAGE_URL=" + found)
+          PY
+          image_url="$(cat image-url.txt)"
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "$image_url" --output postimg-image
+          file postimg-image
+          sha256sum postimg-image
+          cp postimg-image "postimg-image.$(file -b --mime-type postimg-image | sed 's#image/##;s#jpeg#jpg#')"
+
+      - name: Upload page and image
+        uses: actions/upload-artifact@v4
+        with:
+          name: postimg-njL5Lf9H
+          path: |
+            postimg-page.html
+            image-url.txt
+            postimg-image.*
+            extract-error.txt
+          if-no-files-found: error
+          retention-days: 1
