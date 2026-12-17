@@ -116,6 +116,8 @@ final class Fallbacks {
                     return ((Context) receiver).registerReceiver((BroadcastReceiver) args[0], (IntentFilter) args[2],
                             (String) args[3], (Handler) args[4], flags);
                 }
+                case "Landroid/app/SearchManager;->semGetSearchablesInInsightSearch(Z)Ljava/util/List;":
+                    return Insight.searchables((android.app.SearchManager) receiver);
                 case "Landroid/content/Context;->semStartServiceAsUser(Landroid/content/Intent;Landroid/os/UserHandle;)Landroid/content/ComponentName;":
                     return ((Context) receiver).startService((Intent) args[0]);
                 case "Landroid/provider/Settings$System;->semGetIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I":
