@@ -228,8 +228,8 @@ public final class IconShape {
     }
 
     private static void drawAdaptive(Canvas canvas, AdaptiveIconDrawable icon, int size) {
-        Drawable background = cloneDrawable(icon.getBackground());
-        Drawable foreground = cloneDrawable(icon.getForeground());
+        Drawable background = icon.getBackground();
+        Drawable foreground = icon.getForeground();
         int inset = Math.round(size * 0.25f);
         Rect layerBounds = new Rect(-inset, -inset, size + inset, size + inset);
 
@@ -252,7 +252,7 @@ public final class IconShape {
         probe.eraseColor(Color.TRANSPARENT);
         Canvas probeCanvas = new Canvas(probe);
 
-        Drawable drawable = cloneDrawable(source);
+        Drawable drawable = source;
         Rect originalBounds = new Rect(drawable.getBounds());
         int intrinsicWidth = drawable.getIntrinsicWidth() > 0 ? drawable.getIntrinsicWidth() : ANALYSIS_SIZE;
         int intrinsicHeight = drawable.getIntrinsicHeight() > 0 ? drawable.getIntrinsicHeight() : ANALYSIS_SIZE;
@@ -321,12 +321,6 @@ public final class IconShape {
             }
         }
         return right < 0 ? new Rect() : new Rect(left, top, right + 1, bottom + 1);
-    }
-
-    private static Drawable cloneDrawable(Drawable source) {
-        if (source == null) return null;
-        Drawable.ConstantState state = source.getConstantState();
-        return state == null ? source : state.newDrawable().mutate();
     }
 
     private static void drawWithBounds(Canvas canvas, Drawable drawable, Rect bounds) {
