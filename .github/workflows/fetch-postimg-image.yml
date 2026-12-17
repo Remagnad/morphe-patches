@@ -17,23 +17,29 @@ jobs:
           url="https://postimg.cc/njL5Lf9H"
           curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "$url" --output postimg-page.html
           python3 - <<'PY'
-          import html, re
+          from html.parser import HTMLParser
           from pathlib import Path
+
+          class ImageLinkParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.image = None
+                  self.download = None
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "meta" and a.get("property", "").lower() == "og:image":
+                      self.image = a.get("content")
+                  if tag == "meta" and a.get("name", "").lower() == "twitter:image":
+                      self.image = self.image or a.get("content")
+                  if tag == "a" and a.get("id") == "download":
+                      self.download = a.get("href")
+
           source = Path("postimg-page.html").read_text(errors="replace")
-          patterns = [
-              r'<meta[^>]+property=["\\']og:image["\\'][^>]+content=["\\']([^"\\']+)',
-              r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image["\\']',
-              r'<meta[^>]+name=["\\']twitter:image["\\'][^>]+content=["\\']([^"\\']+)',
-              r'<a[^>]+id=["\\']download["\\'][^>]+href=["\\']([^"\\']+)',
-          ]
-          found = None
-          for pattern in patterns:
-              match = re.search(pattern, source, re.I)
-              if match:
-                  found = html.unescape(match.group(1))
-                  break
+          parser = ImageLinkParser()
+          parser.feed(source)
+          found = parser.image or parser.download
           if not found:
-              Path("extract-error.txt").write_text("Could not locate og:image/download URL. Page excerpt:\\n" + source[:20000])
+              Path("extract-error.txt").write_text("No og:image or download link found. Page excerpt:\\n" + source[:20000])
               raise SystemExit(2)
           Path("image-url.txt").write_text(found)
           print("IMAGE_URL=" + found)
