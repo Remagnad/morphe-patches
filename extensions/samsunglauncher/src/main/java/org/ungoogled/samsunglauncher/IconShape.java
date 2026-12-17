@@ -286,17 +286,17 @@ public final class IconShape {
 
             boolean square = Math.abs(content.width() - content.height()) <= 2;
             boolean round = square && cardinalFilled >= 3 && diagonalFilled <= 2;
+            if (round) {
+                drawCircularEdgeExtended(canvas, probe, content, size);
+                return;
+            }
+
             RectF target = new RectF();
             if (filled == SAMPLE_POINTS.length && square) {
                 target.set(0f, 0f, size, size);
             } else {
-                if (round) {
-                    canvas.drawColor(sampleCircularBackgroundColor(probe, content));
-                } else {
-                    canvas.drawColor(TRAY_COLOR);
-                }
-                float iconScale = round ? ROUND_ICON_SCALE : CONTAIN_SCALE;
-                float fit = size * iconScale / Math.max(content.width(), content.height());
+                canvas.drawColor(TRAY_COLOR);
+                float fit = size * CONTAIN_SCALE / Math.max(content.width(), content.height());
                 float targetWidth = content.width() * fit;
                 float targetHeight = content.height() * fit;
                 target.set((size - targetWidth) / 2f, (size - targetHeight) / 2f,
@@ -311,32 +311,120 @@ public final class IconShape {
         }
     }
 
-    private static int sampleCircularBackgroundColor(Bitmap bitmap, Rect content) {
-        int centerX = content.centerX();
-        int centerY = content.centerY();
-        float radius = Math.min(content.width(), content.height()) * 0.46f;
-        int red = 0;
-        int green = 0;
-        int blue = 0;
-        int samples = 0;
+    /**
+     * Extends each circular icon's own perimeter pixel radially into the squircle corners.
+     * This preserves multi-colour edges instead of replacing them with a single tray colour.
+     */
+    private static void drawCircularEdgeExtended(Canvas canvas, Bitmap source, Rect content, int size) {
+        int width = source.getWidth();
+        int height = source.getHeight();
+        int[] sourcePixels = new int[width * height];
+        source.getPixels(sourcePixels, 0, width, 0, 0, width, height);
 
-        for (int i = 0; i < 32; i++) {
-            double angle = (Math.PI * 2.0 * i) / 32.0;
-            int x = Math.round(centerX + (float) Math.cos(angle) * radius);
-            int y = Math.round(centerY + (float) Math.sin(angle) * radius);
-            x = Math.max(content.left, Math.min(content.right - 1, x));
-            y = Math.max(content.top, Math.min(content.bottom - 1, y));
-            int color = bitmap.getPixel(x, y);
-            if (Color.alpha(color) < 192) continue;
+        final int angleCount = 360;
+        float[] edgeRadii = new float[angleCount];
+        int[] edgeColors = new int[angleCount];
+        float centerX = content.exactCenterX();
+        float centerY = content.exactCenterY();
+        float maxRadius = (float) Math.hypot(
+                Math.max(centerX - content.left, content.right - 1 - centerX),
+                Math.max(centerY - content.top, content.bottom - 1 - centerY));
 
-            red += Color.red(color);
-            green += Color.green(color);
-            blue += Color.blue(color);
-            samples++;
+        for (int i = 0; i < angleCount; i++) {
+            double angle = Math.PI * 2.0 * i / angleCount;
+            float dx = (float) Math.cos(angle);
+            float dy = (float) Math.sin(angle);
+            float lastOpaqueRadius = -1f;
+
+            for (float radius = 0f; radius <= maxRadius; radius += 0.5f) {
+                int x = Math.round(centerX + dx * radius);
+                int y = Math.round(centerY + dy * radius);
+                if (x < content.left || x >= content.right || y < content.top || y >= content.bottom) {
+                    break;
+                }
+                int color = sourcePixels[y * width + x];
+                if (Color.alpha(color) >= 220) {
+                    lastOpaqueRadius = radius;
+                }
+            }
+
+            if (lastOpaqueRadius < 1f) {
+                lastOpaqueRadius = Math.min(content.width(), content.height()) * 0.46f;
+            }
+
+            float sampleRadius = Math.max(0f, lastOpaqueRadius - 0.75f);
+            int edgeColor = sampleBilinear(sourcePixels, width, height,
+                    centerX + dx * sampleRadius, centerY + dy * sampleRadius);
+            edgeRadii[i] = lastOpaqueRadius;
+            edgeColors[i] = Color.rgb(
+                    Color.red(edgeColor), Color.green(edgeColor), Color.blue(edgeColor));
         }
 
-        if (samples == 0) return TRAY_COLOR;
-        return Color.rgb(red / samples, green / samples, blue / samples);
+        Bitmap extended = Bitmap.createBitmap(ANALYSIS_SIZE, ANALYSIS_SIZE, Bitmap.Config.ARGB_8888);
+        int[] outputPixels = new int[ANALYSIS_SIZE * ANALYSIS_SIZE];
+        float targetRadius = ANALYSIS_SIZE * ROUND_ICON_SCALE * 0.5f;
+        float outputCenter = ANALYSIS_SIZE * 0.5f;
+
+        for (int y = 0; y < ANALYSIS_SIZE; y++) {
+            float dy = y + 0.5f - outputCenter;
+            for (int x = 0; x < ANALYSIS_SIZE; x++) {
+                float dx = x + 0.5f - outputCenter;
+                float radius = (float) Math.hypot(dx, dy);
+                double angle = Math.atan2(dy, dx);
+                if (angle < 0) angle += Math.PI * 2.0;
+                int angleIndex = ((int) Math.round(angle * angleCount / (Math.PI * 2.0))) % angleCount;
+
+                int color;
+                if (radius > targetRadius) {
+                    color = edgeColors[angleIndex];
+                } else {
+                    float sourceRadius = targetRadius <= 0f ? 0f
+                            : radius * edgeRadii[angleIndex] / targetRadius;
+                    double sourceAngle = angle;
+                    float sourceX = centerX + (float) Math.cos(sourceAngle) * sourceRadius;
+                    float sourceY = centerY + (float) Math.sin(sourceAngle) * sourceRadius;
+                    color = sampleBilinear(sourcePixels, width, height, sourceX, sourceY);
+                }
+                outputPixels[y * ANALYSIS_SIZE + x] = color;
+            }
+        }
+
+        extended.setPixels(outputPixels, 0, ANALYSIS_SIZE, 0, 0, ANALYSIS_SIZE, ANALYSIS_SIZE);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        canvas.drawBitmap(extended, null, new RectF(0f, 0f, size, size), paint);
+        extended.recycle();
+    }
+
+    private static int sampleBilinear(int[] pixels, int width, int height, float x, float y) {
+        float sampleX = Math.max(0f, Math.min(width - 1f, x));
+        float sampleY = Math.max(0f, Math.min(height - 1f, y));
+        int x0 = (int) sampleX;
+        int y0 = (int) sampleY;
+        int x1 = Math.min(width - 1, x0 + 1);
+        int y1 = Math.min(height - 1, y0 + 1);
+        float fx = sampleX - x0;
+        float fy = sampleY - y0;
+
+        int c00 = pixels[y0 * width + x0];
+        int c10 = pixels[y0 * width + x1];
+        int c01 = pixels[y1 * width + x0];
+        int c11 = pixels[y1 * width + x1];
+
+        int alpha = interpolateChannel(Color.alpha(c00), Color.alpha(c10),
+                Color.alpha(c01), Color.alpha(c11), fx, fy);
+        int red = interpolateChannel(Color.red(c00), Color.red(c10),
+                Color.red(c01), Color.red(c11), fx, fy);
+        int green = interpolateChannel(Color.green(c00), Color.green(c10),
+                Color.green(c01), Color.green(c11), fx, fy);
+        int blue = interpolateChannel(Color.blue(c00), Color.blue(c10),
+                Color.blue(c01), Color.blue(c11), fx, fy);
+        return Color.argb(alpha, red, green, blue);
+    }
+
+    private static int interpolateChannel(int c00, int c10, int c01, int c11, float fx, float fy) {
+        float top = c00 + (c10 - c00) * fx;
+        float bottom = c01 + (c11 - c01) * fx;
+        return Math.max(0, Math.min(255, Math.round(top + (bottom - top) * fy)));
     }
 
     private static Rect opaqueBounds(Bitmap bitmap) {
