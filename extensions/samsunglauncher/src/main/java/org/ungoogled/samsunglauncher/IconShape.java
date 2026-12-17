@@ -416,10 +416,15 @@ public final class IconShape {
     private static int interpolateColor(int from, int to, float amount) {
         float t = Math.max(0f, Math.min(1f, amount));
         return Color.argb(
-                interpolateChannel(Color.alpha(from), Color.alpha(to), 0, 0, t, 0f),
-                interpolateChannel(Color.red(from), Color.red(to), 0, 0, t, 0f),
-                interpolateChannel(Color.green(from), Color.green(to), 0, 0, t, 0f),
-                interpolateChannel(Color.blue(from), Color.blue(to), 0, 0, t, 0f));
+                lerpChannel(Color.alpha(from), Color.alpha(to), t),
+                lerpChannel(Color.red(from), Color.red(to), t),
+                lerpChannel(Color.green(from), Color.green(to), t),
+                lerpChannel(Color.blue(from), Color.blue(to), t));
+    }
+
+    private static int lerpChannel(int from, int to, float amount) {
+        return Math.max(0, Math.min(255,
+                Math.round(from + (to - from) * amount)));
     }
 
     private static int sampleBilinear(int[] pixels, int width, int height, float x, float y) {
