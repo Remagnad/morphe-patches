@@ -232,9 +232,8 @@ public final class IconShape {
         int inset = Math.round(size * 0.25f);
         Rect layerBounds = new Rect(-inset, -inset, size + inset, size + inset);
 
-        if (background == null) {
-            canvas.drawColor(Color.BLACK);
-        } else {
+        canvas.drawColor(Color.BLACK);
+        if (background != null) {
             drawWithBounds(canvas, background, layerBounds);
         }
         if (foreground != null) {
