@@ -27,7 +27,9 @@ public final class IconShape {
     private static final int TRAY_COLOR = 0xFFFEFEFE;
     private static final float CONTAIN_SCALE = 0.72f;
     private static final float ROUND_ICON_SCALE = 0.94f;
+    // Feather the original circular perimeter into the extended edge to avoid a visible seam.
     private static final float EDGE_BLEND_WIDTH = 5.5f;
+    // Sample slightly inside the antialiased perimeter instead of copying a dark fringe.
     private static final float EDGE_COLOR_INSET = 2.5f;
     private static final int[][] SAMPLE_POINTS = {
             {22, 22}, {96, 2}, {169, 22}, {189, 96},
