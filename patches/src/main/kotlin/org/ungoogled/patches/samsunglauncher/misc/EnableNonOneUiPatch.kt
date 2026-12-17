@@ -308,17 +308,19 @@ private val systemPrivilegesPatch = bytecodePatch(
             val staticMethod = configurableCheck.accessFlags and 0x8 != 0
             val contextRegister = if (staticMethod) "p0" else "p1"
             val idRegister = if (staticMethod) "p1" else "p2"
-            val implementation = configurableCheck.implementation
-                ?: throw PatchException("HoneyAppWidgetHost.isConfigurableWidget has no implementation")
-            implementation.registerCount = implementation.registerCount + 1
-            configurableCheck.addInstructions(
-                0,
+            val registers = (configurableCheck.implementation
+                ?: throw PatchException("HoneyAppWidgetHost.isConfigurableWidget has no implementation")).registerCount + 1
+            val guardedMethod = rebuilt(
+                configurableCheck,
+                registers,
                 """
                     invoke-static { $contextRegister, $idRegister }, $EXT/Widgets;->isConfigurableWidget(Landroid/content/Context;I)Z
                     move-result v0
                     return v0
                 """,
             )
+            widgetHost.methods.remove(configurableCheck)
+            widgetHost.methods.add(guardedMethod)
             log.info("guarded HoneyAppWidgetHost.isConfigurableWidget (static=$staticMethod)")
         } else {
             log.warning("HoneyAppWidgetHost.isConfigurableWidget was not found; widget null guard was not applied")
