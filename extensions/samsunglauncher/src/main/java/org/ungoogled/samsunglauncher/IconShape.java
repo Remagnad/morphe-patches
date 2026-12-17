@@ -26,6 +26,7 @@ public final class IconShape {
     private static final int ANALYSIS_SIZE = 192;
     private static final int TRAY_COLOR = 0xFFFEFEFE;
     private static final float CONTAIN_SCALE = 0.72f;
+    private static final float ROUND_ICON_SCALE = 0.94f;
     private static final int[][] SAMPLE_POINTS = {
             {22, 22}, {96, 2}, {169, 22}, {189, 96},
             {169, 169}, {96, 189}, {22, 169}, {2, 96}
@@ -268,21 +269,33 @@ public final class IconShape {
             if (content.isEmpty()) return;
 
             int filled = 0;
-            for (int[] point : SAMPLE_POINTS) {
+            int diagonalFilled = 0;
+            int cardinalFilled = 0;
+            for (int i = 0; i < SAMPLE_POINTS.length; i++) {
+                int[] point = SAMPLE_POINTS[i];
                 int x = content.left + point[0] * content.width() / ANALYSIS_SIZE;
                 int y = content.top + point[1] * content.height() / ANALYSIS_SIZE;
                 x = Math.max(0, Math.min(ANALYSIS_SIZE - 1, x));
                 y = Math.max(0, Math.min(ANALYSIS_SIZE - 1, y));
-                if (Color.alpha(probe.getPixel(x, y)) > 26) filled++;
+                if (Color.alpha(probe.getPixel(x, y)) > 26) {
+                    filled++;
+                    if ((i & 1) == 0) diagonalFilled++;
+                    else cardinalFilled++;
+                }
             }
 
             boolean square = Math.abs(content.width() - content.height()) <= 2;
+            boolean round = square && cardinalFilled >= 3 && diagonalFilled <= 2;
             RectF target = new RectF();
             if (filled == SAMPLE_POINTS.length && square) {
                 target.set(0f, 0f, size, size);
             } else {
-                canvas.drawColor(TRAY_COLOR);
-                float iconScale = filled == SAMPLE_POINTS.length ? 0.68f : CONTAIN_SCALE;
+                if (round) {
+                    canvas.drawColor(sampleCircularBackgroundColor(probe, content));
+                } else {
+                    canvas.drawColor(TRAY_COLOR);
+                }
+                float iconScale = round ? ROUND_ICON_SCALE : CONTAIN_SCALE;
                 float fit = size * iconScale / Math.max(content.width(), content.height());
                 float targetWidth = content.width() * fit;
                 float targetHeight = content.height() * fit;
@@ -296,6 +309,34 @@ public final class IconShape {
             drawable.setBounds(originalBounds);
             probe.recycle();
         }
+    }
+
+    private static int sampleCircularBackgroundColor(Bitmap bitmap, Rect content) {
+        int centerX = content.centerX();
+        int centerY = content.centerY();
+        float radius = Math.min(content.width(), content.height()) * 0.46f;
+        int red = 0;
+        int green = 0;
+        int blue = 0;
+        int samples = 0;
+
+        for (int i = 0; i < 32; i++) {
+            double angle = (Math.PI * 2.0 * i) / 32.0;
+            int x = Math.round(centerX + (float) Math.cos(angle) * radius);
+            int y = Math.round(centerY + (float) Math.sin(angle) * radius);
+            x = Math.max(content.left, Math.min(content.right - 1, x));
+            y = Math.max(content.top, Math.min(content.bottom - 1, y));
+            int color = bitmap.getPixel(x, y);
+            if (Color.alpha(color) < 192) continue;
+
+            red += Color.red(color);
+            green += Color.green(color);
+            blue += Color.blue(color);
+            samples++;
+        }
+
+        if (samples == 0) return TRAY_COLOR;
+        return Color.rgb(red / samples, green / samples, blue / samples);
     }
 
     private static Rect opaqueBounds(Bitmap bitmap) {
