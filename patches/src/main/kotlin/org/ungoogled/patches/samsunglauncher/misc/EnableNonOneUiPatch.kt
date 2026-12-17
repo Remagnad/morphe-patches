@@ -295,8 +295,8 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
-        // Samsung Home masks opaque legacy bitmap icons at the final drawable-binding point. Adaptive/vector
-        // icons and bitmaps that already have transparent corners keep their original appearance.
+        // Samsung Home standardizes legacy bitmap icons at the final drawable-binding point. Adaptive/vector
+        // icons and sparse transparent glyphs are left unchanged.
         val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconViewImpl;")
         val iconBinder = iconView?.methods?.firstOrNull {
             it.name == "setCompoundDrawable" &&
