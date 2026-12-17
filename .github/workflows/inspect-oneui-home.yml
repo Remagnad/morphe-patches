@@ -10,40 +10,39 @@ jobs:
   inspect-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Download original One UI Home APK
+      - name: Download original One UI Home APK and JADX
         shell: bash
         run: |
           set -euo pipefail
           url="https://github.com/Remagnad/morphe-patches/releases/download/ffff/com.sec.android.app.launcher_15.1.03.75-1510305075_minAPI33.arm64-v8a.nodpi._apkmirror.com.apk"
-          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "$url" --output OneUIHome-15.1.03.75.apk
-          echo "dcaa7168ec62b8a01ce3e9a1aedddb81d88c6e0a9c1ced0d7fc28bd2ee514c00  OneUIHome-15.1.03.75.apk" | sha256sum --check
-
-      - name: Download JADX
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 3 --retry-all-errors \
-            "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip" \
-            --output /tmp/jadx.zip
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "$url" --output OneUIHome.apk
+          echo "dcaa7168ec62b8a01ce3e9a1aedddb81d88c6e0a9c1ced0d7fc28bd2ee514c00  OneUIHome.apk" | sha256sum --check
+          curl --fail --location --retry 3 --retry-all-errors "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip" --output /tmp/jadx.zip
           mkdir -p /tmp/jadx
           unzip -q /tmp/jadx.zip -d /tmp/jadx
 
-      - name: Decompile launcher classes
+      - name: Decompile and collect icon host classes
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p decoded selected
-          /tmp/jadx/bin/jadx --no-res --show-bad-code -d decoded OneUIHome-15.1.03.75.apk
-          find decoded -type f -name '*IconViewImpl*.java' -print -exec cp --parents {} selected/ \;
-          if [ -z "$(find selected -type f -name '*.java' -print -quit)" ]; then
-            grep -R -n -E 'class IconViewImpl|setCompoundDrawable|class HoneyAppWidgetHost' decoded/sources > selected/search.txt || true
-          fi
-          find selected -type f -maxdepth 12 -print
+          set +e
+          /tmp/jadx/bin/jadx --no-res --show-bad-code -d decoded OneUIHome.apk > jadx.stdout.log 2>&1
+          jadx_status=$?
+          set -e
+          echo "JADX exit status: $jadx_status" > selected/decompile-status.txt
+          tail -n 80 jadx.stdout.log >> selected/decompile-status.txt || true
+          grep -R -n -E 'HoneyAppWidgetHost|IconViewImpl|IconView|setCompoundDrawable|setIconIntoPosition|setImageDrawable' decoded/sources/com/honeyspace/ui/common > selected/icon-search.txt || true
+          find decoded/sources/com/honeyspace/ui/common -type f -name '*.java' \
+            | grep -E '/(icon|widget|view)' \
+            | while read -r f; do cp --parents "$f" selected/; done
+          find selected -type f -print
+          cat selected/icon-search.txt || true
 
-      - name: Upload decompiled launcher classes
+      - name: Upload One UI Home icon host source
         uses: actions/upload-artifact@v4
         with:
-          name: oneui-home-15.1.03.75-iconview-source
+          name: oneui-home-15.1.03.75-icon-host-source
           path: selected/
           if-no-files-found: error
           retention-days: 1
