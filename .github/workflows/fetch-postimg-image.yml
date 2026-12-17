@@ -1,6 +1,9 @@
 name: Fetch linked Postimages image
 
 on:
+  push:
+    paths:
+      - ".github/workflows/fetch-postimg-image.yml"
   workflow_dispatch:
 
 jobs:
