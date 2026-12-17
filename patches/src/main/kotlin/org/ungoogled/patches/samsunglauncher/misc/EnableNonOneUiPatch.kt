@@ -295,29 +295,28 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
-        // Normalize app icons at the final drawable-binding point. Adaptive icons are rebuilt from their
-        // background/foreground layers; legacy drawables are fitted to the same tray before the common mask.
-        val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconViewImpl;")
+        // 15.1.03.75 uses IconView.setIconIntoPosition as the final app-icon binding point.
+        // Rebuild adaptive and legacy drawables with the same One UI squircle before TextView receives them.
+        val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconView;")
         val iconBinder = iconView?.methods?.firstOrNull {
-            it.name == "setCompoundDrawable" &&
+            it.name == "setIconIntoPosition" &&
                 it.returnType == "V" &&
                 it.parameterTypes.map { type -> type.toString() } == listOf("Landroid/graphics/drawable/Drawable;")
         }
         if (iconBinder != null) {
-            val isStatic = iconBinder.accessFlags and 0x8 != 0
-            val drawableRegister = if (isStatic) "p0" else "p1"
+            if (iconBinder.accessFlags and 0x8 != 0) {
+                throw PatchException("IconView.setIconIntoPosition unexpectedly became static")
+            }
             iconBinder.addInstructions(
                 0,
                 """
-                    invoke-static { $drawableRegister }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
-                    move-result-object $drawableRegister
+                    invoke-static { p1 }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+                    move-result-object p1
                 """,
             )
-            log.info("applied adaptive icon mask to IconViewImpl.setCompoundDrawable (static=$isStatic)")
-        } else if (oneUi61Build) {
-            throw PatchException("IconViewImpl.setCompoundDrawable(Drawable) not found; cannot apply the icon mask")
+            log.info("applied One UI squircle normalization to IconView.setIconIntoPosition(Drawable)")
         } else {
-            log.warning("IconViewImpl.setCompoundDrawable(Drawable) was not found; icon mask was not applied")
+            throw PatchException("IconView.setIconIntoPosition(Drawable) not found; cannot apply the icon shape")
         }
 
         // 15.1's widget host dereferences AppWidgetProviderInfo without checking whether the ID is bound.
