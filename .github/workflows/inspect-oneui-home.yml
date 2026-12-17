@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  fetch-apk:
+  inspect-apk:
     runs-on: ubuntu-latest
     steps:
       - name: Download original One UI Home APK
@@ -17,11 +17,33 @@ jobs:
           url="https://github.com/Remagnad/morphe-patches/releases/download/ffff/com.sec.android.app.launcher_15.1.03.75-1510305075_minAPI33.arm64-v8a.nodpi._apkmirror.com.apk"
           curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "$url" --output OneUIHome-15.1.03.75.apk
           echo "dcaa7168ec62b8a01ce3e9a1aedddb81d88c6e0a9c1ced0d7fc28bd2ee514c00  OneUIHome-15.1.03.75.apk" | sha256sum --check
-          unzip -t OneUIHome-15.1.03.75.apk | tail -n 2
-      - name: Upload original APK
+
+      - name: Download JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-all-errors \
+            "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip" \
+            --output /tmp/jadx.zip
+          mkdir -p /tmp/jadx
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+
+      - name: Decompile launcher classes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p decoded selected
+          /tmp/jadx/bin/jadx --no-res --show-bad-code -d decoded OneUIHome-15.1.03.75.apk
+          find decoded -type f -name '*IconViewImpl*.java' -print -exec cp --parents {} selected/ \;
+          if [ -z "$(find selected -type f -name '*.java' -print -quit)" ]; then
+            grep -R -n -E 'class IconViewImpl|setCompoundDrawable|class HoneyAppWidgetHost' decoded/sources > selected/search.txt || true
+          fi
+          find selected -type f -maxdepth 12 -print
+
+      - name: Upload decompiled launcher classes
         uses: actions/upload-artifact@v4
         with:
-          name: oneui-home-15.1.03.75-original
-          path: OneUIHome-15.1.03.75.apk
+          name: oneui-home-15.1.03.75-iconview-source
+          path: selected/
           if-no-files-found: error
           retention-days: 1
