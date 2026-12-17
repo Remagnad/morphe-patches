@@ -5,212 +5,139 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Outline;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.util.Log;
 
 /**
- * Gives legacy bitmap app icons the platform adaptive-icon silhouette.
- * Transparent circular or rounded-square icons receive a matching backing color so their outer shape is consistent.
+ * Renders app icons with the One UI squircle silhouette, regardless of the shape supplied by the ROM.
+ * Adaptive icons are composed from their layers; legacy icons use a tray and content-fit pass before masking.
  */
 public final class IconShape {
-    private static final WeakHashMap<Bitmap, Sample> SAMPLES = new WeakHashMap<>();
-    private static final int SAMPLE_SIZE = 40;
-    private static final float MIN_OPAQUE_COVERAGE = 0.58f;
+    private static final String TAG = "OneUiIconShape";
+    private static final int ANALYSIS_SIZE = 192;
+    private static final int TRAY_COLOR = 0xFFFEFEFE;
+    private static final float CONTAIN_SCALE = 0.72f;
+    private static final int[][] SAMPLE_POINTS = {
+            {22, 22}, {96, 2}, {169, 22}, {189, 96},
+            {169, 169}, {96, 189}, {22, 169}, {2, 96}
+    };
 
     private IconShape() {
     }
 
     public static Drawable normalize(Drawable source) {
-        if (!(source instanceof BitmapDrawable) || source instanceof Masked) {
-            return source;
-        }
-
-        Bitmap bitmap = ((BitmapDrawable) source).getBitmap();
-        if (bitmap == null || bitmap.isRecycled() || bitmap.getWidth() < 16 || bitmap.getHeight() < 16) {
-            return source;
-        }
-
-        int generation = bitmap.getGenerationId();
-        Sample sample;
-        synchronized (SAMPLES) {
-            sample = SAMPLES.get(bitmap);
-            if (sample == null || sample.generation != generation) {
-                sample = inspect(bitmap, generation);
-                SAMPLES.put(bitmap, sample);
-            }
-        }
-
-        return sample.applyMask ? new Masked(source, sample.backgroundColor) : source;
+        if (source == null || source instanceof Shaped) return source;
+        return new Shaped(source);
     }
 
-    private static Sample inspect(Bitmap bitmap, int generation) {
-        Bitmap readable = bitmap;
-        try {
-            if (bitmap.getConfig() == Bitmap.Config.HARDWARE) {
-                readable = bitmap.copy(Bitmap.Config.ARGB_8888, false);
-                if (readable == null) return new Sample(generation, false, Color.TRANSPARENT);
-            }
+    private static final class Shaped extends DrawableWrapper {
+        private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        private Bitmap rendered;
+        private int renderedWidth;
+        private int renderedHeight;
 
-            int width = readable.getWidth();
-            int height = readable.getHeight();
-            float ratio = width / (float) height;
-            if (ratio < 0.90f || ratio > 1.10f) {
-                return new Sample(generation, false, Color.TRANSPARENT);
-            }
-
-            boolean opaqueCorners = hasOpaqueCorners(readable, width, height);
-            Map<Integer, Integer> colors = new HashMap<>();
-            int opaquePixels = 0;
-
-            for (int y = 0; y < SAMPLE_SIZE; y++) {
-                int py = Math.min(height - 1, y * height / SAMPLE_SIZE);
-                for (int x = 0; x < SAMPLE_SIZE; x++) {
-                    int px = Math.min(width - 1, x * width / SAMPLE_SIZE);
-                    int color = readable.getPixel(px, py);
-                    if (Color.alpha(color) < 240) continue;
-
-                    opaquePixels++;
-                    int key = ((Color.red(color) >> 4) << 8)
-                            | ((Color.green(color) >> 4) << 4)
-                            | (Color.blue(color) >> 4);
-                    Integer count = colors.get(key);
-                    colors.put(key, count == null ? 1 : count + 1);
-                }
-            }
-
-            float coverage = opaquePixels / (float) (SAMPLE_SIZE * SAMPLE_SIZE);
-            if (!opaqueCorners && coverage < MIN_OPAQUE_COVERAGE) {
-                return new Sample(generation, false, Color.TRANSPARENT);
-            }
-
-            int backgroundColor = Color.TRANSPARENT;
-            if (!opaqueCorners) {
-                int mostCommon = 0;
-                int mostCommonCount = 0;
-                for (Map.Entry<Integer, Integer> entry : colors.entrySet()) {
-                    if (entry.getValue() > mostCommonCount) {
-                        mostCommon = entry.getKey();
-                        mostCommonCount = entry.getValue();
-                    }
-                }
-                backgroundColor = Color.rgb(
-                        ((mostCommon >> 8) & 0xF) * 17,
-                        ((mostCommon >> 4) & 0xF) * 17,
-                        (mostCommon & 0xF) * 17);
-            }
-
-            return new Sample(generation, true, backgroundColor);
-        } catch (Throwable ignored) {
-            return new Sample(generation, false, Color.TRANSPARENT);
-        } finally {
-            if (readable != bitmap && readable != null) readable.recycle();
-        }
-    }
-
-    private static boolean hasOpaqueCorners(Bitmap bitmap, int width, int height) {
-        for (float fraction : new float[]{0.02f, 0.04f}) {
-            int x = Math.max(0, (int) (width * fraction));
-            int y = Math.max(0, (int) (height * fraction));
-            if (!isOpaque(bitmap.getPixel(x, y))
-                    || !isOpaque(bitmap.getPixel(width - 1 - x, y))
-                    || !isOpaque(bitmap.getPixel(x, height - 1 - y))
-                    || !isOpaque(bitmap.getPixel(width - 1 - x, height - 1 - y))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    private static boolean isOpaque(int color) {
-        return Color.alpha(color) >= 240;
-    }
-
-    private static final class Sample {
-        final int generation;
-        final boolean applyMask;
-        final int backgroundColor;
-
-        Sample(int generation, boolean applyMask, int backgroundColor) {
-            this.generation = generation;
-            this.applyMask = applyMask;
-            this.backgroundColor = backgroundColor;
-        }
-    }
-
-    private static final class Masked extends DrawableWrapper {
-        private final AdaptiveIconDrawable mask = new AdaptiveIconDrawable(
-                new ColorDrawable(Color.BLACK),
-                new ColorDrawable(Color.TRANSPARENT));
-        private final ColorDrawable background;
-
-        Masked(Drawable source, int backgroundColor) {
-            this(source, backgroundColor, new Rect(source.getBounds()));
-        }
-
-        private Masked(Drawable source, int backgroundColor, Rect originalBounds) {
+        Shaped(Drawable source) {
             super(source);
-            background = backgroundColor == Color.TRANSPARENT ? null : new ColorDrawable(backgroundColor);
-            setBounds(originalBounds);
         }
 
         @Override
         protected void onBoundsChange(Rect bounds) {
             super.onBoundsChange(bounds);
-            mask.setBounds(bounds);
-            if (background != null) background.setBounds(bounds);
+            clearCache();
+        }
+
+        @Override
+        public void invalidateDrawable(Drawable who) {
+            clearCache();
+            invalidateSelf();
         }
 
         @Override
         public void draw(Canvas canvas) {
-            int save = canvas.save();
-            try {
-                canvas.clipPath(mask.getIconMask());
-                if (background != null) background.draw(canvas);
-                super.draw(canvas);
-            } finally {
-                canvas.restoreToCount(save);
+            Rect bounds = getBounds();
+            int width = bounds.width();
+            int height = bounds.height();
+            if (width <= 0 || height <= 0) return;
+
+            if (rendered == null || renderedWidth != width || renderedHeight != height) {
+                clearCache();
+                try {
+                    rendered = render(getDrawable(), width, height);
+                    renderedWidth = width;
+                    renderedHeight = height;
+                } catch (Throwable error) {
+                    Log.w(TAG, "Icon normalization failed; drawing the original icon", error);
+                    getDrawable().draw(canvas);
+                    return;
+                }
+            }
+
+            if (rendered != null && !rendered.isRecycled()) {
+                canvas.drawBitmap(rendered, null, bounds, bitmapPaint);
+            } else {
+                getDrawable().draw(canvas);
             }
         }
 
         @Override
         public void setAlpha(int alpha) {
             super.setAlpha(alpha);
-            if (background != null) background.setAlpha(alpha);
+            clearCache();
         }
 
         @Override
-        public void setColorFilter(android.graphics.ColorFilter filter) {
-            super.setColorFilter(filter);
-            if (background != null) background.setColorFilter(filter);
+        public void setColorFilter(ColorFilter colorFilter) {
+            super.setColorFilter(colorFilter);
+            clearCache();
         }
 
         @Override
-        public void setTint(int color) {
-            super.setTint(color);
-            if (background != null) background.setTint(color);
+        public void setTint(int tintColor) {
+            super.setTint(tintColor);
+            clearCache();
         }
 
         @Override
         public void setTintList(ColorStateList tint) {
             super.setTintList(tint);
-            if (background != null) background.setTintList(tint);
+            clearCache();
         }
 
         @Override
         public void setTintMode(PorterDuff.Mode tintMode) {
             super.setTintMode(tintMode);
-            if (background != null) background.setTintMode(tintMode);
+            clearCache();
+        }
+
+        @Override
+        protected boolean onStateChange(int[] state) {
+            boolean changed = super.onStateChange(state);
+            if (changed) clearCache();
+            return changed;
+        }
+
+        @Override
+        protected boolean onLevelChange(int level) {
+            boolean changed = super.onLevelChange(level);
+            if (changed) clearCache();
+            return changed;
+        }
+
+        @Override
+        public boolean setVisible(boolean visible, boolean restart) {
+            boolean changed = super.setVisible(visible, restart);
+            if (changed) clearCache();
+            return changed;
         }
 
         @Override
@@ -219,39 +146,216 @@ public final class IconShape {
         }
 
         @Override
-        public void getOutline(Outline outline) {
-            mask.getOutline(outline);
+        public void getOutline(android.graphics.Outline outline) {
+            Rect bounds = getBounds();
+            int size = Math.min(bounds.width(), bounds.height());
+            if (size <= 0) return;
+            Path mask = maskPath(size);
+            mask.offset(bounds.left + (bounds.width() - size) / 2f,
+                    bounds.top + (bounds.height() - size) / 2f);
+            outline.setConvexPath(mask);
         }
 
         @Override
         public ConstantState getConstantState() {
             ConstantState inner = getDrawable().getConstantState();
-            return inner == null ? null : new MaskState(inner, background == null ? Color.TRANSPARENT : background.getColor());
+            return inner == null ? null : new ShapedState(inner);
+        }
+
+        private void clearCache() {
+            if (rendered != null) {
+                rendered.recycle();
+                rendered = null;
+            }
+            renderedWidth = 0;
+            renderedHeight = 0;
+        }
+
+        @Override
+        protected void finalize() throws Throwable {
+            clearCache();
+            super.finalize();
         }
     }
 
-    private static final class MaskState extends Drawable.ConstantState {
+    private static final class ShapedState extends Drawable.ConstantState {
         private final Drawable.ConstantState inner;
-        private final int backgroundColor;
 
-        MaskState(Drawable.ConstantState inner, int backgroundColor) {
+        ShapedState(Drawable.ConstantState inner) {
             this.inner = inner;
-            this.backgroundColor = backgroundColor;
         }
 
         @Override
         public Drawable newDrawable() {
-            return new Masked(inner.newDrawable(), backgroundColor);
+            return new Shaped(inner.newDrawable());
         }
 
         @Override
         public Drawable newDrawable(Resources resources) {
-            return new Masked(inner.newDrawable(resources), backgroundColor);
+            return new Shaped(inner.newDrawable(resources));
         }
 
         @Override
         public int getChangingConfigurations() {
             return inner.getChangingConfigurations();
         }
+    }
+
+    private static Bitmap render(Drawable source, int width, int height) {
+        int size = Math.min(width, height);
+        Bitmap output = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        output.eraseColor(Color.TRANSPARENT);
+
+        Bitmap layers = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        layers.eraseColor(Color.TRANSPARENT);
+        Canvas layerCanvas = new Canvas(layers);
+
+        if (source instanceof AdaptiveIconDrawable) {
+            drawAdaptive(layerCanvas, (AdaptiveIconDrawable) source, size);
+        } else {
+            drawLegacy(layerCanvas, source, size);
+        }
+
+        Canvas outputCanvas = new Canvas(output);
+        int save = outputCanvas.save();
+        outputCanvas.translate((width - size) / 2f, (height - size) / 2f);
+        outputCanvas.clipPath(maskPath(size));
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        outputCanvas.drawBitmap(layers, 0f, 0f, paint);
+        outputCanvas.restoreToCount(save);
+        layers.recycle();
+        return output;
+    }
+
+    private static void drawAdaptive(Canvas canvas, AdaptiveIconDrawable icon, int size) {
+        Drawable background = cloneDrawable(icon.getBackground());
+        Drawable foreground = cloneDrawable(icon.getForeground());
+        int inset = Math.round(size * 0.25f);
+        Rect layerBounds = new Rect(-inset, -inset, size + inset, size + inset);
+
+        if (background == null) {
+            canvas.drawColor(Color.BLACK);
+        } else {
+            drawWithBounds(canvas, background, layerBounds);
+        }
+        if (foreground != null) {
+            drawWithBounds(canvas, foreground, layerBounds);
+        }
+    }
+
+    /**
+     * Legacy icons are trimmed to their visible content. Full-bleed square artwork fills the mask; other artwork
+     * sits on the standard One UI tray, scaled and centered so circles and irregular logos share the same outline.
+     */
+    private static void drawLegacy(Canvas canvas, Drawable source, int size) {
+        Bitmap probe = Bitmap.createBitmap(ANALYSIS_SIZE, ANALYSIS_SIZE, Bitmap.Config.ARGB_8888);
+        probe.eraseColor(Color.TRANSPARENT);
+        Canvas probeCanvas = new Canvas(probe);
+
+        Drawable drawable = cloneDrawable(source);
+        Rect originalBounds = new Rect(drawable.getBounds());
+        int intrinsicWidth = drawable.getIntrinsicWidth() > 0 ? drawable.getIntrinsicWidth() : ANALYSIS_SIZE;
+        int intrinsicHeight = drawable.getIntrinsicHeight() > 0 ? drawable.getIntrinsicHeight() : ANALYSIS_SIZE;
+        float scale = ANALYSIS_SIZE / (float) Math.max(intrinsicWidth, intrinsicHeight);
+        int drawnWidth = Math.max(1, Math.round(intrinsicWidth * scale));
+        int drawnHeight = Math.max(1, Math.round(intrinsicHeight * scale));
+        int left = (ANALYSIS_SIZE - drawnWidth) / 2;
+        int top = (ANALYSIS_SIZE - drawnHeight) / 2;
+
+        try {
+            drawable.setBounds(left, top, left + drawnWidth, top + drawnHeight);
+            drawable.draw(probeCanvas);
+
+            Rect content = opaqueBounds(probe);
+            if (content.isEmpty()) return;
+
+            int filled = 0;
+            for (int[] point : SAMPLE_POINTS) {
+                int x = content.left + point[0] * content.width() / ANALYSIS_SIZE;
+                int y = content.top + point[1] * content.height() / ANALYSIS_SIZE;
+                x = Math.max(0, Math.min(ANALYSIS_SIZE - 1, x));
+                y = Math.max(0, Math.min(ANALYSIS_SIZE - 1, y));
+                if (Color.alpha(probe.getPixel(x, y)) > 26) filled++;
+            }
+
+            boolean square = Math.abs(content.width() - content.height()) <= 2;
+            RectF target = new RectF();
+            if (filled == SAMPLE_POINTS.length && square) {
+                target.set(0f, 0f, size, size);
+            } else {
+                canvas.drawColor(TRAY_COLOR);
+                float iconScale = filled == SAMPLE_POINTS.length ? 0.68f : CONTAIN_SCALE;
+                float fit = size * iconScale / Math.max(content.width(), content.height());
+                float targetWidth = content.width() * fit;
+                float targetHeight = content.height() * fit;
+                target.set((size - targetWidth) / 2f, (size - targetHeight) / 2f,
+                        (size + targetWidth) / 2f, (size + targetHeight) / 2f);
+            }
+
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            canvas.drawBitmap(probe, content, target, paint);
+        } finally {
+            drawable.setBounds(originalBounds);
+            probe.recycle();
+        }
+    }
+
+    private static Rect opaqueBounds(Bitmap bitmap) {
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        int[] pixels = new int[width * height];
+        bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
+
+        int left = width;
+        int top = height;
+        int right = -1;
+        int bottom = -1;
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                if ((pixels[y * width + x] >>> 24) > 26) {
+                    if (x < left) left = x;
+                    if (x > right) right = x;
+                    if (y < top) top = y;
+                    if (y > bottom) bottom = y;
+                }
+            }
+        }
+        return right < 0 ? new Rect() : new Rect(left, top, right + 1, bottom + 1);
+    }
+
+    private static Drawable cloneDrawable(Drawable source) {
+        if (source == null) return null;
+        Drawable.ConstantState state = source.getConstantState();
+        return state == null ? source : state.newDrawable().mutate();
+    }
+
+    private static void drawWithBounds(Canvas canvas, Drawable drawable, Rect bounds) {
+        Rect original = new Rect(drawable.getBounds());
+        try {
+            drawable.setBounds(bounds);
+            drawable.draw(canvas);
+        } finally {
+            drawable.setBounds(original);
+        }
+    }
+
+    /** The One UI squircle path used by the One UI 8/8.5 icon pipeline. */
+    private static Path maskPath(float size) {
+        Path path = new Path();
+        path.moveTo(size * 0.99f, size * 0.50f);
+        path.cubicTo(size * 0.99f, size * 0.06935f,
+                size * 0.77063f, size * 0.01f,
+                size * 0.50f, size * 0.01f);
+        path.cubicTo(size * 0.22935f, size * 0.01f,
+                size * 0.01f, size * 0.06935f,
+                size * 0.01f, size * 0.50f);
+        path.cubicTo(size * 0.01f, size * 0.93063f,
+                size * 0.22935f, size * 0.99f,
+                size * 0.50f, size * 0.99f);
+        path.cubicTo(size * 0.77063f, size * 0.99f,
+                size * 0.99f, size * 0.93063f,
+                size * 0.99f, size * 0.50f);
+        path.close();
+        return path;
     }
 }
