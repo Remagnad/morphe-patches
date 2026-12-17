@@ -13,7 +13,6 @@ import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.AdaptiveIconDrawable;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.util.Log;
@@ -333,7 +332,7 @@ public final class IconShape {
         }
     }
 
-    /** The One UI squircle path used by the One UI 8/8.5 icon pipeline. */
+    /** The reconstructed One UI squircle path. */
     private static Path maskPath(float size) {
         Path path = new Path();
         path.moveTo(size * 0.99f, size * 0.50f);
