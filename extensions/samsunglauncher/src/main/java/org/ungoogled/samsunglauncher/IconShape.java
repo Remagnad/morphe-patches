@@ -27,6 +27,8 @@ public final class IconShape {
     private static final int TRAY_COLOR = 0xFFFEFEFE;
     private static final float CONTAIN_SCALE = 0.72f;
     private static final float ROUND_ICON_SCALE = 0.94f;
+    private static final float EDGE_BLEND_WIDTH = 5.5f;
+    private static final float EDGE_COLOR_INSET = 2.5f;
     private static final int[][] SAMPLE_POINTS = {
             {22, 22}, {96, 2}, {169, 22}, {189, 96},
             {169, 169}, {96, 189}, {22, 169}, {2, 96}
@@ -352,7 +354,7 @@ public final class IconShape {
                 lastOpaqueRadius = Math.min(content.width(), content.height()) * 0.46f;
             }
 
-            float sampleRadius = Math.max(0f, lastOpaqueRadius - 0.75f);
+            float sampleRadius = Math.max(0f, lastOpaqueRadius - EDGE_COLOR_INSET);
             int edgeColor = sampleBilinear(sourcePixels, width, height,
                     centerX + dx * sampleRadius, centerY + dy * sampleRadius);
             edgeRadii[i] = lastOpaqueRadius;
@@ -372,18 +374,28 @@ public final class IconShape {
                 float radius = (float) Math.hypot(dx, dy);
                 double angle = Math.atan2(dy, dx);
                 if (angle < 0) angle += Math.PI * 2.0;
-                int angleIndex = ((int) Math.round(angle * angleCount / (Math.PI * 2.0))) % angleCount;
+                float anglePosition = (float) (angle * angleCount / (Math.PI * 2.0));
+                int angleIndex = ((int) Math.floor(anglePosition)) % angleCount;
+                int nextAngleIndex = (angleIndex + 1) % angleCount;
+                float angleFraction = anglePosition - (float) Math.floor(anglePosition);
+                float edgeRadius = edgeRadii[angleIndex]
+                        + (edgeRadii[nextAngleIndex] - edgeRadii[angleIndex]) * angleFraction;
+                int edgeColor = interpolateColor(
+                        edgeColors[angleIndex], edgeColors[nextAngleIndex], angleFraction);
 
                 int color;
-                if (radius > targetRadius) {
-                    color = edgeColors[angleIndex];
+                if (radius >= targetRadius) {
+                    color = edgeColor;
                 } else {
                     float sourceRadius = targetRadius <= 0f ? 0f
-                            : radius * edgeRadii[angleIndex] / targetRadius;
-                    double sourceAngle = angle;
-                    float sourceX = centerX + (float) Math.cos(sourceAngle) * sourceRadius;
-                    float sourceY = centerY + (float) Math.sin(sourceAngle) * sourceRadius;
-                    color = sampleBilinear(sourcePixels, width, height, sourceX, sourceY);
+                            : radius * edgeRadius / targetRadius;
+                    float sourceX = centerX + (float) Math.cos(angle) * sourceRadius;
+                    float sourceY = centerY + (float) Math.sin(angle) * sourceRadius;
+                    int sourceColor = sampleBilinear(sourcePixels, width, height, sourceX, sourceY);
+
+                    float blendStart = targetRadius - EDGE_BLEND_WIDTH;
+                    float blend = smoothStep(blendStart, targetRadius, radius);
+                    color = interpolateColor(sourceColor, edgeColor, blend);
                 }
                 outputPixels[y * ANALYSIS_SIZE + x] = color;
             }
@@ -393,6 +405,21 @@ public final class IconShape {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         canvas.drawBitmap(extended, null, new RectF(0f, 0f, size, size), paint);
         extended.recycle();
+    }
+
+    private static float smoothStep(float start, float end, float value) {
+        if (end <= start) return value < end ? 0f : 1f;
+        float t = Math.max(0f, Math.min(1f, (value - start) / (end - start)));
+        return t * t * (3f - 2f * t);
+    }
+
+    private static int interpolateColor(int from, int to, float amount) {
+        float t = Math.max(0f, Math.min(1f, amount));
+        return Color.argb(
+                interpolateChannel(Color.alpha(from), Color.alpha(to), 0, 0, t, 0f),
+                interpolateChannel(Color.red(from), Color.red(to), 0, 0, t, 0f),
+                interpolateChannel(Color.green(from), Color.green(to), 0, 0, t, 0f),
+                interpolateChannel(Color.blue(from), Color.blue(to), 0, 0, t, 0f));
     }
 
     private static int sampleBilinear(int[] pixels, int width, int height, float x, float y) {
