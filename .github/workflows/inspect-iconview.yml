@@ -1,0 +1,39 @@
+name: Inspect One UI Home IconView
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-iconview.yml"
+  workflow_dispatch:
+
+jobs:
+  inspect-iconview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK and JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/Remagnad/morphe-patches/releases/download/ffff/com.sec.android.app.launcher_15.1.03.75-1510305075_minAPI33.arm64-v8a.nodpi._apkmirror.com.apk"
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "$url" --output OneUIHome.apk
+          echo "dcaa7168ec62b8a01ce3e9a1aedddb81d88c6e0a9c1ced0d7fc28bd2ee514c00  OneUIHome.apk" | sha256sum --check
+          curl --fail --location --retry 3 --retry-all-errors "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip" --output /tmp/jadx.zip
+          mkdir -p /tmp/jadx
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+
+      - name: Decompile only IconViewImpl
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p selected
+          /tmp/jadx/bin/jadx --no-res --show-bad-code --single-class com.honeyspace.ui.common.iconview.IconViewImpl -d selected OneUIHome.apk
+          find selected -type f -name '*.java' -print
+          grep -R -n -E 'setCompoundDrawable|setIconIntoPosition|setIcon\(' selected || true
+
+      - name: Upload decompiled class
+        uses: actions/upload-artifact@v4
+        with:
+          name: oneui-home-iconview-15.1.03.75
+          path: selected/
+          if-no-files-found: error
+          retention-days: 1
