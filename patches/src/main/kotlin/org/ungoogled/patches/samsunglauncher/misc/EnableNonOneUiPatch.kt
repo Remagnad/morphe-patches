@@ -294,6 +294,36 @@ private val systemPrivilegesPatch = bytecodePatch(
         val services = redirectSystemServices("$EXT/Services;")
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
+
+        // 15.1's widget host dereferences AppWidgetProviderInfo without checking whether the ID is bound.
+        // Android returns null for an unbound or inaccessible ID; treat it as a non-configurable widget instead
+        // of crashing the launcher, and log the ID so the binding path can be diagnosed.
+        val widgetHost = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHost;")
+        val configurableCheck = widgetHost?.methods?.firstOrNull {
+            it.name == "isConfigurableWidget" &&
+                it.returnType == "Z" &&
+                it.parameterTypes.map { type -> type.toString() } == listOf("Landroid/content/Context;", "I")
+        }
+        if (configurableCheck != null) {
+            val staticMethod = configurableCheck.accessFlags and 0x8 != 0
+            val contextRegister = if (staticMethod) "p0" else "p1"
+            val idRegister = if (staticMethod) "p1" else "p2"
+            val implementation = configurableCheck.implementation
+                ?: throw PatchException("HoneyAppWidgetHost.isConfigurableWidget has no implementation")
+            implementation.registerCount = implementation.registerCount + 1
+            configurableCheck.addInstructions(
+                0,
+                """
+                    invoke-static { $contextRegister, $idRegister }, $EXT/Widgets;->isConfigurableWidget(Landroid/content/Context;I)Z
+                    move-result v0
+                    return v0
+                """,
+            )
+            log.info("guarded HoneyAppWidgetHost.isConfigurableWidget (static=$staticMethod)")
+        } else {
+            log.warning("HoneyAppWidgetHost.isConfigurableWidget was not found; widget null guard was not applied")
+        }
+
         val windows = redirectCalls(WINDOW_CALLS)
         val wallpapers = redirectCalls(WALLPAPER_CALLS)
         val reflection = redirectCalls(REFLECTION_CALLS)
