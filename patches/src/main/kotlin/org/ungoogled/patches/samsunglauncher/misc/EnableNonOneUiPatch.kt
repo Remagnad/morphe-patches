@@ -295,6 +295,31 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
+        // Samsung Home masks opaque legacy bitmap icons at the final drawable-binding point. Adaptive/vector
+        // icons and bitmaps that already have transparent corners keep their original appearance.
+        val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconViewImpl;")
+        val iconBinder = iconView?.methods?.firstOrNull {
+            it.name == "setCompoundDrawable" &&
+                it.returnType == "V" &&
+                it.parameterTypes.map { type -> type.toString() } == listOf("Landroid/graphics/drawable/Drawable;")
+        }
+        if (iconBinder != null) {
+            val isStatic = iconBinder.accessFlags and 0x8 != 0
+            val drawableRegister = if (isStatic) "p0" else "p1"
+            iconBinder.addInstructions(
+                0,
+                """
+                    invoke-static { $drawableRegister }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+                    move-result-object $drawableRegister
+                """,
+            )
+            log.info("applied adaptive icon mask to IconViewImpl.setCompoundDrawable (static=$isStatic)")
+        } else if (oneUi61Build) {
+            throw PatchException("IconViewImpl.setCompoundDrawable(Drawable) not found; cannot apply the icon mask")
+        } else {
+            log.warning("IconViewImpl.setCompoundDrawable(Drawable) was not found; icon mask was not applied")
+        }
+
         // 15.1's widget host dereferences AppWidgetProviderInfo without checking whether the ID is bound.
         // Android returns null for an unbound or inaccessible ID; treat it as a non-configurable widget instead
         // of crashing the launcher, and log the ID so the binding path can be diagnosed.
