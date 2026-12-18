@@ -69,7 +69,7 @@ public final class IconShape {
                     renderedHeight = height;
                 } catch (Throwable error) {
                     Log.w(TAG, "Could not cache the shaped icon; using a clipped source draw", error);
-                    drawClippedSource(canvas, bounds);
+                    drawClippedSource(canvas, getDrawable(), bounds);
                     return;
                 }
             }
@@ -77,7 +77,7 @@ public final class IconShape {
             if (rendered != null && !rendered.isRecycled()) {
                 canvas.drawBitmap(rendered, null, bounds, bitmapPaint);
             } else {
-                drawClippedSource(canvas, bounds);
+                drawClippedSource(canvas, getDrawable(), bounds);
             }
         }
 
@@ -207,14 +207,14 @@ public final class IconShape {
         return output;
     }
 
-    private static void drawClippedSource(Canvas canvas, Rect bounds) {
+    private static void drawClippedSource(Canvas canvas, Drawable source, Rect bounds) {
         int size = Math.min(bounds.width(), bounds.height());
         if (size <= 0) return;
         int save = canvas.save();
         canvas.translate(bounds.left + (bounds.width() - size) / 2f,
                 bounds.top + (bounds.height() - size) / 2f);
         canvas.clipPath(maskPath(size));
-        drawSquareSource(canvas, null, size);
+        drawSquareSource(canvas, source, size);
         canvas.restoreToCount(save);
     }
 
