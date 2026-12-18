@@ -26,7 +26,7 @@ public final class IconShape {
     private static final int EDGE_ANGLE_COUNT = 360;
     private static final int EDGE_ALPHA_THRESHOLD = 220;
     private static final float MIN_CORNER_EXTENSION = 2f;
-    private static final float MAX_CARDINAL_EXTENSION = 3.5f;
+    private static final float MAX_CARDINAL_EXTENSION = 6f;
     private static final float EDGE_BLEND_WIDTH = 3f;
     private static final float EDGE_COLOR_INSET = 1.5f;
 
