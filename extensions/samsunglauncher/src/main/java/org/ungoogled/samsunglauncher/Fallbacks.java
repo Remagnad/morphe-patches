@@ -108,15 +108,6 @@ final class Fallbacks {
         return null;
     }
 
-    private static int iconDensity(int requestedDensity) {
-        if (requestedDensity > 0) return requestedDensity;
-        Context context = App.context();
-        int density = context == null
-                ? android.content.res.Resources.getSystem().getDisplayMetrics().densityDpi
-                : context.getResources().getDisplayMetrics().densityDpi;
-        return density > 0 ? density : android.util.DisplayMetrics.DENSITY_DEFAULT;
-    }
-
     private static Drawable activityIcon(
             PackageManager packageManager, ComponentName component, int requestedDensity)
             throws PackageManager.NameNotFoundException {
