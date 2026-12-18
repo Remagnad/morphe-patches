@@ -295,36 +295,28 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
-        // Normalize at the final view-binding point, including bitmap icons refreshed after package changes.
-        var iconHooksApplied = 0
-        val iconTargets = listOf(
-            "Lcom/honeyspace/ui/common/iconview/IconView;" to setOf("setIconIntoPosition"),
-            "Lcom/honeyspace/ui/common/iconview/IconViewImpl;" to setOf("setCompoundDrawable"),
-        )
-        for ((descriptor, methodNames) in iconTargets) {
-            val iconClass = mutableClassDefByOrNull(descriptor) ?: continue
-            val iconMethods = iconClass.methods.filter { method ->
-                method.name in methodNames &&
-                    method.returnType == "V" &&
-                    method.parameterTypes.map { type -> type.toString() } ==
-                        listOf("Landroid/graphics/drawable/Drawable;")
-            }
-            for (iconMethod in iconMethods) {
-                val isStatic = iconMethod.accessFlags and 0x8 != 0
-                val drawableRegister = if (isStatic) "p0" else "p1"
-                iconMethod.addInstructions(
-                    0,
-                    """
-                        invoke-static { $drawableRegister }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
-                        move-result-object $drawableRegister
-                    """,
-                )
-                iconHooksApplied++
-                log.info("applied One UI icon normalization to $descriptor.${iconMethod.name}")
-            }
+        // 15.1.03.75 uses IconView.setIconIntoPosition as the final app-icon binding point.
+        // Rebuild adaptive and legacy drawables with the same One UI squircle before TextView receives them.
+        val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconView;")
+        val iconBinder = iconView?.methods?.firstOrNull {
+            it.name == "setIconIntoPosition" &&
+                it.returnType == "V" &&
+                it.parameterTypes.map { type -> type.toString() } == listOf("Landroid/graphics/drawable/Drawable;")
         }
-        if (iconHooksApplied == 0) {
-            throw PatchException("No One UI app-icon binding method was found; cannot apply the icon shape")
+        if (iconBinder != null) {
+            if (iconBinder.accessFlags and 0x8 != 0) {
+                throw PatchException("IconView.setIconIntoPosition unexpectedly became static")
+            }
+            iconBinder.addInstructions(
+                0,
+                """
+                    invoke-static { p1 }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+                    move-result-object p1
+                """,
+            )
+            log.info("applied One UI squircle normalization to IconView.setIconIntoPosition(Drawable)")
+        } else {
+            throw PatchException("IconView.setIconIntoPosition(Drawable) not found; cannot apply the icon shape")
         }
 
         // 15.1's widget host dereferences AppWidgetProviderInfo without checking whether the ID is bound.

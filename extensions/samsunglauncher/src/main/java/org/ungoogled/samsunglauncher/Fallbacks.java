@@ -93,15 +93,15 @@ final class Fallbacks {
                 case "Landroid/os/UserManager;->semGetUsers()Ljava/util/List;":
                     return new ArrayList<>();
                 case "Landroid/content/pm/LauncherActivityInfo;->semGetBadgedIconForIconTray(I)Landroid/graphics/drawable/Drawable;":
-                    return IconShape.normalize(((LauncherActivityInfo) receiver).getBadgedIcon((Integer) args[0]));
+                    return ((LauncherActivityInfo) receiver).getBadgedIcon((Integer) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetActivityIconForIconTray(Landroid/content/ComponentName;I)Landroid/graphics/drawable/Drawable;":
-                    return IconShape.normalize(((PackageManager) receiver).getActivityIcon((ComponentName) args[0]));
+                    return ((PackageManager) receiver).getActivityIcon((ComponentName) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;":
-                    return IconShape.normalize(((PackageManager) receiver).getApplicationIcon((ApplicationInfo) args[0]));
+                    return ((PackageManager) receiver).getApplicationIcon((ApplicationInfo) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;":
-                    return IconShape.normalize(((PackageManager) receiver).getApplicationIcon((String) args[0]));
+                    return ((PackageManager) receiver).getApplicationIcon((String) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetDrawableForIconTray(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;":
-                    return IconShape.normalize((Drawable) args[0]);
+                    return (Drawable) args[0];
                 case "Landroid/content/pm/PackageManager;->semGetPackageInfoAsUser(Ljava/lang/String;II)Landroid/content/pm/PackageInfo;":
                     return ((PackageManager) receiver).getPackageInfo((String) args[0], (Integer) args[1]);
                 case "Landroid/content/pm/PackageManager;->semQueryIntentActivitiesAsUser(Landroid/content/Intent;II)Ljava/util/List;":
