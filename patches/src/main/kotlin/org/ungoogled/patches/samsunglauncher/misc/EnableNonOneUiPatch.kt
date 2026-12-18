@@ -295,30 +295,6 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
-        // 15.1.03.75 uses IconView.setIconIntoPosition as the final app-icon binding point.
-        // Rebuild adaptive and legacy drawables with the same One UI squircle before TextView receives them.
-        val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconView;")
-        val iconBinder = iconView?.methods?.firstOrNull {
-            it.name == "setIconIntoPosition" &&
-                it.returnType == "V" &&
-                it.parameterTypes.map { type -> type.toString() } == listOf("Landroid/graphics/drawable/Drawable;")
-        }
-        if (iconBinder != null) {
-            if (iconBinder.accessFlags and 0x8 != 0) {
-                throw PatchException("IconView.setIconIntoPosition unexpectedly became static")
-            }
-            iconBinder.addInstructions(
-                0,
-                """
-                    invoke-static { p1 }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
-                    move-result-object p1
-                """,
-            )
-            log.info("applied One UI squircle normalization to IconView.setIconIntoPosition(Drawable)")
-        } else {
-            throw PatchException("IconView.setIconIntoPosition(Drawable) not found; cannot apply the icon shape")
-        }
-
         // 15.1's widget host dereferences AppWidgetProviderInfo without checking whether the ID is bound.
         // Android returns null for an unbound or inaccessible ID; treat it as a non-configurable widget instead
         // of crashing the launcher, and log the ID so the binding path can be diagnosed.

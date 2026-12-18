@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.LauncherActivityInfo;
+import android.content.pm.LauncherApps;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.os.Binder;
@@ -21,6 +22,7 @@ import android.os.UserHandle;
 import android.os.VibrationEffect;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * One UI members One UI Home needs a real answer for off One UI, from Android's own public calls: app icons ("icon
@@ -66,6 +68,54 @@ final class Fallbacks {
         return new android.util.Size(bounds.width(), bounds.height());
     }
 
+    /**
+     * Resolve icons through LauncherActivityInfo at density 0. MIUI-compatible ROMs can use
+     * that path to return theme-provided icons; it also avoids selecting a launcher-specific round icon.
+     */
+    private static LauncherActivityInfo findLauncherActivity(
+            ComponentName component, String packageName, UserHandle user) {
+        Context context = App.context();
+        LauncherApps launcherApps = context == null ? null : context.getSystemService(LauncherApps.class);
+        if (launcherApps == null) return null;
+
+        try {
+            if (component != null) {
+                Intent intent = new Intent(Intent.ACTION_MAIN)
+                        .addCategory(Intent.CATEGORY_LAUNCHER)
+                        .setComponent(component);
+                LauncherActivityInfo activity = launcherApps.resolveActivity(intent, user);
+                if (activity != null) return activity;
+            }
+
+            if (packageName != null) {
+                List<LauncherActivityInfo> activities = launcherApps.getActivityList(packageName, user);
+                if (activities != null && !activities.isEmpty()) return activities.get(0);
+            }
+        } catch (RuntimeException error) {
+            android.util.Log.w("OneUiIcons", "Could not resolve launcher icon for " + packageName, error);
+        }
+        return null;
+    }
+
+    private static Drawable activityIcon(PackageManager packageManager, ComponentName component)
+            throws PackageManager.NameNotFoundException {
+        LauncherActivityInfo activity = findLauncherActivity(component, null, Process.myUserHandle());
+        Drawable icon = activity == null
+                ? packageManager.getActivityIcon(component)
+                : activity.getBadgedIcon(0);
+        return IconShape.normalize(icon);
+    }
+
+    private static Drawable applicationIcon(PackageManager packageManager, ApplicationInfo applicationInfo) {
+        UserHandle user = UserHandle.getUserHandleForUid(applicationInfo.uid);
+        LauncherActivityInfo activity = findLauncherActivity(
+                null, applicationInfo.packageName, user);
+        Drawable icon = activity == null
+                ? applicationInfo.loadUnbadgedIcon(packageManager)
+                : activity.getBadgedIcon(0);
+        return IconShape.normalize(icon);
+    }
+
     static Object call(Object receiver, String key, Object[] args) {
         try {
             switch (key) {
@@ -93,15 +143,16 @@ final class Fallbacks {
                 case "Landroid/os/UserManager;->semGetUsers()Ljava/util/List;":
                     return new ArrayList<>();
                 case "Landroid/content/pm/LauncherActivityInfo;->semGetBadgedIconForIconTray(I)Landroid/graphics/drawable/Drawable;":
-                    return ((LauncherActivityInfo) receiver).getBadgedIcon((Integer) args[0]);
+                    return IconShape.normalize(((LauncherActivityInfo) receiver).getBadgedIcon(0));
                 case "Landroid/content/pm/PackageManager;->semGetActivityIconForIconTray(Landroid/content/ComponentName;I)Landroid/graphics/drawable/Drawable;":
-                    return ((PackageManager) receiver).getActivityIcon((ComponentName) args[0]);
+                    return activityIcon((PackageManager) receiver, (ComponentName) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;":
-                    return ((PackageManager) receiver).getApplicationIcon((ApplicationInfo) args[0]);
+                    return applicationIcon((PackageManager) receiver, (ApplicationInfo) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;":
-                    return ((PackageManager) receiver).getApplicationIcon((String) args[0]);
+                    return applicationIcon((PackageManager) receiver,
+                            ((PackageManager) receiver).getApplicationInfo((String) args[0], 0));
                 case "Landroid/content/pm/PackageManager;->semGetDrawableForIconTray(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;":
-                    return (Drawable) args[0];
+                    return IconShape.normalize((Drawable) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetPackageInfoAsUser(Ljava/lang/String;II)Landroid/content/pm/PackageInfo;":
                     return ((PackageManager) receiver).getPackageInfo((String) args[0], (Integer) args[1]);
                 case "Landroid/content/pm/PackageManager;->semQueryIntentActivitiesAsUser(Landroid/content/Intent;II)Ljava/util/List;":

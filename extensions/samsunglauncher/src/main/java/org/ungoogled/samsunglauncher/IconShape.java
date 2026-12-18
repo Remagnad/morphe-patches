@@ -11,30 +11,18 @@ import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.util.Log;
 
-/**
- * Renders app icons with the One UI squircle silhouette, regardless of the shape supplied by the ROM.
- * Adaptive icons are composed from their layers; legacy icons use a tray and content-fit pass before masking.
- */
+/** Draws the source icon artwork through the One UI squircle without synthesizing missing pixels. */
 public final class IconShape {
     private static final String TAG = "OneUiIconShape";
-    private static final int ANALYSIS_SIZE = 192;
-    private static final int TRAY_COLOR = 0xFFFEFEFE;
-    private static final float CONTAIN_SCALE = 0.72f;
-    private static final float ROUND_ICON_SCALE = 0.94f;
-    // Feather the original circular perimeter into the extended edge to avoid a visible seam.
-    private static final float EDGE_BLEND_WIDTH = 5.5f;
-    // Sample slightly inside the antialiased perimeter instead of copying a dark fringe.
-    private static final float EDGE_COLOR_INSET = 2.5f;
-    private static final int[][] SAMPLE_POINTS = {
-            {22, 22}, {96, 2}, {169, 22}, {189, 96},
-            {169, 169}, {96, 189}, {22, 169}, {2, 96}
-    };
+
+    // Adaptive icon layers use an outer 18dp region for masking and motion effects.
+    // Expanding each 72dp viewport by 25% on every side restores the original 108dp layer canvas.
+    private static final float ADAPTIVE_LAYER_INSET = 0.25f;
 
     private IconShape() {
     }
@@ -80,8 +68,8 @@ public final class IconShape {
                     renderedWidth = width;
                     renderedHeight = height;
                 } catch (Throwable error) {
-                    Log.w(TAG, "Icon normalization failed; drawing the original icon", error);
-                    getDrawable().draw(canvas);
+                    Log.w(TAG, "Could not cache the shaped icon; using a clipped source draw", error);
+                    drawClippedSource(canvas, bounds);
                     return;
                 }
             }
@@ -89,7 +77,7 @@ public final class IconShape {
             if (rendered != null && !rendered.isRecycled()) {
                 canvas.drawBitmap(rendered, null, bounds, bitmapPaint);
             } else {
-                getDrawable().draw(canvas);
+                drawClippedSource(canvas, bounds);
             }
         }
 
@@ -210,281 +198,43 @@ public final class IconShape {
         Bitmap output = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         output.eraseColor(Color.TRANSPARENT);
 
-        Bitmap layers = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-        layers.eraseColor(Color.TRANSPARENT);
-        Canvas layerCanvas = new Canvas(layers);
-
-        if (source instanceof AdaptiveIconDrawable) {
-            drawAdaptive(layerCanvas, (AdaptiveIconDrawable) source, size);
-        } else {
-            drawLegacy(layerCanvas, source, size);
-        }
-
-        Canvas outputCanvas = new Canvas(output);
-        int save = outputCanvas.save();
-        outputCanvas.translate((width - size) / 2f, (height - size) / 2f);
-        outputCanvas.clipPath(maskPath(size));
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-        outputCanvas.drawBitmap(layers, 0f, 0f, paint);
-        outputCanvas.restoreToCount(save);
-        layers.recycle();
+        Canvas canvas = new Canvas(output);
+        int save = canvas.save();
+        canvas.translate((width - size) / 2f, (height - size) / 2f);
+        canvas.clipPath(maskPath(size));
+        drawSquareSource(canvas, source, size);
+        canvas.restoreToCount(save);
         return output;
     }
 
-    private static void drawAdaptive(Canvas canvas, AdaptiveIconDrawable icon, int size) {
-        Drawable background = icon.getBackground();
-        Drawable foreground = icon.getForeground();
-        int inset = Math.round(size * 0.25f);
-        Rect layerBounds = new Rect(-inset, -inset, size + inset, size + inset);
-
-        canvas.drawColor(Color.BLACK);
-        if (background != null) {
-            drawWithBounds(canvas, background, layerBounds);
-        }
-        if (foreground != null) {
-            drawWithBounds(canvas, foreground, layerBounds);
-        }
+    private static void drawClippedSource(Canvas canvas, Rect bounds) {
+        int size = Math.min(bounds.width(), bounds.height());
+        if (size <= 0) return;
+        int save = canvas.save();
+        canvas.translate(bounds.left + (bounds.width() - size) / 2f,
+                bounds.top + (bounds.height() - size) / 2f);
+        canvas.clipPath(maskPath(size));
+        drawSquareSource(canvas, null, size);
+        canvas.restoreToCount(save);
     }
 
-    /**
-     * Legacy icons are trimmed to their visible content. Full-bleed square artwork fills the mask; other artwork
-     * sits on the standard One UI tray, scaled and centered so circles and irregular logos share the same outline.
-     */
-    private static void drawLegacy(Canvas canvas, Drawable source, int size) {
-        Bitmap probe = Bitmap.createBitmap(ANALYSIS_SIZE, ANALYSIS_SIZE, Bitmap.Config.ARGB_8888);
-        probe.eraseColor(Color.TRANSPARENT);
-        Canvas probeCanvas = new Canvas(probe);
+    private static void drawSquareSource(Canvas canvas, Drawable source, int size) {
+        if (source == null) return;
 
-        Drawable drawable = source;
-        Rect originalBounds = new Rect(drawable.getBounds());
-        int intrinsicWidth = drawable.getIntrinsicWidth() > 0 ? drawable.getIntrinsicWidth() : ANALYSIS_SIZE;
-        int intrinsicHeight = drawable.getIntrinsicHeight() > 0 ? drawable.getIntrinsicHeight() : ANALYSIS_SIZE;
-        float scale = ANALYSIS_SIZE / (float) Math.max(intrinsicWidth, intrinsicHeight);
-        int drawnWidth = Math.max(1, Math.round(intrinsicWidth * scale));
-        int drawnHeight = Math.max(1, Math.round(intrinsicHeight * scale));
-        int left = (ANALYSIS_SIZE - drawnWidth) / 2;
-        int top = (ANALYSIS_SIZE - drawnHeight) / 2;
-
-        try {
-            drawable.setBounds(left, top, left + drawnWidth, top + drawnHeight);
-            drawable.draw(probeCanvas);
-
-            Rect content = opaqueBounds(probe);
-            if (content.isEmpty()) return;
-
-            int filled = 0;
-            int diagonalFilled = 0;
-            int cardinalFilled = 0;
-            for (int i = 0; i < SAMPLE_POINTS.length; i++) {
-                int[] point = SAMPLE_POINTS[i];
-                int x = content.left + point[0] * content.width() / ANALYSIS_SIZE;
-                int y = content.top + point[1] * content.height() / ANALYSIS_SIZE;
-                x = Math.max(0, Math.min(ANALYSIS_SIZE - 1, x));
-                y = Math.max(0, Math.min(ANALYSIS_SIZE - 1, y));
-                if (Color.alpha(probe.getPixel(x, y)) > 26) {
-                    filled++;
-                    if ((i & 1) == 0) diagonalFilled++;
-                    else cardinalFilled++;
-                }
-            }
-
-            boolean square = Math.abs(content.width() - content.height()) <= 2;
-            boolean round = square && cardinalFilled >= 3 && diagonalFilled <= 2;
-            if (round) {
-                drawCircularEdgeExtended(canvas, probe, content, size);
-                return;
-            }
-
-            RectF target = new RectF();
-            if (filled == SAMPLE_POINTS.length && square) {
-                target.set(0f, 0f, size, size);
-            } else {
-                canvas.drawColor(TRAY_COLOR);
-                float fit = size * CONTAIN_SCALE / Math.max(content.width(), content.height());
-                float targetWidth = content.width() * fit;
-                float targetHeight = content.height() * fit;
-                target.set((size - targetWidth) / 2f, (size - targetHeight) / 2f,
-                        (size + targetWidth) / 2f, (size + targetHeight) / 2f);
-            }
-
-            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-            canvas.drawBitmap(probe, content, target, paint);
-        } finally {
-            drawable.setBounds(originalBounds);
-            probe.recycle();
-        }
-    }
-
-    /**
-     * Extends each circular icon's own perimeter pixel radially into the squircle corners.
-     * This preserves multi-colour edges instead of replacing them with a single tray colour.
-     */
-    private static void drawCircularEdgeExtended(Canvas canvas, Bitmap source, Rect content, int size) {
-        int width = source.getWidth();
-        int height = source.getHeight();
-        int[] sourcePixels = new int[width * height];
-        source.getPixels(sourcePixels, 0, width, 0, 0, width, height);
-
-        final int angleCount = 360;
-        float[] edgeRadii = new float[angleCount];
-        int[] edgeColors = new int[angleCount];
-        float centerX = content.exactCenterX();
-        float centerY = content.exactCenterY();
-        float maxRadius = (float) Math.hypot(
-                Math.max(centerX - content.left, content.right - 1 - centerX),
-                Math.max(centerY - content.top, content.bottom - 1 - centerY));
-
-        for (int i = 0; i < angleCount; i++) {
-            double angle = Math.PI * 2.0 * i / angleCount;
-            float dx = (float) Math.cos(angle);
-            float dy = (float) Math.sin(angle);
-            float lastOpaqueRadius = -1f;
-
-            for (float radius = 0f; radius <= maxRadius; radius += 0.5f) {
-                int x = Math.round(centerX + dx * radius);
-                int y = Math.round(centerY + dy * radius);
-                if (x < content.left || x >= content.right || y < content.top || y >= content.bottom) {
-                    break;
-                }
-                int color = sourcePixels[y * width + x];
-                if (Color.alpha(color) >= 220) {
-                    lastOpaqueRadius = radius;
-                }
-            }
-
-            if (lastOpaqueRadius < 1f) {
-                lastOpaqueRadius = Math.min(content.width(), content.height()) * 0.46f;
-            }
-
-            float sampleRadius = Math.max(0f, lastOpaqueRadius - EDGE_COLOR_INSET);
-            int edgeColor = sampleBilinear(sourcePixels, width, height,
-                    centerX + dx * sampleRadius, centerY + dy * sampleRadius);
-            edgeRadii[i] = lastOpaqueRadius;
-            edgeColors[i] = Color.rgb(
-                    Color.red(edgeColor), Color.green(edgeColor), Color.blue(edgeColor));
+        if (source instanceof AdaptiveIconDrawable) {
+            AdaptiveIconDrawable adaptive = (AdaptiveIconDrawable) source;
+            int inset = Math.round(size * ADAPTIVE_LAYER_INSET);
+            Rect layerBounds = new Rect(-inset, -inset, size + inset, size + inset);
+            drawLayer(canvas, adaptive.getBackground(), layerBounds);
+            drawLayer(canvas, adaptive.getForeground(), layerBounds);
+            return;
         }
 
-        Bitmap extended = Bitmap.createBitmap(ANALYSIS_SIZE, ANALYSIS_SIZE, Bitmap.Config.ARGB_8888);
-        int[] outputPixels = new int[ANALYSIS_SIZE * ANALYSIS_SIZE];
-        float targetRadius = ANALYSIS_SIZE * ROUND_ICON_SCALE * 0.5f;
-        float outputCenter = ANALYSIS_SIZE * 0.5f;
-
-        for (int y = 0; y < ANALYSIS_SIZE; y++) {
-            float dy = y + 0.5f - outputCenter;
-            for (int x = 0; x < ANALYSIS_SIZE; x++) {
-                float dx = x + 0.5f - outputCenter;
-                float radius = (float) Math.hypot(dx, dy);
-                double angle = Math.atan2(dy, dx);
-                if (angle < 0) angle += Math.PI * 2.0;
-                float anglePosition = (float) (angle * angleCount / (Math.PI * 2.0));
-                int angleIndex = ((int) Math.floor(anglePosition)) % angleCount;
-                int nextAngleIndex = (angleIndex + 1) % angleCount;
-                float angleFraction = anglePosition - (float) Math.floor(anglePosition);
-                float edgeRadius = edgeRadii[angleIndex]
-                        + (edgeRadii[nextAngleIndex] - edgeRadii[angleIndex]) * angleFraction;
-                int edgeColor = interpolateColor(
-                        edgeColors[angleIndex], edgeColors[nextAngleIndex], angleFraction);
-
-                int color;
-                if (radius >= targetRadius) {
-                    color = edgeColor;
-                } else {
-                    float sourceRadius = targetRadius <= 0f ? 0f
-                            : radius * edgeRadius / targetRadius;
-                    float sourceX = centerX + (float) Math.cos(angle) * sourceRadius;
-                    float sourceY = centerY + (float) Math.sin(angle) * sourceRadius;
-                    int sourceColor = sampleBilinear(sourcePixels, width, height, sourceX, sourceY);
-
-                    float blendStart = targetRadius - EDGE_BLEND_WIDTH;
-                    float blend = smoothStep(blendStart, targetRadius, radius);
-                    color = interpolateColor(sourceColor, edgeColor, blend);
-                }
-                outputPixels[y * ANALYSIS_SIZE + x] = color;
-            }
-        }
-
-        extended.setPixels(outputPixels, 0, ANALYSIS_SIZE, 0, 0, ANALYSIS_SIZE, ANALYSIS_SIZE);
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-        canvas.drawBitmap(extended, null, new RectF(0f, 0f, size, size), paint);
-        extended.recycle();
+        drawLayer(canvas, source, new Rect(0, 0, size, size));
     }
 
-    private static float smoothStep(float start, float end, float value) {
-        if (end <= start) return value < end ? 0f : 1f;
-        float t = Math.max(0f, Math.min(1f, (value - start) / (end - start)));
-        return t * t * (3f - 2f * t);
-    }
-
-    private static int interpolateColor(int from, int to, float amount) {
-        float t = Math.max(0f, Math.min(1f, amount));
-        return Color.argb(
-                lerpChannel(Color.alpha(from), Color.alpha(to), t),
-                lerpChannel(Color.red(from), Color.red(to), t),
-                lerpChannel(Color.green(from), Color.green(to), t),
-                lerpChannel(Color.blue(from), Color.blue(to), t));
-    }
-
-    private static int lerpChannel(int from, int to, float amount) {
-        return Math.max(0, Math.min(255,
-                Math.round(from + (to - from) * amount)));
-    }
-
-    private static int sampleBilinear(int[] pixels, int width, int height, float x, float y) {
-        float sampleX = Math.max(0f, Math.min(width - 1f, x));
-        float sampleY = Math.max(0f, Math.min(height - 1f, y));
-        int x0 = (int) sampleX;
-        int y0 = (int) sampleY;
-        int x1 = Math.min(width - 1, x0 + 1);
-        int y1 = Math.min(height - 1, y0 + 1);
-        float fx = sampleX - x0;
-        float fy = sampleY - y0;
-
-        int c00 = pixels[y0 * width + x0];
-        int c10 = pixels[y0 * width + x1];
-        int c01 = pixels[y1 * width + x0];
-        int c11 = pixels[y1 * width + x1];
-
-        int alpha = interpolateChannel(Color.alpha(c00), Color.alpha(c10),
-                Color.alpha(c01), Color.alpha(c11), fx, fy);
-        int red = interpolateChannel(Color.red(c00), Color.red(c10),
-                Color.red(c01), Color.red(c11), fx, fy);
-        int green = interpolateChannel(Color.green(c00), Color.green(c10),
-                Color.green(c01), Color.green(c11), fx, fy);
-        int blue = interpolateChannel(Color.blue(c00), Color.blue(c10),
-                Color.blue(c01), Color.blue(c11), fx, fy);
-        return Color.argb(alpha, red, green, blue);
-    }
-
-    private static int interpolateChannel(int c00, int c10, int c01, int c11, float fx, float fy) {
-        float top = c00 + (c10 - c00) * fx;
-        float bottom = c01 + (c11 - c01) * fx;
-        return Math.max(0, Math.min(255, Math.round(top + (bottom - top) * fy)));
-    }
-
-    private static Rect opaqueBounds(Bitmap bitmap) {
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        int[] pixels = new int[width * height];
-        bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
-
-        int left = width;
-        int top = height;
-        int right = -1;
-        int bottom = -1;
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                if ((pixels[y * width + x] >>> 24) > 26) {
-                    if (x < left) left = x;
-                    if (x > right) right = x;
-                    if (y < top) top = y;
-                    if (y > bottom) bottom = y;
-                }
-            }
-        }
-        return right < 0 ? new Rect() : new Rect(left, top, right + 1, bottom + 1);
-    }
-
-    private static void drawWithBounds(Canvas canvas, Drawable drawable, Rect bounds) {
+    private static void drawLayer(Canvas canvas, Drawable drawable, Rect bounds) {
+        if (drawable == null) return;
         Rect original = new Rect(drawable.getBounds());
         try {
             drawable.setBounds(bounds);
@@ -494,7 +244,7 @@ public final class IconShape {
         }
     }
 
-    /** The reconstructed One UI squircle path. */
+    /** The reconstructed One UI Home squircle path. */
     private static Path maskPath(float size) {
         Path path = new Path();
         path.moveTo(size * 0.99f, size * 0.50f);
