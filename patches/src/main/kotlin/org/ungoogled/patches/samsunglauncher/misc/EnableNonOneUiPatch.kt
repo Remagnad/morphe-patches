@@ -295,8 +295,7 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
-        // Normalize both when One UI stores an icon and when it binds it to the view.
-        // This also covers package additions and updates when the launcher refreshes its icon supplier.
+        // Normalize at the final view-binding point, including bitmap icons refreshed after package changes.
         var iconHooksApplied = 0
         val iconTargets = listOf(
             "Lcom/honeyspace/ui/common/iconview/IconView;" to setOf("setIconIntoPosition"),
