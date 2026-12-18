@@ -295,6 +295,32 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
+        // The package-manager fallback preserves the source before live icons are rasterized.
+        // Keep the final bind hook as a safety net for ordinary app icons and cached drawables.
+        val iconView = mutableClassDefByOrNull("Lcom/honeyspace/ui/common/iconview/IconView;")
+        val iconBinder = iconView?.methods?.firstOrNull {
+            it.name == "setIconIntoPosition" &&
+                it.returnType == "V" &&
+                it.parameterTypes.map { type -> type.toString() } == listOf("Landroid/graphics/drawable/Drawable;")
+        }
+        if (iconBinder != null) {
+            if (iconBinder.accessFlags and 0x8 != 0) {
+                throw PatchException("IconView.setIconIntoPosition unexpectedly became static")
+            }
+            iconBinder.addInstructions(
+                0,
+                """
+                    invoke-static { p1 }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+                    move-result-object p1
+                """,
+            )
+            log.info("applied One UI squircle mask at IconView.setIconIntoPosition(Drawable)")
+        } else if (oneUi61Build) {
+            throw PatchException("IconView.setIconIntoPosition(Drawable) not found in One UI 15.1")
+        } else {
+            log.warning("IconView.setIconIntoPosition(Drawable) not found; final icon mask hook was skipped")
+        }
+
         // 15.1's widget host dereferences AppWidgetProviderInfo without checking whether the ID is bound.
         // Android returns null for an unbound or inaccessible ID; treat it as a non-configurable widget instead
         // of crashing the launcher, and log the ID so the binding path can be diagnosed.
