@@ -73,7 +73,7 @@ final class Fallbacks {
      * path to inject their theme icons. A real DPI asks PackageManager for the app's declared APK
      * icon resource instead, which is what One UI Home should use for its own icon mask.
      */
-    private static int iconDensity(int requestedDensity) {
+    private static int resolveIconDensity(int requestedDensity) {
         if (requestedDensity > 0) return requestedDensity;
 
         Context context = App.context();
@@ -89,6 +89,7 @@ final class Fallbacks {
         LauncherApps launcherApps = context == null ? null : context.getSystemService(LauncherApps.class);
         if (launcherApps == null) return null;
 
+        String target = component == null ? packageName : component.flattenToShortString();
         try {
             if (component != null) {
                 Intent intent = new Intent(Intent.ACTION_MAIN)
@@ -103,29 +104,31 @@ final class Fallbacks {
                 if (activities != null && !activities.isEmpty()) return activities.get(0);
             }
         } catch (RuntimeException error) {
-            android.util.Log.w("OneUiIcons", "Could not resolve original app icon for " + packageName, error);
+            android.util.Log.w("OneUiIcons", "Could not resolve original app icon for " + target, error);
         }
         return null;
+    }
+
+    private static Drawable launcherActivityIcon(LauncherActivityInfo activity, int requestedDensity) {
+        return IconShape.normalize(activity.getIcon(resolveIconDensity(requestedDensity)));
     }
 
     private static Drawable activityIcon(
             PackageManager packageManager, ComponentName component, int requestedDensity)
             throws PackageManager.NameNotFoundException {
         LauncherActivityInfo activity = findLauncherActivity(component, null, Process.myUserHandle());
-        Drawable icon = activity == null
-                ? packageManager.getActivityIcon(component)
-                : activity.getIcon(iconDensity(requestedDensity));
-        return IconShape.normalize(icon);
+        return activity == null
+                ? IconShape.normalize(packageManager.getActivityIcon(component))
+                : launcherActivityIcon(activity, requestedDensity);
     }
 
     private static Drawable applicationIcon(
             PackageManager packageManager, ApplicationInfo applicationInfo, int requestedDensity) {
         UserHandle user = UserHandle.getUserHandleForUid(applicationInfo.uid);
         LauncherActivityInfo activity = findLauncherActivity(null, applicationInfo.packageName, user);
-        Drawable icon = activity == null
-                ? applicationInfo.loadUnbadgedIcon(packageManager)
-                : activity.getIcon(iconDensity(requestedDensity));
-        return IconShape.normalize(icon);
+        return activity == null
+                ? IconShape.normalize(applicationInfo.loadUnbadgedIcon(packageManager))
+                : launcherActivityIcon(activity, requestedDensity);
     }
 
     static Object call(Object receiver, String key, Object[] args) {
@@ -155,7 +158,7 @@ final class Fallbacks {
                 case "Landroid/os/UserManager;->semGetUsers()Ljava/util/List;":
                     return new ArrayList<>();
                 case "Landroid/content/pm/LauncherActivityInfo;->semGetBadgedIconForIconTray(I)Landroid/graphics/drawable/Drawable;":
-                    return IconShape.normalize(((LauncherActivityInfo) receiver).getIcon(iconDensity((Integer) args[0])));
+                    return launcherActivityIcon((LauncherActivityInfo) receiver, (Integer) args[0]);
                 case "Landroid/content/pm/PackageManager;->semGetActivityIconForIconTray(Landroid/content/ComponentName;I)Landroid/graphics/drawable/Drawable;":
                     return activityIcon((PackageManager) receiver, (ComponentName) args[0], (Integer) args[1]);
                 case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;":

@@ -67,7 +67,7 @@ public final class IconShape {
                     rendered = render(getDrawable(), width, height);
                     renderedWidth = width;
                     renderedHeight = height;
-                } catch (Throwable error) {
+                } catch (RuntimeException | OutOfMemoryError error) {
                     Log.w(TAG, "Could not cache the shaped icon; using a clipped source draw", error);
                     drawClippedSource(canvas, getDrawable(), bounds);
                     return;
