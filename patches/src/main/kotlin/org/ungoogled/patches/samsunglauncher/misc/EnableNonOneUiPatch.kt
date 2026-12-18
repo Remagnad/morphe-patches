@@ -295,6 +295,39 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
+        // Normalize both when One UI stores an icon and when it binds it to the view.
+        // This also covers package additions and updates when the launcher refreshes its icon supplier.
+        var iconHooksApplied = 0
+        val iconTargets = listOf(
+            "Lcom/honeyspace/ui/common/iconview/IconView;" to setOf("setIconIntoPosition"),
+            "Lcom/honeyspace/ui/common/iconview/IconViewImpl;" to setOf("setCompoundDrawable"),
+        )
+        for ((descriptor, methodNames) in iconTargets) {
+            val iconClass = mutableClassDefByOrNull(descriptor) ?: continue
+            val iconMethods = iconClass.methods.filter { method ->
+                method.name in methodNames &&
+                    method.returnType == "V" &&
+                    method.parameterTypes.map { type -> type.toString() } ==
+                        listOf("Landroid/graphics/drawable/Drawable;")
+            }
+            for (iconMethod in iconMethods) {
+                val isStatic = iconMethod.accessFlags and 0x8 != 0
+                val drawableRegister = if (isStatic) "p0" else "p1"
+                iconMethod.addInstructions(
+                    0,
+                    """
+                        invoke-static { $drawableRegister }, $EXT/IconShape;->normalize(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+                        move-result-object $drawableRegister
+                    """,
+                )
+                iconHooksApplied++
+                log.info("applied One UI icon normalization to $descriptor.${iconMethod.name}")
+            }
+        }
+        if (iconHooksApplied == 0) {
+            throw PatchException("No One UI app-icon binding method was found; cannot apply the icon shape")
+        }
+
         // 15.1's widget host dereferences AppWidgetProviderInfo without checking whether the ID is bound.
         // Android returns null for an unbound or inaccessible ID; treat it as a non-configurable widget instead
         // of crashing the launcher, and log the ID so the binding path can be diagnosed.
