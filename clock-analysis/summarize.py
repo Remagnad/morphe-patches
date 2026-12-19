@@ -33,7 +33,7 @@ def read_apktool_metadata(path: Path) -> dict[str, str]:
     text = path.read_text(encoding="utf-8", errors="ignore")
     values: dict[str, str] = {}
     for key in ("versionName", "versionCode", "minSdkVersion", "targetSdkVersion"):
-        match = re.search(rf"(?m)^\\s*{key}:\\s*['\"]?([^'\"]+)['\"]?\\s*$", text)
+        match = re.search(rf"(?m)^\s*{key}:\s*['\"]?([^'\"]+)['\"]?\s*$", text)
         if match:
             values[key] = match.group(1).strip()
     return values
@@ -41,11 +41,11 @@ def read_apktool_metadata(path: Path) -> dict[str, str]:
 
 def read_manifest(path: Path, apktool_yml: Path) -> tuple[str, list[str]]:
     if not path.exists():
-        return "Manifest not found in APKTool output.\\n", []
+        return "Manifest not found in APKTool output.\n", []
     try:
         root = ET.parse(path).getroot()
     except ET.ParseError as exc:
-        return f"Could not parse decoded manifest: {exc}\\n", []
+        return f"Could not parse decoded manifest: {exc}\n", []
 
     tool = read_apktool_metadata(apktool_yml)
     app = root.find("application")
@@ -82,7 +82,7 @@ def read_manifest(path: Path, apktool_yml: Path) -> tuple[str, list[str]]:
                 if re.search(r"clock|liveicon|launcher|icon", key + value + resource, re.I):
                     components.append(f"{tag}: {key} value={value} resource={resource}")
     lines.extend(components or ["(no application components or clock-related metadata found)"])
-    return "\\n".join(lines) + "\\n", [package, version, code, min_sdk, target_sdk]
+    return "\n".join(lines) + "\n", [package, version, code, min_sdk, target_sdk]
 
 
 def main() -> int:
@@ -105,7 +105,7 @@ def main() -> int:
                 if path.is_file() and RESOURCE_NAME.search(path.name):
                     resource_hits.append(str(path.relative_to(out)))
     (out / "resource-candidates.txt").write_text(
-        "\\n".join(resource_hits) + ("\\n" if resource_hits else "(none found)\\n"),
+        "\n".join(resource_hits) + ("\n" if resource_hits else "(none found)\n"),
         encoding="utf-8",
     )
 
@@ -131,9 +131,9 @@ def main() -> int:
                         hits.append("(per-file hit cap reached)")
                         break
             if hits:
-                source_hits.append(f"## {path.relative_to(out)}\\n" + "\\n".join(hits))
+                source_hits.append(f"## {path.relative_to(out)}\n" + "\n".join(hits))
     (out / "source-search-results.txt").write_text(
-        "\\n\\n".join(source_hits) if source_hits else "(no source hits found)\\n",
+        "\n\n".join(source_hits) if source_hits else "(no source hits found)\n",
         encoding="utf-8",
     )
 
@@ -145,9 +145,9 @@ def main() -> int:
     extracts = []
     for path in live_icon_files:
         if path.is_file():
-            extracts.append(f"## {path.relative_to(out)}\\n" + path.read_text(encoding="utf-8", errors="ignore"))
+            extracts.append(f"## {path.relative_to(out)}\n" + path.read_text(encoding="utf-8", errors="ignore"))
     (out / "live-icon-implementation.txt").write_text(
-        "\\n\\n".join(extracts) if extracts else "(JADX did not produce LiveIconLoader / LiveIconUtil source)\\n",
+        "\n\n".join(extracts) if extracts else "(JADX did not produce LiveIconLoader / LiveIconUtil source)\n",
         encoding="utf-8",
     )
 
@@ -186,7 +186,7 @@ def main() -> int:
         "",
         "The full decoded analysis is diagnostic material; it does not patch or alter the APK.",
     ]
-    (out / "report.md").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+    (out / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print((out / "report.md").read_text(encoding="utf-8"))
     return 0
 
