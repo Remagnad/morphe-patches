@@ -72,7 +72,7 @@ val standardDynamicClockIconPatch = resourcePatch(
                         android:fromDegrees="60.0"
                         android:toDegrees="60060.0"
                         android:pivotX="50.0%"
-                        android:pivotY="50.0" />
+                        android:pivotY="50.0%" />
                 </item>
             </layer-list>
             """.trimIndent(),
