@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APK_URL='https://github.com/Remagnad/morphe-patches/releases/download/clock/com.sec.android.app.clockpackage_12.6.55.2-1265502100_minAPI37.arm64-v8a.armeabi-v7a.x86.x86_64.nodpi._apkmirror.com.apk'
+          APK_URL='https://github.com/Remagnad/morphe-patches/releases/download/clock/com.sec.android.app.clockpackage_12.4.02.38-1240238100_minAPI35.arm64-v8a.armeabi-v7a.riscv64.x86.x86_64.nodpi._apkmirror.com.apk'
           mkdir -p work analysis
           curl --fail --location --retry 3 "$APK_URL" --output work/samsung-clock.apk
           sudo apt-get update
