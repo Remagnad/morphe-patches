@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.hardware.display.DisplayManager;
-import android.util.Log;
 import android.view.Display;
 
 import java.lang.reflect.Field;
@@ -16,8 +15,6 @@ import java.lang.reflect.Method;
  * getters), is answered from the display here; every other refused lookup fails as before.
  */
 public final class Reflect {
-    private static final String TAG = "UA";
-
     /** Handed out for Configuration.windowConfiguration: a static field, so Field.get ignores the configuration. */
     public static final WindowConfiguration windowConfiguration = new WindowConfiguration();
 
@@ -112,7 +109,6 @@ public final class Reflect {
         try {
             return WindowConfiguration.class.getMethod(name);
         } catch (NoSuchMethodException none) {
-            if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "WindowConfiguration." + name + " not answered");
             throw e;
         }
     }
