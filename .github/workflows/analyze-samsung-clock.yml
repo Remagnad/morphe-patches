@@ -1,0 +1,89 @@
+name: Analyze Samsung Clock APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - investigate/oneui
+    paths:
+      - "clock-analysis/**"
+      - ".github/workflows/analyze-samsung-clock.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Decode and index Samsung Clock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout investigation branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Download pinned Samsung Clock APK
+        shell: bash
+        env:
+          CLOCK_APK_URL: https://github.com/Remagnad/morphe-patches/releases/download/clock/com.sec.android.app.clockpackage_12.4.02.38-1240238100_minAPI35.arm64-v8a.armeabi-v7a.riscv64.x86.x86_64.nodpi._apkmirror.com.apk
+          CLOCK_APK_SHA256: a4e4472501d770dd1ff09e0187bbf67202b1c39af24bdfcb3ebe47d25829fdc1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/clock-tools" "$RUNNER_TEMP/clock-analysis"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "$CLOCK_APK_URL" \
+            --output "$RUNNER_TEMP/samsung-clock.apk"
+          echo "$CLOCK_APK_SHA256  $RUNNER_TEMP/samsung-clock.apk" | sha256sum --check
+
+      - name: Download APKTool and JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar \
+            --output "$RUNNER_TEMP/clock-tools/apktool.jar"
+          curl --fail --location --retry 3 \
+            https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip \
+            --output "$RUNNER_TEMP/clock-tools/jadx.zip"
+          unzip -q "$RUNNER_TEMP/clock-tools/jadx.zip" -d "$RUNNER_TEMP/clock-tools/jadx"
+          chmod +x "$RUNNER_TEMP/clock-tools/jadx/bin/jadx"
+
+      - name: Decode resources, manifest, smali and DEX
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKTOOL_JAR="$RUNNER_TEMP/clock-tools/apktool.jar" \
+          JADX_BIN="$RUNNER_TEMP/clock-tools/jadx/bin/jadx" \
+            bash clock-analysis/analyze.sh \
+              "$RUNNER_TEMP/samsung-clock.apk" \
+              "$RUNNER_TEMP/clock-analysis"
+
+      - name: Package analysis output
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -czf "$RUNNER_TEMP/samsung-clock-analysis.tar.gz" \
+            -C "$RUNNER_TEMP" clock-analysis
+
+      - name: Upload temporary analysis artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: samsung-clock-analysis-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/clock-analysis/report.md
+            ${{ runner.temp }}/clock-analysis/manifest-relevant.txt
+            ${{ runner.temp }}/clock-analysis/resource-candidates.txt
+            ${{ runner.temp }}/clock-analysis/source-search-results.txt
+            ${{ runner.temp }}/clock-analysis/apk-sha256.txt
+            ${{ runner.temp }}/clock-analysis/apk-size.txt
+            ${{ runner.temp }}/clock-analysis/apktool.log
+            ${{ runner.temp }}/clock-analysis/jadx.log
+            ${{ runner.temp }}/clock-analysis/jadx-exit-code.txt
+            ${{ runner.temp }}/samsung-clock-analysis.tar.gz
+          if-no-files-found: error
+          retention-days: 30
