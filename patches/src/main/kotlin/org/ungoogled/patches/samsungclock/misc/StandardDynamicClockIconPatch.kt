@@ -12,12 +12,12 @@ private const val DYNAMIC_FOREGROUND = "clock_adaptive_fg_dynamic"
 /**
  * Exposes the clock hands through Launcher3's public dynamic-clock metadata and RotateDrawable layers.
  * The existing pre-composed foreground remains available as a source asset; the adaptive icon uses
- * separate hands so compatible launchers can update their rotation without Samsung's Live Icon renderer.
+ * separate hands so launchers implementing Launcher3's ClockDrawableWrapper can update their rotation.
  */
 @Suppress("unused")
 val standardDynamicClockIconPatch = resourcePatch(
     name = "Standard dynamic clock icon",
-    description = "Uses Launcher3's dynamic-clock metadata and standard drawable layers instead of One UI Home's proprietary Live Icon handling.",
+    description = "Adds Launcher3-compatible dynamic-clock metadata and standard drawable layers for launchers that implement ClockDrawableWrapper.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_SAMSUNG_CLOCK)
