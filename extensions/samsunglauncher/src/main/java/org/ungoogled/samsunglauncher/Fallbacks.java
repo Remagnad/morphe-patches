@@ -159,14 +159,16 @@ final class Fallbacks {
                     return new ArrayList<>();
                 case "Landroid/content/pm/LauncherActivityInfo;->semGetBadgedIconForIconTray(I)Landroid/graphics/drawable/Drawable;":
                     return launcherActivityIcon((LauncherActivityInfo) receiver, (Integer) args[0]);
+                // These PackageManager overloads take icon-tray flags, not a resource density.
+                // Resolve their launcher icons at the device density instead of treating the flag mask as DPI.
                 case "Landroid/content/pm/PackageManager;->semGetActivityIconForIconTray(Landroid/content/ComponentName;I)Landroid/graphics/drawable/Drawable;":
-                    return activityIcon((PackageManager) receiver, (ComponentName) args[0], (Integer) args[1]);
+                    return activityIcon((PackageManager) receiver, (ComponentName) args[0], 0);
                 case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;":
-                    return applicationIcon((PackageManager) receiver, (ApplicationInfo) args[0], (Integer) args[1]);
+                    return applicationIcon((PackageManager) receiver, (ApplicationInfo) args[0], 0);
                 case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;":
                     return applicationIcon((PackageManager) receiver,
                             ((PackageManager) receiver).getApplicationInfo((String) args[0], 0),
-                            (Integer) args[1]);
+                            0);
                 case "Landroid/content/pm/PackageManager;->semGetDrawableForIconTray(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;":
                     return (Drawable) args[0];
                 case "Landroid/content/pm/PackageManager;->semGetPackageInfoAsUser(Ljava/lang/String;II)Landroid/content/pm/PackageInfo;":
