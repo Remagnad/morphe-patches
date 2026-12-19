@@ -64,7 +64,7 @@ val standardDynamicClockIconPatch = resourcePatch(
                         android:fromDegrees="300.0"
                         android:toDegrees="5300.0"
                         android:pivotX="50.0%"
-                        android:pivotY="50.0" />
+                        android:pivotY="50.0%" />
                 </item>
                 <item>
                     <rotate
@@ -115,7 +115,7 @@ val standardDynamicClockIconPatch = resourcePatch(
                     .filterIsInstance<Element>()
                 val item = children.firstOrNull {
                     it.tagName == "meta-data" && it.getAttribute("android:name") == name
-                } ?: manifest.createElement("meta-data").also(application::appendChild)
+                } ?: manifest.createElement("meta-data").also { application.appendChild(it) }
 
                 item.setAttribute("android:name", name)
                 if (resource != null) {
