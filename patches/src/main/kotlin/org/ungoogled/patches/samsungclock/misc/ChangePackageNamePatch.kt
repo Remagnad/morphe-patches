@@ -10,7 +10,8 @@ val changePackageNamePatch = samsungChangePackageNamePatch(
     stock = "com.sec.android.app.clockpackage",
     defaultName = "org.ungoogled.clockpackage",
     appName = "Clock",
-    dependencies = listOf(enableNonOneUiPatch),
+    dependencies = listOf(enableNonOneUiPatch, standardDynamicClockIconPatch),
+    description = "Optionally renames Clock so One UI Home no longer matches its hardcoded Samsung Live Icon package check. This changes the app package identity.",
     // Measured: 32 permissions + authorities.
     minimumNames = 24,
     // Its alarm actions live under another name (com.samsung.sec.android.clockpackage.alarm.*).
