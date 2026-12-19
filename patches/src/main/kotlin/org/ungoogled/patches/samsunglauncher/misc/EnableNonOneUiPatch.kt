@@ -294,6 +294,59 @@ private val systemPrivilegesPatch = bytecodePatch(
         val services = redirectSystemServices("$EXT/Services;")
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
+
+        // Samsung Clock exposes a public live-icon loader. The existing One UI Home timer asks for a new
+        // snapshot each minute; on non-One-UI ROMs the icon-tray API may only return a static cached icon.
+        // Prefer Samsung's own implementation for Clock, while retaining the original API as a safe fallback.
+        val liveIconCompanion = "Lcom/honeyspace/ui/common/iconview/LiveIconSupplier\$Companion;"
+        val liveIconSupplier = mutableClassDefByOrNull(liveIconCompanion)
+        val liveIconMethod = liveIconSupplier?.methods?.firstOrNull {
+            it.name == "getIconFromLauncherApps" &&
+                it.returnType == "Landroid/graphics/drawable/Drawable;" &&
+                it.parameterTypes.map { type -> type.toString() } == listOf(
+                    "Landroid/content/Context;",
+                    "Lcom/honeyspace/sdk/source/entity/ComponentKey;",
+                )
+        }
+        if (liveIconSupplier == null || liveIconMethod == null) {
+            if (oneUi61Build) throw PatchException("LiveIconSupplier.getIconFromLauncherApps(Context, ComponentKey) not found")
+            log.warning("LiveIconSupplier.getIconFromLauncherApps not found; Samsung Clock live icon hook was skipped")
+        } else {
+            val implementation = liveIconMethod.implementation
+                ?: throw PatchException("LiveIconSupplier.getIconFromLauncherApps has no implementation")
+            val originalEntry = implementation.instructions.firstOrNull()
+                ?: throw PatchException("LiveIconSupplier.getIconFromLauncherApps is empty")
+            liveIconSupplier.methods.firstOrNull {
+                it.name == "getDecoratedIcon" &&
+                    it.returnType == "Landroid/graphics/drawable/Drawable;" &&
+                    it.parameterTypes.map { type -> type.toString() } == listOf(
+                        "Landroid/graphics/drawable/Drawable;",
+                        "Landroid/content/Context;",
+                        "Lcom/honeyspace/sdk/source/entity/ComponentKey;",
+                    )
+            } ?: throw PatchException("LiveIconSupplier.getDecoratedIcon(Drawable, Context, ComponentKey) not found")
+
+            liveIconMethod.addInstructionsWithLabels(
+                0,
+                """
+                    const-string v0, "com.sec.android.app.clockpackage"
+                    invoke-virtual { p2 }, Lcom/honeyspace/sdk/source/entity/ComponentKey;->getPackageName()Ljava/lang/String;
+                    move-result-object v1
+                    invoke-virtual { v0, v1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+                    move-result v0
+                    if-eqz v0, :platform_icon_fallback
+                    invoke-static { p1 }, $EXT/LiveIcon;->getSamsungClockIcon(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
+                    move-result-object v0
+                    if-eqz v0, :platform_icon_fallback
+                    invoke-direct { p0, v0, p1, p2 }, $liveIconCompanion->getDecoratedIcon(Landroid/graphics/drawable/Drawable;Landroid/content/Context;Lcom/honeyspace/sdk/source/entity/ComponentKey;)Landroid/graphics/drawable/Drawable;
+                    move-result-object v0
+                    return-object v0
+                """,
+                ExternalLabel("platform_icon_fallback", originalEntry),
+            )
+            log.info("Samsung Clock live icon loader hooked into LiveIconSupplier.getIconFromLauncherApps")
+        }
+
         val windows = redirectCalls(WINDOW_CALLS)
         val wallpapers = redirectCalls(WALLPAPER_CALLS)
         val reflection = redirectCalls(REFLECTION_CALLS)
