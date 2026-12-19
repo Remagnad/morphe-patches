@@ -4,7 +4,6 @@ import android.content.Context;
 import android.hardware.display.DisplayManager;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.util.Log;
 import android.view.Display;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,7 +20,6 @@ import java.util.WeakHashMap;
  * over other apps", and is otherwise skipped quietly; the home screen itself is an ordinary activity and unaffected.
  */
 public final class Windows {
-    private static final String TAG = "UA";
     private static final Set<View> REFUSED = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
     private Windows() {
@@ -69,7 +67,6 @@ public final class Windows {
         try {
             d.registerOnBackInvokedCallback(priority, callback);
         } catch (IllegalArgumentException e) {
-            if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "back callback refused: " + e.getMessage());
         }
     }
 
@@ -85,7 +82,6 @@ public final class Windows {
             try {
                 return c.createWindowContext(display, t, options);
             } catch (RuntimeException e) {
-                if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "window context refused: " + type + ": " + e);
             }
         }
         return c.createDisplayContext(display);
@@ -109,7 +105,6 @@ public final class Windows {
             REFUSED.remove(view);
         } catch (WindowManager.BadTokenException | SecurityException | IllegalArgumentException
                  | UnsupportedOperationException e) {
-            if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "window refused: " + e.getMessage());
             REFUSED.add(view);
         }
     }
