@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<favorites
+  xmlns:launcher="http://schemas.android.com/apk/res-auto/com.android.launcher3">
+    <home>
+        <favorite postPosition="true" screen="0" x="0" y="0" launcher:className="com.sec.android.app.myfiles.common.MainActivity" launcher:packageName="com.sec.android.app.myfiles" />
+        <favorite screen="0" x="0" y="1" launcher:className="com.sec.android.app.sbrowser.SBrowserMainActivity" launcher:packageName="com.sec.android.app.sbrowser" />
+        <favorite screen="0" x="0" y="2" launcher:className="com.samsung.android.email.ui.activity.MessageListXL" launcher:packageName="com.samsung.android.email.provider" />
+        <favorite screen="0" x="0" y="3" launcher:className="com.samsung.android.gallery.app.activity.GalleryActivity" launcher:packageName="com.sec.android.gallery3d" />
+        <favorite screen="0" x="0" y="4" launcher:className="com.android.settings.Settings" launcher:packageName="com.android.settings" />
+        <favorite screen="0" x="1" y="0" launcher:className="com.google.android.googlequicksearchbox.SearchActivity" launcher:packageName="com.google.android.googlequicksearchbox" />
+        <favorite screen="0" x="1" y="1" launcher:className="com.android.vending.AssetBrowserActivity" launcher:packageName="com.android.vending" />
+        <folder postPosition="true" screen="0" title="Google" x="1" y="2">
+            <favorite className="com.google.android.apps.chrome.Main" packageName="com.android.chrome" screen="0" />
+            <favorite className="com.google.android.gm.ConversationListActivityGmail" packageName="com.google.android.gm" screen="1" />
+            <favorite className="com.google.android.maps.MapsActivity" packageName="com.google.android.apps.maps" screen="2" />
+            <favorite className="com.google.android.youtube.app.honeycomb.Shell$HomeActivity" packageName="com.google.android.youtube" screen="3" />
+            <favorite className="com.google.android.apps.docs.app.NewMainProxyActivity" packageName="com.google.android.apps.docs" screen="4" />
+            <favorite className="com.google.android.apps.youtube.music.activities.MusicActivity" packageName="com.google.android.apps.youtube.music" screen="5" />
+            <favorite className="com.google.android.youtube.videos.EntryPoint" packageName="com.google.android.videos" screen="6" />
+            <favorite className="com.google.android.apps.tachyon.MainActivity" packageName="com.google.android.apps.tachyon" screen="7" />
+            <favorite className="com.google.android.apps.photos.home.HomeActivity" packageName="com.google.android.apps.photos" screen="8" />
+        </folder>
+    </home>
+    <hotseat launcher:refPackageName="">
+        <favorite launcher:className="com.samsung.android.dialer.DialtactsActivity" launcher:packageName="com.samsung.android.dialer" launcher:screen="0" />
+        <favorite screen="1" launcher:className="com.android.mms.ui.ConversationComposer" launcher:packageName="com.samsung.android.messaging" />
+        <favorite className="com.sec.android.app.sbrowser.SBrowserMainActivity" packageName="com.sec.android.app.sbrowser" screen="2" />
+    </hotseat>
+</favorites>

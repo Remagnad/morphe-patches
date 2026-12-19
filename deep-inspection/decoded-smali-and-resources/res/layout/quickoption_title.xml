@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.common.quickoption.QuickOptionTitle android:orientation="horizontal" android:id="@id/quickoption_title_container" android:focusable="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="@dimen/quick_option_title_text_size_dp" android:textStyle="bold" android:textColor="@color/quick_option_popup_title_text_color" android:ellipsize="end" android:gravity="center" android:layout_gravity="start|center" android:id="@id/quickoption_title_text" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLines="2" android:includeFontPadding="false" android:fontFamily="sec" android:textFontWeight="600" />
+    <ImageView android:layout_gravity="end|center" android:id="@id/quickoption_side_button" android:background="@drawable/quick_option_app_info_ripple" android:focusable="true" android:visibility="invisible" android:layout_width="@dimen/quick_option_global_option_icon_size_dp" android:layout_height="@dimen/quick_option_global_option_icon_size_dp" android:scaleType="center" app:tint="@color/quick_option_global_option_fg_color" />
+</com.honeyspace.ui.common.quickoption.QuickOptionTitle>

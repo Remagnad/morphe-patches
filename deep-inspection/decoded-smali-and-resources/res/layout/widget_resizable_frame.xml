@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:layout_gravity="center" android:background="@drawable/widget_resize_frame_shadow" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/resize_frame_additional_shadow_margin" />
+        <ImageView android:layout_gravity="center" android:id="@id/widget_resize_frame" android:background="@drawable/widget_resize_frame" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/resize_frame_margin" android:elevation="4.0dp" />
+        <ImageView android:layout_gravity="left|center" android:id="@id/widget_resize_left_handle" android:background="@drawable/widget_resize_handler_shadow" android:layout_width="@dimen/resize_handler_size" android:layout_height="@dimen/resize_handler_size" android:layout_marginLeft="@dimen/widget_handle_margin" android:elevation="4.0dp" />
+        <ImageView android:layout_gravity="center|top" android:id="@id/widget_resize_top_handle" android:background="@drawable/widget_resize_handler_shadow" android:layout_width="@dimen/resize_handler_size" android:layout_height="@dimen/resize_handler_size" android:layout_marginTop="@dimen/widget_handle_margin" android:elevation="4.0dp" />
+        <ImageView android:layout_gravity="right|center" android:id="@id/widget_resize_right_handle" android:background="@drawable/widget_resize_handler_shadow" android:layout_width="@dimen/resize_handler_size" android:layout_height="@dimen/resize_handler_size" android:layout_marginRight="@dimen/widget_handle_margin" android:elevation="4.0dp" />
+        <ImageView android:layout_gravity="center|bottom" android:id="@id/widget_resize_bottom_handle" android:background="@drawable/widget_resize_handler_shadow" android:layout_width="@dimen/resize_handler_size" android:layout_height="@dimen/resize_handler_size" android:layout_marginBottom="@dimen/widget_handle_margin" android:elevation="4.0dp" />
+    </FrameLayout>
+</merge>

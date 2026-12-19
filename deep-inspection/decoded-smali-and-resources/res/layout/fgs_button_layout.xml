@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/fgs_button_layout_0" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_gravity="start|top" android:id="@id/fgsButtonContainer" android:tag="binding_1" android:focusable="true" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintEnd_toStartOf="@id/guideline" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+            <LinearLayout android:id="@id/fgsButtonTouchArea" android:tag="binding_2" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="@dimen/fgs_button_padding_start">
+                <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@id/fgsButtonInnerContainer" android:background="@drawable/ripple_bg_fgs_button" android:focusable="false" android:clickable="false" android:duplicateParentState="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="@dimen/fgs_button_inner_container_padding_vertical">
+                    <TextView android:textAppearance="@style/SemiBold" android:textSize="@dimen/fgs_button_text" android:textColor="@color/recents_fgs_button_text_color" android:ellipsize="end" android:id="@id/fgsButton" android:tag="binding_3" android:focusable="false" android:visibility="visible" android:clickable="false" android:duplicateParentState="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                    <ImageView android:paddingTop="@dimen/fgs_button_next_icon_padding" android:focusable="false" android:clickable="false" android:duplicateParentState="true" android:layout_width="@dimen/fgs_button_next_icon_width" android:layout_height="@dimen/fgs_button_next_icon_height" android:src="@drawable/ic_tw_ic_next" android:tint="@color/recents_fgs_button_text_color" android:paddingStart="@dimen/fgs_button_next_icon_padding" android:tintMode="src_in" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/guideline" android:tag="binding_4" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView android:textAppearance="@style/SemiBold" android:textSize="@dimen/fgs_button_text" android:textColor="@color/recents_fgs_button_text_color" android:ellipsize="end" android:gravity="center" android:layout_gravity="end|top" android:id="@id/fgsSmallButton" android:tag="binding_5" android:background="@drawable/search_icon_bg" android:focusable="true" android:layout_width="@dimen/fgs_small_button_width" android:layout_height="@dimen/fgs_small_button_height" android:maxLines="1" />
+</FrameLayout>

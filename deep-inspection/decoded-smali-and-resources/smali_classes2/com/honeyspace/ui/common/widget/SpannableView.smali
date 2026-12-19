@@ -1,0 +1,61 @@
+.class public interface abstract Lcom/honeyspace/ui/common/widget/SpannableView;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/honeyspace/ui/common/widget/SpannableView$DefaultImpls;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract getMaxSpanX()I
+.end method
+
+.method public abstract getMaxSpanY()I
+.end method
+
+.method public abstract getMinSpanX()I
+.end method
+
+.method public abstract getMinSpanY()I
+.end method
+
+.method public abstract getSmartSuggestionWidgetIds()Ljava/util/ArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/ArrayList<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end method
+
+.method public abstract getView()Landroid/view/View;
+.end method
+
+.method public abstract isHorizontallyResizable(I)Z
+.end method
+
+.method public abstract isVerticallyResizable(I)Z
+.end method
+
+.method public abstract reinflateChildrenWidgets()V
+.end method
+
+.method public abstract setUpChildrenWidgetsForWallpaperPreview()V
+.end method
+
+.method public abstract updateWidgetSize(IILum/g;)V
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(II",
+            "Lum/g;",
+            ")V"
+        }
+    .end annotation
+.end method

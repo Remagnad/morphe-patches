@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="start" android:orientation="horizontal" android:id="@id/content_start_pane" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.0" />
+    <LinearLayout android:orientation="vertical" android:id="@id/activity_container" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="100.0">
+        <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@id/uninstall_description" android:background="@color/sec_widget_round_and_bgcolor" android:paddingLeft="@dimen/settings_description_side_padding" android:paddingTop="@dimen/settings_reorder_base_top_padding" android:paddingRight="@dimen/settings_description_side_padding" android:paddingBottom="@dimen/settings_reorder_content_top_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_edge_panel_uninstall_help_text" style="@style/BasicDescriptionLight" />
+                <LinearLayout android:orientation="vertical" android:id="@id/chunk_root" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <com.samsung.app.honeyspace.edge.cocktailsettings.widget.RoundedCornerRelativeLayout android:id="@id/chunk_container" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <androidx.recyclerview.widget.RecyclerView android:id="@id/list" android:paddingTop="@dimen/settings_reorder_content_top_padding" android:paddingBottom="@dimen/settings_reorder_content_top_padding" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:listSelector="@android:color/transparent" android:divider="@null" />
+                    </com.samsung.app.honeyspace.edge.cocktailsettings.widget.RoundedCornerRelativeLayout>
+                    <View android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="16.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <View android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:gravity="start" android:orientation="horizontal" android:id="@id/content_end_pane" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.0" />
+</LinearLayout>

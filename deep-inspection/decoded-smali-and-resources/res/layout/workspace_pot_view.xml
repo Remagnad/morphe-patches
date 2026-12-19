@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceContainer android:layout_gravity="left" android:orientation="vertical" android:id="@id/workspace_pot_view" android:tag="layout/workspace_pot_view_0" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceFastRecyclerView android:id="@id/workspace_fast_recycler_view" android:tag="binding_1" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <include android:layout_gravity="center|bottom" android:id="@id/workspace_page_indicator" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/page_indicator" />
+    <FrameLayout android:layout_gravity="center|top" android:id="@id/default_page_layout_container" android:tag="binding_2" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="start" android:id="@id/default_page_layout" android:tag="binding_3" android:clickable="true" style="@style/DefaultPageIconStyle" />
+        <View android:layout_gravity="end" android:id="@id/default_page_layout_sync" android:tag="binding_4" style="@style/DefaultPageIconStyle" />
+    </FrameLayout>
+</com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceContainer>

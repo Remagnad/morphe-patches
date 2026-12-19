@@ -1,0 +1,6 @@
+package oe;
+
+/* JADX INFO: loaded from: classes2.dex */
+public interface c {
+    boolean h();
+}

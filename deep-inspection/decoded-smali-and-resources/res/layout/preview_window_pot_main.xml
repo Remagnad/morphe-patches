@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/preview_window_container" android:tag="layout/preview_window_pot_main_0" android:background="@drawable/preview_window_panel_bg" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="@dimen/preview_window_panel_elevation" android:clipToOutline="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/preview_window_recycler_view" android:paddingTop="@dimen/preview_window_panel_padding" android:paddingBottom="@dimen/preview_window_panel_bottom_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:overScrollMode="never" android:paddingStart="@dimen/preview_window_panel_padding" android:paddingEnd="@dimen/preview_window_panel_padding" />
+</FrameLayout>

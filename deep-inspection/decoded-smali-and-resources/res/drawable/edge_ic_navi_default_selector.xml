@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:height="@dimen/panel_index_current_icon_width" android:width="@dimen/panel_index_current_icon_width" android:drawable="@drawable/edge_ic_panel_indicator_selected_mtrl" />
+    <item android:height="@dimen/panel_index_current_icon_width" android:width="@dimen/panel_index_current_icon_width" android:drawable="@drawable/edge_ic_panel_indicator_normal_mtrl" />
+</selector>

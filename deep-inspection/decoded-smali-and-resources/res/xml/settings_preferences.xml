@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:icon="@drawable/ic_settings_home" android:title="@string/home_screen_global_setting_title" android:key="top_level_homescreen_settings" settings:keywords="@string/homes_screen_settings_keyword"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <Preference android:title="@string/cover_screen_mirroring" android:key="pref_cover_main_sync" />
+    <Preference android:title="@string/home_screen_layout" android:key="pref_home_screen_mode" />
+    <Preference android:title="@string/home_screen_screengrid" android:key="pref_home_screen_grid" settings:keywords="@string/home_screen_screengrid_keyword" />
+    <Preference android:title="@string/setting_apps_screen_grid" android:key="pref_apps_screen_grid" settings:keywords="@string/setting_apps_screen_grid_keyword" />
+    <DropDownPreference android:title="@string/setting_folder_grid" android:key="Folder.Grid" />
+    <SeslSwitchPreferenceScreen android:title="@string/discover_title" android:key="pref_discover_enabled" android:summary="@string/discover_summary" android:defaultValue="true" />
+    <PreferenceCategory android:key="pref_category_basic_settings">
+        <SeslSwitchPreferenceScreen android:title="@string/media_page_title" android:key="pref_media_page_enabled" settings:keywords="@string/homes_screen_settings_add_media_page_to_homescreen_keyword" />
+        <SwitchPreferenceCompat android:title="@string/apps_button_title" android:key="pref_apps_button_setting" />
+        <SwitchPreferenceCompat android:title="@string/lock_screen_layout_title" android:key="pref_lock_screen_layout" android:summary="@string/lock_screen_layout_summary" />
+        <SwitchPreferenceCompat android:title="@string/add_icon_to_home_screen_title" android:key="pref_add_icon_to_home" />
+        <Preference android:title="@string/home_screen_settings_hide_apps_home_apps" android:key="pref_hide_apps" settings:keywords="@string/homes_screen_settings_hide_apps_keyword" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="pref_category_additional_settings">
+        <SeslSwitchPreferenceScreen android:title="@string/app_icon_badges_title" android:key="pref_app_icon_badges" />
+        <SwitchPreferenceCompat android:title="@string/notification_panel_setting_title" android:key="pref_notification_panel_setting" android:summary="@string/notification_panel_setting_summary" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/quick_access_finder_setting_title" android:key="pref_quick_access_finder_setting" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/rotate_to_landscape_mode" android:key="pref_support_landscape_mode" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="pref_category_about_home">
+        <Preference android:title="@string/about_home_screen" android:key="pref_about_page" />
+        <Preference android:title="@string/option_menu_contact_up" android:key="pref_contact_us" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="" android:key="pref_list_chunking" />
+</PreferenceScreen>

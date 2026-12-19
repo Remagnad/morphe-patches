@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">PLURAL_ZERO_HS_BODY_CANT_ADD_MORE_THAN_PD_STACKED_WIDGETS %d</item>
+        <item quantity="one">PLURAL_ONE_HS_BODY_CANT_ADD_MORE_THAN_PD_STACKED_WIDGETS %d</item>
+        <item quantity="two">PLURAL_TWO_HS_BODY_CANT_ADD_MORE_THAN_PD_STACKED_WIDGETS %d</item>
+        <item quantity="few">PLURAL_FEW_HS_BODY_CANT_ADD_MORE_THAN_PD_STACKED_WIDGETS %d</item>
+        <item quantity="many">PLURAL_MANY_HS_BODY_CANT_ADD_MORE_THAN_PD_STACKED_WIDGETS %d</item>
+        <item quantity="other">PLURAL_OTHER_HS_BODY_CANT_ADD_MORE_THAN_PD_STACKED_WIDGETS %d</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">PLURAL_ZERO_DWB_BUTTON_PD_HOURS_LEFT_TODAY_30 %d</item>
+        <item quantity="one">PLURAL_ONE_DWB_BUTTON_PD_HOURS_LEFT_TODAY_30 %d</item>
+        <item quantity="two">PLURAL_TWO_DWB_BUTTON_PD_HOURS_LEFT_TODAY_30 %d</item>
+        <item quantity="few">PLURAL_FEW_DWB_BUTTON_PD_HOURS_LEFT_TODAY_30 %d</item>
+        <item quantity="many">PLURAL_MANY_DWB_BUTTON_PD_HOURS_LEFT_TODAY_30 %d</item>
+        <item quantity="other">PLURAL_OTHER_DWB_BUTTON_PD_HOURS_LEFT_TODAY_30 %d</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">PLURAL_ZERO_DWB_BUTTON_PD_MINUTES_LEFT_TODAY_30 %d</item>
+        <item quantity="one">PLURAL_ONE_DWB_BUTTON_PD_MINUTES_LEFT_TODAY_30 %d</item>
+        <item quantity="two">PLURAL_TWO_DWB_BUTTON_PD_MINUTES_LEFT_TODAY_30 %d</item>
+        <item quantity="few">PLURAL_FEW_DWB_BUTTON_PD_MINUTES_LEFT_TODAY_30 %d</item>
+        <item quantity="many">PLURAL_MANY_DWB_BUTTON_PD_MINUTES_LEFT_TODAY_30 %d</item>
+        <item quantity="other">PLURAL_OTHER_DWB_BUTTON_PD_MINUTES_LEFT_TODAY_30 %d</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">PLURAL_ZERO_TASKMGR_BUTTON_PD_ACTIVE_IN_BACKGROUND_30 %d</item>
+        <item quantity="one">PLURAL_ONE_TASKMGR_BUTTON_PD_ACTIVE_IN_BACKGROUND_30 %d</item>
+        <item quantity="two">PLURAL_TWO_TASKMGR_BUTTON_PD_ACTIVE_IN_BACKGROUND_30 %d</item>
+        <item quantity="few">PLURAL_FEW_TASKMGR_BUTTON_PD_ACTIVE_IN_BACKGROUND_30 %d</item>
+        <item quantity="many">PLURAL_MANY_TASKMGR_BUTTON_PD_ACTIVE_IN_BACKGROUND_30 %d</item>
+        <item quantity="other">PLURAL_OTHER_TASKMGR_BUTTON_PD_ACTIVE_IN_BACKGROUND_30 %d</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">PLURAL_ZERO_TASKMGR_TBOPT_PD_ITEMS_ACTIVE_IN_BACKGROUND %d</item>
+        <item quantity="one">PLURAL_ONE_TASKMGR_TBOPT_PD_ITEMS_ACTIVE_IN_BACKGROUND %d</item>
+        <item quantity="two">PLURAL_TWO_TASKMGR_TBOPT_PD_ITEMS_ACTIVE_IN_BACKGROUND %d</item>
+        <item quantity="few">PLURAL_FEW_TASKMGR_TBOPT_PD_ITEMS_ACTIVE_IN_BACKGROUND %d</item>
+        <item quantity="many">PLURAL_MANY_TASKMGR_TBOPT_PD_ITEMS_ACTIVE_IN_BACKGROUND %d</item>
+        <item quantity="other">PLURAL_OTHER_TASKMGR_TBOPT_PD_ITEMS_ACTIVE_IN_BACKGROUND %d</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">PLURAL_ZERO_ES_TPOP_CANT_SELECT_MORE_THAN_PD_PANELS %d</item>
+        <item quantity="one">PLURAL_ONE_ES_TPOP_CANT_SELECT_MORE_THAN_PD_PANELS %d</item>
+        <item quantity="two">PLURAL_TWO_ES_TPOP_CANT_SELECT_MORE_THAN_PD_PANELS %d</item>
+        <item quantity="few">PLURAL_FEW_ES_TPOP_CANT_SELECT_MORE_THAN_PD_PANELS %d</item>
+        <item quantity="many">PLURAL_MANY_ES_TPOP_CANT_SELECT_MORE_THAN_PD_PANELS %d</item>
+        <item quantity="other">PLURAL_OTHER_ES_TPOP_CANT_SELECT_MORE_THAN_PD_PANELS %d</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">PLURAL_ZERO_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="one">PLURAL_ONE_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="two">PLURAL_TWO_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="few">PLURAL_FEW_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="many">PLURAL_MANY_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="other">PLURAL_OTHER_IDLE_HEADER_PD_SELECTED %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">PLURAL_ZERO_CLOCK_OPT_SLEEP_TIME_C_PD_HOURS %d</item>
+        <item quantity="one">PLURAL_ONE_CLOCK_OPT_SLEEP_TIME_C_PD_HOURS %d</item>
+        <item quantity="two">PLURAL_TWO_CLOCK_OPT_SLEEP_TIME_C_PD_HOURS %d</item>
+        <item quantity="few">PLURAL_FEW_CLOCK_OPT_SLEEP_TIME_C_PD_HOURS %d</item>
+        <item quantity="many">PLURAL_MANY_CLOCK_OPT_SLEEP_TIME_C_PD_HOURS %d</item>
+        <item quantity="other">PLURAL_OTHER_CLOCK_OPT_SLEEP_TIME_C_PD_HOURS %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">PLURAL_ZERO_CLOCK_OPT_SLEEP_TIME_C_PD_MINUTES %d</item>
+        <item quantity="one">PLURAL_ONE_CLOCK_OPT_SLEEP_TIME_C_PD_MINUTES %d</item>
+        <item quantity="two">PLURAL_TWO_CLOCK_OPT_SLEEP_TIME_C_PD_MINUTES %d</item>
+        <item quantity="few">PLURAL_FEW_CLOCK_OPT_SLEEP_TIME_C_PD_MINUTES %d</item>
+        <item quantity="many">PLURAL_MANY_CLOCK_OPT_SLEEP_TIME_C_PD_MINUTES %d</item>
+        <item quantity="other">PLURAL_OTHER_CLOCK_OPT_SLEEP_TIME_C_PD_MINUTES %d</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">PLURAL_ZERO_TASKMGR_TPOP_PD_APPS_KEPT_OPEN_FOR_QUICK_LAUNCHING %d</item>
+        <item quantity="one">PLURAL_ONE_TASKMGR_TPOP_PD_APPS_KEPT_OPEN_FOR_QUICK_LAUNCHING %d</item>
+        <item quantity="two">PLURAL_TWO_TASKMGR_TPOP_PD_APPS_KEPT_OPEN_FOR_QUICK_LAUNCHING %d</item>
+        <item quantity="few">PLURAL_FEW_TASKMGR_TPOP_PD_APPS_KEPT_OPEN_FOR_QUICK_LAUNCHING %d</item>
+        <item quantity="many">PLURAL_MANY_TASKMGR_TPOP_PD_APPS_KEPT_OPEN_FOR_QUICK_LAUNCHING %d</item>
+        <item quantity="other">PLURAL_OTHER_TASKMGR_TPOP_PD_APPS_KEPT_OPEN_FOR_QUICK_LAUNCHING %d</item>
+    </plurals>
+</resources>

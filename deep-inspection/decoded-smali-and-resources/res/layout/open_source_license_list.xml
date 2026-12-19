@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.Toolbar android:theme="@style/EdgeSettingsMainActionBarStyle" android:layout_gravity="top" android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" />
+    <LinearLayout android:orientation="vertical" android:id="@id/activity_container" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="100.0" android:layout_below="@id/toolbar">
+        <com.samsung.app.honeyspace.edge.cocktailsettings.widget.RoundedCornerRelativeLayout android:id="@id/chunk_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ListView android:id="@id/open_source_license_listview" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </com.samsung.app.honeyspace.edge.cocktailsettings.widget.RoundedCornerRelativeLayout>
+        <View android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    </LinearLayout>
+    <ProgressBar android:id="@id/progressbar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" style="?android:progressBarStyleLarge" />
+</RelativeLayout>

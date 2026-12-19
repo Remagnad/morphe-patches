@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="40.0dp" android:width="40.0dp" android:drawable="@drawable/search_background_music_default_icon" />
+    <item android:height="@dimen/result_view_default_music_icon_size" android:width="@dimen/result_view_default_music_icon_size" android:drawable="@drawable/search_ic_music_default" android:top="@dimen/result_view_internet_item_icon_inset" android:start="@dimen/result_view_internet_item_icon_inset" />
+</layer-list>

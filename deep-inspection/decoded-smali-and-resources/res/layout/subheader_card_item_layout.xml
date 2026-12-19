@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/info_layout" android:tag="layout/subheader_card_item_layout_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/card_item_subheader_min_height" android:paddingStart="@dimen/card_item_subheader_padding_start_end" android:paddingEnd="@dimen/card_item_subheader_padding_start_end"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/primaryText" android:tag="binding_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" android:layout_centerVertical="true" android:layout_alignParentStart="true" style="@style/SearchCardSubHeaderTitle" />
+    <View android:background="@drawable/search_dash_line" android:layout_width="match_parent" android:layout_height="@dimen/common_footer_divider_height" android:layout_centerVertical="true" android:layout_marginStart="@dimen/result_view_sub_header_divider_margin_start" android:layout_toEndOf="@id/primaryText" />
+</RelativeLayout>

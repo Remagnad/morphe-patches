@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="defualt_item_count_for_gird_content_card">5</integer>
+    <integer name="result_view_grid_span_count">5</integer>
+</resources>

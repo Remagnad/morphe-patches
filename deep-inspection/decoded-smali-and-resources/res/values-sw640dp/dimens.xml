@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="default_edge_height">667.0dp</dimen>
+    <dimen name="default_edge_height_land">547.0dp</dimen>
+    <dimen name="default_wide_edge_width">138.0dp</dimen>
+    <dimen name="gesture_revolving_threshold">5.0dp</dimen>
+    <dimen name="gesture_revolving_threshold_to_out_of_screen">5.0dp</dimen>
+    <dimen name="global_edge_setting_button_bg_size">30.0dp</dimen>
+    <dimen name="global_edge_setting_button_container_height">62.0dp</dimen>
+    <dimen name="global_edge_setting_button_container_width">40.0dp</dimen>
+    <dimen name="global_edge_setting_button_size">20.0dp</dimen>
+    <dimen name="global_edge_setting_margin_right">24.0dp</dimen>
+    <dimen name="new_badge_right_margin">10.0dp</dimen>
+    <dimen name="new_badge_top_margin">16.0dp</dimen>
+    <dimen name="panel_description_layout_padding_left">24.0dp</dimen>
+    <dimen name="panel_description_layout_padding_right">24.0dp</dimen>
+    <dimen name="panel_index_current_icon_width">7.0dp</dimen>
+    <dimen name="panel_index_icon_padding_left">4.0dp</dimen>
+    <dimen name="panel_index_padding_strat">12.0dp</dimen>
+    <dimen name="panel_index_view_height">7.0dp</dimen>
+    <dimen name="panel_index_view_margin_top">7.0dp</dimen>
+    <dimen name="panel_title_arrow_padding">4.0dp</dimen>
+    <dimen name="panel_title_layout_width">222.0dp</dimen>
+    <dimen name="setting_handle_size_default">114.0dp</dimen>
+    <dimen name="setting_handle_size_largest">180.0dp</dimen>
+    <dimen name="setting_handle_size_smallest">65.0dp</dimen>
+    <dimen name="trigger_layout_height">740.0dp</dimen>
+    <dimen name="trigger_layout_height_land">625.0dp</dimen>
+    <dimen name="trigger_margin_top">64.5dp</dimen>
+    <dimen name="trigger_width_middle">8.0dp</dimen>
+    <dimen name="trigger_width_thick">11.0dp</dimen>
+    <dimen name="trigger_width_thin">5.0dp</dimen>
+    <dimen name="window_width_on_touch_trigger">14.0dp</dimen>
+</resources>

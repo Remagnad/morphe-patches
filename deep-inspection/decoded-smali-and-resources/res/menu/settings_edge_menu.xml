@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/tw_ic_ab_search_mtrl" android:id="@id/search_panel" android:title="@string/search" android:contentDescription="@string/search" app:iconTint="@color/menu_icon_color" app:showAsAction="ifRoom" />
+    <item android:id="@id/reorder" android:title="@string/settings_reorder" android:showAsAction="never" />
+    <item android:id="@id/uninstall" android:title="@string/settings_uninstall" android:showAsAction="never" />
+    <item android:id="@id/hide_on_lock_screen" android:title="@string/settings_hide_on_lock_screen" android:showAsAction="never" />
+</menu>

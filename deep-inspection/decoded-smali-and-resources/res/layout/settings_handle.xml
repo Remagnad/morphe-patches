@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/root_view" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/coordinator" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.appbar.AppBarLayout android:id="@id/appBarLayout" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="match_parent" style="@style/Widget.Edge.AppBarLayout">
+            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/collapsing_toolbar" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_scrollFlags="scroll|exitUntilCollapsed|snap" app:subtitle="" app:title="@string/settings_handle_title" app:toolbarId="@id/toolbar" style="@style/Widget.Edge.CollapsingToolbar">
+                <androidx.appcompat.widget.Toolbar android:theme="@style/EdgeSettingsMainActionBarStyle" android:layout_gravity="bottom" android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" android:backgroundTint="@color/sec_widget_round_and_bgcolor" app:layout_collapseMode="pin" />
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/toolbar" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <LinearLayout android:gravity="start" android:orientation="horizontal" android:id="@id/content_start_pane" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.0" />
+            <LinearLayout android:orientation="vertical" android:id="@id/activity_container" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="100.0">
+                <LinearLayout android:id="@id/pref_text" android:background="@color/sec_widget_round_and_bgcolor" android:paddingBottom="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/list_item_inner_padding" android:paddingEnd="@dimen/list_item_inner_padding">
+                    <TextView android:ellipsize="marquee" android:id="@id/text" android:fadingEdge="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_handle_description_multi_window" android:singleLine="false" style="@style/BasicDescriptionLight" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/fragment_container" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="100.0" />
+                <View android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="20.0dp" />
+            </LinearLayout>
+            <LinearLayout android:gravity="start" android:orientation="horizontal" android:id="@id/content_end_pane" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.0" />
+        </LinearLayout>
+        <RelativeLayout android:id="@id/handle_root_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/toolbar">
+            <com.samsung.app.honeyspace.edge.cocktailsettings.HandleListLayout android:orientation="vertical" android:id="@id/handle_right_layout" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_alignParentRight="true">
+                <FrameLayout android:id="@id/handle_right" android:focusable="true" android:layout_width="match_parent" android:layout_height="@dimen/settings_handle_small_height" android:contentDescription="@string/edge_handler_tool_tip">
+                    <ImageView android:layout_gravity="right" android:id="@id/handle_right_bg" android:tag="handle" android:background="@drawable/edge_screen_handler_bg_r" android:layout_width="@dimen/settings_handle_trigger_width" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="right" android:id="@id/handle_right_stroke" android:background="@drawable/edge_handler_stroke_right" android:layout_width="@dimen/settings_handle_trigger_width" android:layout_height="match_parent" />
+                    <FrameLayout android:layout_gravity="right|center" android:id="@id/move_right_icon_container" android:layout_width="@dimen/settings_handle_move_icon_container_width" android:layout_height="@dimen/settings_handle_move_icon_container_width">
+                        <ImageView android:layout_gravity="center" android:id="@id/move_right_icon" android:tag="handleIcon" android:background="@drawable/edge_ic_handler_stroke" android:layout_width="@dimen/settings_handle_move_icon_width" android:layout_height="@dimen/settings_handle_move_icon_width" />
+                    </FrameLayout>
+                </FrameLayout>
+            </com.samsung.app.honeyspace.edge.cocktailsettings.HandleListLayout>
+            <com.samsung.app.honeyspace.edge.cocktailsettings.HandleListLayout android:orientation="vertical" android:id="@id/handle_left_layout" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_alignParentLeft="true">
+                <FrameLayout android:id="@id/handle_left" android:focusable="true" android:layout_width="match_parent" android:layout_height="@dimen/settings_handle_small_height" android:contentDescription="@string/edge_handler_tool_tip">
+                    <ImageView android:layout_gravity="left" android:id="@id/handle_left_bg" android:tag="handle" android:background="@drawable/edge_screen_handler_bg_l" android:layout_width="@dimen/settings_handle_trigger_width" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="left" android:id="@id/handle_left_stroke" android:background="@drawable/edge_handler_stroke_left" android:layout_width="@dimen/settings_handle_trigger_width" android:layout_height="match_parent" />
+                    <FrameLayout android:layout_gravity="left|center" android:id="@id/move_left_icon_container" android:layout_width="@dimen/settings_handle_move_icon_container_width" android:layout_height="@dimen/settings_handle_move_icon_container_width">
+                        <ImageView android:layout_gravity="center" android:id="@id/move_left_icon" android:tag="handleIcon" android:background="@drawable/edge_ic_handler_stroke" android:layout_width="@dimen/settings_handle_move_icon_width" android:layout_height="@dimen/settings_handle_move_icon_width" />
+                    </FrameLayout>
+                </FrameLayout>
+            </com.samsung.app.honeyspace.edge.cocktailsettings.HandleListLayout>
+        </RelativeLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</RelativeLayout>

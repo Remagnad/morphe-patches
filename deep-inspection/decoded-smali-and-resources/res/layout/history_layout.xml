@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/history_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:paddingBottom="@dimen/search_recent_chip_title_padding_bottom" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/search_recent_chip_title_padding_start" android:paddingEnd="0.0dp">
+            <TextView android:textAppearance="@style/SecSemiBold" android:textSize="13.0sp" android:textColor="@color/search_header_text_color" android:ellipsize="end" android:paddingTop="@dimen/search_recent_chip_title_padding_top" android:paddingBottom="@dimen/search_recent_chip_title_padding_bottom" android:focusableInTouchMode="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/history" android:maxLines="1" android:layout_weight="1.0" android:importantForAccessibility="yes" android:accessibilityHeading="true" />
+            <RelativeLayout android:gravity="end|bottom" android:layout_gravity="end" android:id="@id/chip_clear_all" android:clickable="true" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:paddingStart="0.0dp" android:paddingEnd="@dimen/search_recent_chip_clear_all_padding_end">
+                <TextView android:textAppearance="@style/SecSemiBold" android:textSize="@dimen/search_recent_chip_clear_all_text_size" android:textColor="@color/search_header_clear_all_text_color" android:id="@id/clear_all_tv" android:background="@drawable/ripple_chip_clear_all" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/search_chip_clear_all" android:maxLines="1" android:importantForAccessibility="yes" android:paddingHorizontal="@dimen/search_recent_chip_clear_all_text_padding_start_end" android:paddingVertical="@dimen/search_recent_chip_clear_all_text_padding_top_bottom" android:accessibilityHeading="true" />
+            </RelativeLayout>
+        </LinearLayout>
+        <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/search_recent_chip_group_padding_start_end">
+            <com.google.android.material.chip.ChipGroup android:gravity="start" android:id="@id/chip_group" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="@dimen/search_recent_chip_group_height" android:animateLayoutChanges="true" app:chipSpacingHorizontal="@dimen/search_recent_chip_group_spacing" app:singleLine="true" />
+        </HorizontalScrollView>
+    </LinearLayout>
+    <ScrollView android:id="@id/no_recent_searches" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textAppearance="@style/SecRegular" android:textSize="17.0sp" android:textColor="@color/settings_text_desc_color" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/no_recent_searches" android:layout_marginStart="20.0dp" android:layout_marginEnd="20.0dp" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

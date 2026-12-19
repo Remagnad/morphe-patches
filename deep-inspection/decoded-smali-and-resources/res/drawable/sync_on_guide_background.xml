@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <stroke android:width="@dimen/sync_on_page_guide_layout_background_stroke_width" android:color="@color/sync_on_guide_stroke_color" />
+    <corners android:radius="@dimen/sync_on_page_guide_layout_background_radius" />
+</shape>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/stacked_widget_bg_radius" />
+    <stroke android:width="@dimen/stacked_widget_edit_page_bg_stroke_width" android:color="@color/stacked_widget_edit_page_bg_stroke_color" />
+</shape>

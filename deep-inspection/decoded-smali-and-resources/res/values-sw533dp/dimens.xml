@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="default_edge_height">600.2969dp</dimen>
+    <dimen name="default_edge_height_land">454.29688dp</dimen>
+    <dimen name="default_wide_edge_width">124.19998dp</dimen>
+    <dimen name="gesture_revolving_threshold">10.0dp</dimen>
+    <dimen name="gesture_revolving_threshold_to_out_of_screen">10.0dp</dimen>
+    <dimen name="global_edge_setting_button_bg_size">27.0dp</dimen>
+    <dimen name="global_edge_setting_button_container_height">55.799988dp</dimen>
+    <dimen name="global_edge_setting_button_container_width">36.0dp</dimen>
+    <dimen name="global_edge_setting_button_size">19.0dp</dimen>
+    <dimen name="global_edge_setting_margin_right">21.599976dp</dimen>
+    <dimen name="new_badge_right_margin">9.0dp</dimen>
+    <dimen name="new_badge_top_margin">14.399994dp</dimen>
+    <dimen name="panel_description_layout_padding_left">21.599976dp</dimen>
+    <dimen name="panel_description_layout_padding_right">21.599976dp</dimen>
+    <dimen name="panel_index_current_icon_width">6.1999817dp</dimen>
+    <dimen name="panel_index_icon_padding_left">3.5dp</dimen>
+    <dimen name="panel_index_padding_strat">10.599976dp</dimen>
+    <dimen name="panel_index_view_height">8.0dp</dimen>
+    <dimen name="panel_index_view_margin_top">8.0dp</dimen>
+    <dimen name="panel_title_arrow_padding">3.5999756dp</dimen>
+    <dimen name="panel_title_layout_width">199.79999dp</dimen>
+    <dimen name="setting_handle_size_default">130.1dp</dimen>
+    <dimen name="setting_handle_size_largest">205.5dp</dimen>
+    <dimen name="setting_handle_size_smallest">74.19998dp</dimen>
+    <dimen name="trigger_layout_height">666.0dp</dimen>
+    <dimen name="trigger_layout_height_land">513.0dp</dimen>
+    <dimen name="trigger_margin_top">58.049988dp</dimen>
+    <dimen name="trigger_width_middle">6.0dp</dimen>
+    <dimen name="trigger_width_thick">8.0dp</dimen>
+    <dimen name="trigger_width_thin">4.0dp</dimen>
+    <dimen name="window_width_on_touch_trigger">12.599976dp</dimen>
+</resources>

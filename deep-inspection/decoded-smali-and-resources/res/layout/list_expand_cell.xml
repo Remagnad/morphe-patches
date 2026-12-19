@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.widgetlist.presentation.ListExpandCell android:id="@id/expand_cell" android:tag="layout/list_expand_cell_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:tag="binding_1" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.honeyspace.ui.honeypots.widgetlist.presentation.ListExpandCellPreview android:layout_gravity="center" android:id="@id/expand_cell_preview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="noHideDescendants">
+            <ImageView android:layout_gravity="center" android:id="@id/expand_cell_image" android:tag="binding_2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </com.honeyspace.ui.honeypots.widgetlist.presentation.ListExpandCellPreview>
+        <TextView android:textSize="@dimen/widget_cell_label_size" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@id/expand_cell_label" android:tag="binding_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sec" android:breakStrategy="simple" android:textFontWeight="600" />
+        <TextView android:textSize="@dimen/widget_cell_label_size" android:gravity="center" android:layout_gravity="center" android:id="@id/expand_cell_span" android:tag="binding_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:fontFamily="sec" android:textFontWeight="400" />
+        <TextView android:textSize="@dimen/widget_cell_label_size" android:gravity="center" android:layout_gravity="center" android:id="@id/expand_cell_description" android:tag="binding_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" android:fontFamily="sec" android:paddingHorizontal="7.0dp" android:textFontWeight="400" />
+    </LinearLayout>
+</com.honeyspace.ui.honeypots.widgetlist.presentation.ListExpandCell>

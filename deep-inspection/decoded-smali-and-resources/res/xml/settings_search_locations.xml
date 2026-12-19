@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="@string/search_settings_apps_to_search_in_desc" app:singleLineTitle="false" />
+    <PreferenceCategory android:key="pref_category_apps" />
+</PreferenceScreen>

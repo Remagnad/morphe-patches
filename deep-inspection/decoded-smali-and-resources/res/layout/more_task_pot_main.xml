@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/moreapps" android:tag="layout/more_task_pot_main_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.honeyspace.ui.honeypots.hotseat.presentation.MoreTaskRecyclerView android:scrollbarThumbVertical="@drawable/more_task_scroll_bar" android:id="@id/recycler_view" android:background="@drawable/more_task_window_bg" android:paddingTop="@dimen/more_task_window_top_bottom_padding" android:paddingBottom="@dimen/more_task_window_top_bottom_padding" android:scrollbars="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="0.0dp" android:paddingStart="@dimen/more_task_window_left_right_padding" android:paddingEnd="@dimen/more_task_window_left_right_padding" />
+</LinearLayout>

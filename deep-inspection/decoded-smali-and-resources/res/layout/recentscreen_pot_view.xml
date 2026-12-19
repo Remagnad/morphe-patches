@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:orientation="vertical" android:id="@id/recentContainer" android:tag="layout/recentscreen_pot_view_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/subViewContainer" android:tag="binding_1" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include android:id="@id/searchContainer" layout="@layout/search_layout" />
+        <include android:id="@id/searchContainerTablet" layout="@layout/search_layout_tablet" />
+        <include android:id="@id/moreContainer" layout="@layout/more_option_layout" />
+        <include android:id="@id/moreContainerTablet" layout="@layout/more_option_layout_tablet" />
+        <include android:id="@id/fgsButtonContainer" layout="@layout/fgs_button_layout" />
+    </FrameLayout>
+    <include android:id="@id/handOffContainer" layout="@layout/hand_off_layout" />
+</FrameLayout>

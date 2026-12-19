@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.folder.presentation.OpenPopupFolderContainer android:id="@id/folder_container" android:tag="layout/open_popup_folder_container_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="@dimen/folder_elevation_popup"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.honeyspace.ui.honeypots.folder.presentation.ColorBackground android:id="@id/colorBackground" android:tag="binding_1" android:background="@color/popup_folder_wallpaper_background_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipToOutline="true" />
+    <com.honeyspace.ui.honeypots.folder.presentation.BlurBackground android:id="@id/blur_background" android:tag="binding_2" android:background="@drawable/folder_background_transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:alpha="0.3" android:clipToOutline="true" />
+    <ImageView android:id="@id/add_apps" android:tag="binding_3" android:foreground="@drawable/option_button_background_focus" android:src="@drawable/add_apps_button_popup" android:contentDescription="@string/add_application" android:tooltipText="@string/add_application" style="@style/OptionButtonStyle" />
+    <com.honeyspace.ui.honeypots.folder.presentation.OpenFolderColorButton android:id="@id/folder_color" android:tag="binding_4" android:foreground="@drawable/option_button_selector" android:src="@drawable/palette_color_button_border" android:contentDescription="@string/folder_color" android:tooltipText="@string/folder_color" style="@style/OptionButtonStyle" />
+    <include android:id="@id/folder_title" layout="@layout/open_popup_folder_title" />
+    <ViewStub android:id="@id/palette_stub" android:tag="binding_5" android:layout="@layout/open_folder_color_palette" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.honeyspace.ui.honeypots.folder.presentation.OpenFolderFRView android:layout_gravity="center_horizontal" android:id="@id/folder_fr_view" android:tag="binding_6" android:layout_width="wrap_content" android:layout_height="match_parent" />
+    <ViewStub android:layout_gravity="bottom" android:id="@id/folder_page_indicator_stub" android:tag="binding_7" android:layout="@layout/page_indicator" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</com.honeyspace.ui.honeypots.folder.presentation.OpenPopupFolderContainer>

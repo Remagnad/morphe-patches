@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_gravity="left|center" android:id="@id/global_edge_setting_bg" android:background="@drawable/global_edge_setting_bg" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/global_edge_setting_button_bg_size" android:layout_height="@dimen/global_edge_setting_button_bg_size">
+        <ImageView android:layout_gravity="center" android:id="@id/global_edge_setting_btn" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/global_edge_setting_button_size" android:layout_height="@dimen/global_edge_setting_button_size" android:src="@drawable/edge_btn_panelsetting_mtrl" android:tint="@color/global_setting_btn_color" android:tintMode="src_in" />
+    </FrameLayout>
+    <FrameLayout android:gravity="center" android:layout_gravity="right|top" android:id="@id/global_setting_noti_badge" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/new_badge_size" android:layout_height="@dimen/new_badge_size" android:layout_marginTop="@dimen/new_badge_top_margin" android:layout_marginRight="@dimen/new_badge_right_margin" android:elevation="@dimen/global_edge_setting_badge_elevation">
+        <ImageView android:layout_width="@dimen/new_badge_img_size" android:layout_height="@dimen/new_badge_img_size" android:src="@drawable/tw_noti_badge_mtrl" />
+    </FrameLayout>
+</merge>

@@ -1,0 +1,131 @@
+.class public final Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;
+.super Lcom/honeyspace/ui/common/quickoption/GlobalOption;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$Companion;
+    }
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$Companion;
+
+.field private static final REMOVE_FROM_APP:Lcom/honeyspace/ui/common/quickoption/GlobalOption$Factory;
+
+
+# instance fields
+.field private final honeySharedData:Lcom/honeyspace/sdk/HoneySharedData;
+
+.field private final scope:Lkotlinx/coroutines/CoroutineScope;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$Companion;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$Companion;-><init>(Lkotlin/jvm/internal/f;)V
+
+    sput-object v0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;->Companion:Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$Companion;
+
+    new-instance v0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$Companion$REMOVE_FROM_APP$1;
+
+    invoke-direct {v0}, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$Companion$REMOVE_FROM_APP$1;-><init>()V
+
+    sput-object v0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;->REMOVE_FROM_APP:Lcom/honeyspace/ui/common/quickoption/GlobalOption$Factory;
+
+    return-void
+.end method
+
+.method private constructor <init>(Landroid/content/Context;Lcom/honeyspace/sdk/quickoption/PopupAnchorInfo;Lcom/honeyspace/ui/common/entity/HoneyPot;Lcom/honeyspace/sdk/HoneySharedData;Lkotlinx/coroutines/CoroutineScope;)V
+    .locals 6
+
+    .line 2
+    sget v1, Lcom/honeyspace/ui/common/R$drawable;->quick_option_ic_remove:I
+
+    .line 3
+    sget v2, Lcom/honeyspace/ui/common/R$string;->quick_option_remove_denylist_shortcut:I
+
+    move-object v0, p0
+
+    move-object v3, p2
+
+    move-object v4, p1
+
+    move-object v5, p3
+
+    .line 4
+    invoke-direct/range {v0 .. v5}, Lcom/honeyspace/ui/common/quickoption/GlobalOption;-><init>(IILcom/honeyspace/sdk/quickoption/PopupAnchorInfo;Landroid/content/Context;Lcom/honeyspace/ui/common/entity/HoneyPot;)V
+
+    .line 5
+    iput-object p4, p0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;->honeySharedData:Lcom/honeyspace/sdk/HoneySharedData;
+
+    .line 6
+    iput-object p5, p0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;->scope:Lkotlinx/coroutines/CoroutineScope;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Landroid/content/Context;Lcom/honeyspace/sdk/quickoption/PopupAnchorInfo;Lcom/honeyspace/ui/common/entity/HoneyPot;Lcom/honeyspace/sdk/HoneySharedData;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/internal/f;)V
+    .locals 0
+
+    .line 1
+    invoke-direct/range {p0 .. p5}, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;-><init>(Landroid/content/Context;Lcom/honeyspace/sdk/quickoption/PopupAnchorInfo;Lcom/honeyspace/ui/common/entity/HoneyPot;Lcom/honeyspace/sdk/HoneySharedData;Lkotlinx/coroutines/CoroutineScope;)V
+
+    return-void
+.end method
+
+.method public static final synthetic access$getHoneySharedData$p(Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;)Lcom/honeyspace/sdk/HoneySharedData;
+    .locals 0
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;->honeySharedData:Lcom/honeyspace/sdk/HoneySharedData;
+
+    return-object p0
+.end method
+
+.method public static final synthetic access$getREMOVE_FROM_APP$cp()Lcom/honeyspace/ui/common/quickoption/GlobalOption$Factory;
+    .locals 1
+
+    sget-object v0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;->REMOVE_FROM_APP:Lcom/honeyspace/ui/common/quickoption/GlobalOption$Factory;
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public onClick(Landroid/view/View;)V
+    .locals 7
+
+    const-string v0, "view"
+
+    invoke-static {p1, v0}, Lgi/k;->m(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-super {p0, p1}, Lcom/honeyspace/ui/common/quickoption/GlobalOption;->onClick(Landroid/view/View;)V
+
+    iget-object v1, p0, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;->scope:Lkotlinx/coroutines/CoroutineScope;
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    new-instance v4, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$onClick$1;
+
+    const/4 p1, 0x0
+
+    invoke-direct {v4, p0, p1}, Lcom/honeyspace/ui/common/quickoption/RemoveFromApp$onClick$1;-><init>(Lcom/honeyspace/ui/common/quickoption/RemoveFromApp;Lkotlin/coroutines/Continuation;)V
+
+    const/4 v5, 0x3
+
+    const/4 v6, 0x0
+
+    invoke-static/range {v1 .. v6}, Lkotlinx/coroutines/BuildersKt;->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lum/e;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+
+    return-void
+.end method

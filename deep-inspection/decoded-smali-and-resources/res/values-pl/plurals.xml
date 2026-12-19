@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Można dodać maksymalnie %d widget ze stosu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Można dodać maksymalnie %d widgety ze stosu.</item>
+        <item quantity="many">Można dodać maksymalnie %d widgetów ze stosu.</item>
+        <item quantity="other">Można dodać maksymalnie %d widgetu ze stosu.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pozostała dziś %d godzina</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pozostały dziś %d godziny</item>
+        <item quantity="many">Pozostało dziś %d godzin</item>
+        <item quantity="other">Pozostało dziś %d godziny</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pozostała dziś %d minuta</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pozostały dziś %d minuty</item>
+        <item quantity="many">Pozostało dziś %d minut</item>
+        <item quantity="other">Pozostało dziś %d minuty</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aktywna w tle</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d aktywne w tle</item>
+        <item quantity="many">%d aktywnych w tle</item>
+        <item quantity="other">%d aktywnej w tle</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element aktywny w tle</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elementy aktywne w tle</item>
+        <item quantity="many">%d elementów aktywnych w tle</item>
+        <item quantity="other">%d elementu aktywnego w tle</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nowe powiadomienie</item>
+        <item quantity="few">%d nowe powiadomienia</item>
+        <item quantity="many">%d nowych powiadomień</item>
+        <item quantity="other">%d nowego powiadomienia</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Można wybrać maksymalnie %d panel.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Można wybrać maksymalnie %d panele.</item>
+        <item quantity="many">Można wybrać maksymalnie %d paneli.</item>
+        <item quantity="other">Można wybrać maksymalnie %d paneli.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s, %2$s lub %3$d inna aplikacja</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$s, %2$s lub %3$d inne aplikacje</item>
+        <item quantity="many">%1$s, %2$s lub %3$d innych aplikacji</item>
+        <item quantity="other">%1$s, %2$s lub %3$d innej aplikacji</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Wybranych: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Wybranych: %d</item>
+        <item quantity="many">Wybranych: %d</item>
+        <item quantity="other">Wybranych: %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Czas snu: %d godzina</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Czas snu: %d godziny</item>
+        <item quantity="many">Czas snu: %d godzin</item>
+        <item quantity="other">Czas snu: %d godziny</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Czas snu: %d minuta</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Czas snu: %d minuty</item>
+        <item quantity="many">Czas snu: %d minut</item>
+        <item quantity="other">Czas snu: %d minuty</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Masz otwartą %d aplikację, aby korzystać z szybkiego uruchamiania.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Masz otwarte %d aplikacje, aby korzystać z szybkiego uruchamiania.</item>
+        <item quantity="many">Masz otwartych %d aplikacji, aby korzystać z szybkiego uruchamiania.</item>
+        <item quantity="other">Masz otwarte %d aplikacji, aby korzystać z szybkiego uruchamiania.</item>
+    </plurals>
+</resources>

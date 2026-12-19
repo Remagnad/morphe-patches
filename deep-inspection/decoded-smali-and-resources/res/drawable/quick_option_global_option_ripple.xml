@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset android:insetTop="@dimen/quick_option_global_option_ripple_top_padding" android:insetBottom="@dimen/quick_option_global_option_ripple_bottom_padding"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ripple android:color="@color/quick_option_global_option_ripple_color">
+        <item android:id="@android:id/mask">
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/quick_option_global_option_ripple_radius" />
+                <solid android:color="?android:colorAccent" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

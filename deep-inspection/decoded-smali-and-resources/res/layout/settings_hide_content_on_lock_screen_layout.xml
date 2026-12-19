@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="start" android:orientation="horizontal" android:id="@id/content_start_pane" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.0" />
+    <LinearLayout android:orientation="vertical" android:id="@id/activity_container" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="100.0">
+        <LinearLayout android:id="@id/pref_text" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/list_item_inner_padding" android:paddingEnd="@dimen/list_item_inner_padding">
+            <TextView android:ellipsize="marquee" android:id="@id/text" android:fadingEdge="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_hide_content_on_lock_screen_summary" android:singleLine="false" style="@style/BasicDescriptionLight" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/fragment_root_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:id="@id/setting_prefs_fragment_container" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <View android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="16.0dp" />
+        </LinearLayout>
+        <View android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:gravity="start" android:orientation="horizontal" android:id="@id/content_end_pane" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.0" />
+</LinearLayout>

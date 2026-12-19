@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="72.0dp" android:width="72.0dp" android:viewportWidth="72.0" android:viewportHeight="72.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/search_bar_more_button_color" android:pathData="M36,50.25C38.484,50.25 40.5,52.266 40.5,54.75C40.5,57.234 38.484,59.25 36,59.25C33.516,59.25 31.5,57.234 31.5,54.75C31.5,52.266 33.516,50.25 36,50.25ZM36,31.5C38.484,31.5 40.5,33.516 40.5,36C40.5,38.484 38.484,40.5 36,40.5C33.516,40.5 31.5,38.484 31.5,36C31.5,33.516 33.516,31.5 36,31.5ZM36,12.75C38.484,12.75 40.5,14.766 40.5,17.25C40.5,19.734 38.484,21.75 36,21.75C33.516,21.75 31.5,19.734 31.5,17.25C31.5,14.766 33.516,12.75 36,12.75Z" android:strokeColor="#00000000" android:strokeWidth="1.0" android:fillType="nonZero" />
+</vector>

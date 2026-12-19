@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.workspace.presentation.MinusOneSwitch android:id="@id/minus_one_switch_container" android:tag="layout/minus_one_switch_0" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.SwitchCompat android:textColor="@color/minus_one_switch_text_color" android:ellipsize="end" android:layout_gravity="center" android:id="@id/minus_one_switch" android:tag="binding_1" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLines="1" android:fontFamily="sec" android:textDirection="locale" android:textFontWeight="400" />
+</com.honeyspace.ui.honeypots.workspace.presentation.MinusOneSwitch>

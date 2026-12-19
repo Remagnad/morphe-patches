@@ -1,0 +1,55 @@
+.class public final synthetic Lcom/android/systemui/shared/rotation/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic e:I
+
+.field public final synthetic h:Lcom/android/systemui/shared/rotation/FloatingRotationButton;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/android/systemui/shared/rotation/FloatingRotationButton;I)V
+    .locals 0
+
+    iput p2, p0, Lcom/android/systemui/shared/rotation/a;->e:I
+
+    iput-object p1, p0, Lcom/android/systemui/shared/rotation/a;->h:Lcom/android/systemui/shared/rotation/FloatingRotationButton;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    iget v0, p0, Lcom/android/systemui/shared/rotation/a;->e:I
+
+    iget-object p0, p0, Lcom/android/systemui/shared/rotation/a;->h:Lcom/android/systemui/shared/rotation/FloatingRotationButton;
+
+    packed-switch v0, :pswitch_data_0
+
+    goto :goto_0
+
+    :pswitch_0
+    invoke-static {p0}, Lcom/android/systemui/shared/rotation/FloatingRotationButton;->a(Lcom/android/systemui/shared/rotation/FloatingRotationButton;)V
+
+    return-void
+
+    :goto_0
+    invoke-static {p0}, Lcom/android/systemui/shared/rotation/FloatingRotationButton;->b(Lcom/android/systemui/shared/rotation/FloatingRotationButton;)V
+
+    return-void
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method

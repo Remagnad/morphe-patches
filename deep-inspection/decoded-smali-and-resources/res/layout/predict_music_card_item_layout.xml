@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/predict_music_card_item_layout_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:foreground="@drawable/search_ripple_background_list_rounded"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="center" android:id="@id/icon" android:background="@drawable/search_card_item_image_container_01" android:layout_width="@dimen/prediction_melon_image_width" android:layout_height="@dimen/prediction_melon_image_height" android:scaleType="centerCrop" android:clipToOutline="true" />
+    <com.honeyspace.search.ui.honeypot.presentation.content.ContrastTextView android:textSize="@dimen/task_suggestion_app_item_title_text_size" android:textColor="@color/suggestion_item_name_color" android:gravity="center" android:id="@id/label" android:tag="binding_1" android:layout_width="@dimen/prediction_melon_image_width" android:layout_height="wrap_content" android:layout_marginTop="@dimen/prediction_melon_text_top_margin" android:singleLine="true" app:contrastColor="@color/highlight_text_color" />
+</LinearLayout>

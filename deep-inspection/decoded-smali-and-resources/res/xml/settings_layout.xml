@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen android:title="@string/search_settings_title" android:key="setting_title_privacy"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_suggested_apps" android:key="key_show_suggested_apps" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_search_suggestions" android:key="key_show_search_suggestion" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_suggested_settings" android:key="key_show_suggested_settings" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_app_options_searches" android:key="key_show_app_options_searches" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_downloads_and_screenshots" android:key="key_show_downloads_screenshots" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_search_history" android:key="key_show_search_history" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_popular_searches" android:key="key_show_hot_words" app:isPreferenceVisible="false" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/search_settings_show_hidden_apps" android:key="key_show_hidden_apps" />
+    <androidx.preference.PreferenceCategory>
+        <androidx.preference.Preference android:title="@string/search_settings_customization_service" android:key="key_customization_service" app:isPreferenceVisible="false" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/search_settings_category_privacy" app:isPreferenceVisible="false">
+        <androidx.preference.Preference android:title="@string/search_settings_privacy_policy" android:key="key_privacy_notice" app:isPreferenceVisible="false" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory>
+        <androidx.preference.Preference android:title="@string/search_settings_reset_settings" android:key="key_reset_settings" />
+        <androidx.preference.Preference android:title="@string/search_settings_contact_us" android:key="key_contact_us" app:isPreferenceVisible="false" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory />
+</androidx.preference.PreferenceScreen>

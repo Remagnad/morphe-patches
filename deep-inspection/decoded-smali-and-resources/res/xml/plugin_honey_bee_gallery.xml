@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bee apps:beeCategory="Search" apps:beeIcon="@drawable/textinput_universal_search_ic_gallery" apps:beeId="plugin_honey_bee_gallery" apps:beeIgnoreTint="false" apps:beeLabel="@string/plugin_honeyboard_gallery" apps:beeUseExpandView="true"
+  xmlns:apps="http://schemas.android.com/apk/res-auto" />

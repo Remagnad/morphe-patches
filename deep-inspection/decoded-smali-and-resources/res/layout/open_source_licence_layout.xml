@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.Toolbar android:theme="@style/ToolbarStyle" android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" />
+    <ScrollView android:background="@color/open_source_licenses_background_color" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="@dimen/open_source_license_text_size" android:textColor="@color/open_source_licenses_text_color" android:gravity="center_vertical" android:id="@id/text_open_source_licenses" android:focusable="false" android:clickable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/open_source_license_margin_top" android:layout_marginBottom="@dimen/open_source_license_margin_top" android:layout_marginStart="@dimen/open_source_license_margin_start" android:layout_marginEnd="@dimen/open_source_license_margin_start" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

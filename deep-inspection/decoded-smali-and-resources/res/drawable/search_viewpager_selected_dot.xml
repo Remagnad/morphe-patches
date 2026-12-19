@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="5.0dp" android:bottom="10.0dp" android:start="6.0dp" android:end="6.0dp">
+        <shape android:shape="oval" android:useLevel="false">
+            <solid android:color="@color/tip_card_selected_dot_color" />
+            <size android:height="7.0dp" android:width="7.0dp" />
+        </shape>
+    </item>
+</layer-list>

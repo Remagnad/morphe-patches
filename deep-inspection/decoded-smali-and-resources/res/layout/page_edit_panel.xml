@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.homescreen.pageedit.PageEditPanel android:gravity="center" android:layout_gravity="center|bottom" android:orientation="horizontal" android:id="@id/page_edit_panel" android:tag="layout/page_edit_panel_0" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.honeyspace.ui.honeypots.homescreen.pageedit.WallpaperButton android:tag="binding_1" android:text="@string/wallpaper_button_text" android:maxLines="2" style="@style/PageEditButtonStyle" />
+    <com.honeyspace.ui.honeypots.homescreen.pageedit.ThemeButton android:tag="binding_2" android:text="@string/theme_button_text" style="@style/PageEditButtonStyle" />
+    <com.honeyspace.ui.honeypots.homescreen.pageedit.WidgetButton android:tag="binding_3" android:text="@string/widget_button_text" style="@style/PageEditButtonStyle" />
+    <com.honeyspace.ui.honeypots.homescreen.pageedit.HomeSettingButton android:tag="binding_4" android:text="@string/home_setting_button_text" style="@style/PageEditButtonStyle" />
+</com.honeyspace.ui.honeypots.homescreen.pageedit.PageEditPanel>

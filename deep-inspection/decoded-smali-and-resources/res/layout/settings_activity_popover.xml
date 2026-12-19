@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/settings_main_pop_over_mode" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.Toolbar android:theme="@style/ToolbarStyle" android:layout_gravity="bottom" android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <View android:background="?roundedCornerColor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <fragment android:id="@id/screen_settings" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" class="com.android.homescreen.settings.SettingsFragment" />
+        <View android:background="?roundedCornerColor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

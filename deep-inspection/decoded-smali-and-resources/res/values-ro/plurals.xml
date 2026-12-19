@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate adăuga mai mult de %d widget comasat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot adăuga mai mult de %d widgeturi comasate.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Nu se pot adăuga mai mult de %d widgeturi comasate.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d oră rămasă azi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ore rămase azi</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d ore rămase azi</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d minut rămas azi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d minute rămase azi</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d minute rămase azi</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d activă în fundal</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d active în fundal</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d active în fundal</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element activ în fundal</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente active în fundal</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d elemente active în fundal</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d notificare nouă</item>
+        <item quantity="few">%d notificări noi</item>
+        <item quantity="other">%d de notificări noi</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate selecta mai mult de %d panou.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot selecta mai mult de %d panouri.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Nu se pot selecta mai mult de %d panouri.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s, %2$s sau încă %3$d aplicație</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$s, %2$s sau încă %3$d aplicații</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%1$s, %2$s sau încă %3$d aplicații</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">S-a selectat %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">S-au selectat %d</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">S-au selectat %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Durată somn: %d oră</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Durată somn: %d ore</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Durată somn: %d ore</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Durată somn: %d minut</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Durată somn: %d minute</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Durată somn: %d minute</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplicație menținută deschisă pentru lansare rapidă.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d aplicații menținute deschise pentru lansare rapidă.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d aplicații menținute deschise pentru lansare rapidă.</item>
+    </plurals>
+</resources>

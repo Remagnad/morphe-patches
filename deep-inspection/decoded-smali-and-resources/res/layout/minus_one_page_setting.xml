@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/home_settings_sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.Toolbar android:theme="@style/ToolbarStyle" android:id="@id/minus_one_page_setting_toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:background="?roundedCornerColor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <ScrollView android:id="@id/minus_one_page_setting_scrollview" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:descendantFocusability="beforeDescendants" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <androidx.appcompat.widget.SeslSwitchBar android:id="@id/minus_one_page_setting_switch_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/minus_one_page_setting_switch_bar_bottom_margin" style="@style/RobotoMedium" />
+                <LinearLayout android:orientation="vertical" android:background="@color/home_settings_sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/minus_one_page_setting_switch_bar_bottom_margin">
+                    <TextView android:theme="@style/MinusOneSettingHelpTextTheme" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/media_page_help_text" android:layout_marginStart="@dimen/home_mode_setting_help_text_side_padding" android:layout_marginEnd="@dimen/home_mode_setting_help_text_side_padding" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/minus_one_page_setting_selector" android:background="@color/minus_one_page_setting_selector_background_color" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </ScrollView>
+        <View android:background="?roundedCornerColor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

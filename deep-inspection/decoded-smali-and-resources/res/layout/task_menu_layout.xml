@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/task_menu_layout_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="@dimen/task_menu_padding_end"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.cardview.widget.CardView android:layout_width="wrap_content" android:layout_height="wrap_content" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="@dimen/task_menu_bg_radius" app:cardElevation="@dimen/task_menu_elevation" app:cardUseCompatPadding="true">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:id="@id/content" android:background="@drawable/task_menu_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipToOutline="true" />
+        </ScrollView>
+    </androidx.cardview.widget.CardView>
+</FrameLayout>

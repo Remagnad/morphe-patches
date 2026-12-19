@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/card_header_layout_0" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:tag="binding_1" android:focusable="false" android:clickable="false" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <RelativeLayout android:tag="binding_2" android:paddingTop="@dimen/card_header_padding_top" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="yes" android:paddingStart="@dimen/card_header_padding_start_end" android:paddingEnd="@dimen/card_header_padding_start_end">
+        <RelativeLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/card_header_min_height">
+            <TextView android:id="@id/header_action" android:tag="binding_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" style="@style/SearchCardHeaderActionTitle" />
+            <ImageView android:id="@id/header_icon" android:tag="binding_4" android:duplicateParentState="true" android:layout_width="@dimen/card_header_icon_size" android:layout_height="@dimen/card_header_icon_size" android:scaleType="fitCenter" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/card_header_icon_margin_end" android:layout_alignParentStart="true" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/header_title_group" android:paddingTop="@dimen/card_header_title_padding_top" android:paddingBottom="@dimen/card_header_title_padding_bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignWithParentIfMissing="true" android:importantForAccessibility="yes" android:layout_toStartOf="@id/header_action" android:layout_toEndOf="@id/header_icon">
+                <TextView android:id="@id/header_title" android:tag="binding_5" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SearchCardHeaderTitle" />
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+</LinearLayout>

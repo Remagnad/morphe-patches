@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.tasklist.presentation.TaskView android:orientation="horizontal" android:id="@id/taskView" android:tag="layout/vertical_list_task_layout_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:layout_gravity="end" android:id="@id/task_scene" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/task_scene_layout" />
+    <LinearLayout android:layout_gravity="start|top" android:orientation="horizontal" android:tag="binding_1" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <include android:id="@id/icon" layout="@layout/task_icon_layout" />
+        <TextView android:textSize="@dimen/vertical_list_app_label_textsize" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/label" android:tag="binding_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="@color/vertical_list_app_label_shadow_color" android:shadowDx="@integer/vertical_list_app_label_shadow_dx" android:shadowDy="@integer/vertical_list_app_label_shadow_dy" android:shadowRadius="@integer/vertical_list_app_label_shadow_radius" android:layout_marginStart="@dimen/vertical_list_task_scene_icon_gap" />
+    </LinearLayout>
+    <ViewStub android:layout_gravity="end|bottom" android:id="@id/task_lock_stub" android:tag="binding_3" android:layout="@layout/task_lock_layout" android:layout_width="@dimen/task_lock_button_size" android:layout_height="@dimen/task_lock_button_size" android:layout_marginBottom="@dimen/task_lock_button_margin_bottom" android:layout_marginEnd="@dimen/task_lock_button_margin_side" />
+    <include android:id="@id/digital_well_being" layout="@layout/digital_well_being_layout" />
+</com.honeyspace.ui.honeypots.tasklist.presentation.TaskView>

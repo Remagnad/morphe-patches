@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/running_task_container" android:tag="layout/running_task_pot_main_0" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.honeyspace.ui.common.NoScrollRecyclerView android:id="@id/recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" />
+    <ImageView android:layout_gravity="center" android:id="@id/more_task_button" android:tag="binding_1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

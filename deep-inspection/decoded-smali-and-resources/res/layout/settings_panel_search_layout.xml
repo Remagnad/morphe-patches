@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.percentlayout.widget.PercentRelativeLayout android:id="@id/root_layout" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.Toolbar android:layout_gravity="bottom" android:id="@id/search_toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" app:contentInsetStart="0.0dp" app:layout_collapseMode="pin">
+        <androidx.appcompat.widget.SearchView android:id="@id/search_view" android:layout_width="match_parent" android:layout_height="wrap_content" app:iconifiedByDefault="false" />
+    </androidx.appcompat.widget.Toolbar>
+    <ScrollView android:id="@id/search_result_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:layout_below="@id/search_toolbar">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <include android:id="@id/sub_header_installed" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/sub_title_with_progress" />
+            <FrameLayout android:id="@id/installed_search_container" android:layout_width="match_parent" android:layout_height="@dimen/settings_installed_list_height">
+                <TextView android:textSize="16.0dp" android:textColor="@color/settings_text_desc_color" android:ellipsize="end" android:layout_gravity="center" android:id="@id/installed_search_no_result_textview" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_results_found" android:lines="1" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/installed_search_result_list_view" android:paddingTop="@dimen/installed_search_result_list_view_padding_top" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="@dimen/settings_installed_list_height" android:listSelector="@android:color/transparent" />
+            </FrameLayout>
+            <include android:id="@id/sub_header_galaxy_apps" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/sub_title_with_progress" />
+            <FrameLayout android:id="@id/galaxyapps_search_container" android:layout_width="match_parent" android:layout_height="@dimen/settings_galaxy_apps_list_height">
+                <TextView android:textSize="16.0dp" android:textColor="@color/settings_text_desc_color" android:ellipsize="end" android:layout_gravity="center" android:id="@id/galaxyapps_search_no_result_textview" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_results_found" android:lines="1" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/galaxyapps_search_result_list_view" android:paddingTop="@dimen/galaxyapps_search_result_list_view_padding_top" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="@dimen/settings_galaxy_apps_list_height" android:listSelector="@android:color/transparent" android:layout_below="@id/sub_header_galaxy_apps" />
+            </FrameLayout>
+            <androidx.percentlayout.widget.PercentRelativeLayout android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:gravity="center" android:id="@id/view_more_in_galaxy_apps_button" android:layout_marginTop="@dimen/view_more_in_galaxy_btn_top_margin" android:layout_marginBottom="@dimen/view_more_in_galaxy_btn_bottom_margin" android:layout_centerHorizontal="true" app:layout_widthPercent="75.0%" style="@style/ContainedButtonStyle" />
+            </androidx.percentlayout.widget.PercentRelativeLayout>
+            <View android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </LinearLayout>
+    </ScrollView>
+    <com.samsung.app.honeyspace.edge.cocktailsettings.search.HistoryView android:id="@id/history_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/search_toolbar" />
+</androidx.percentlayout.widget.PercentRelativeLayout>

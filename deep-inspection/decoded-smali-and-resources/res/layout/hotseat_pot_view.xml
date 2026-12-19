@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.hotseat.presentation.HotseatContainer android:gravity="top" android:id="@id/hotseat_container" android:tag="layout/hotseat_pot_view_0" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.honeyspace.ui.honeypots.hotseat.presentation.HotseatCellLayout android:id="@id/hotseat_layout" android:tag="binding_1" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.honeyspace.ui.honeypots.hotseat.presentation.HotseatContainer>

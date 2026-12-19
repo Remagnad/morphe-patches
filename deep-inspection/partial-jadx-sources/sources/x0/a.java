@@ -1,0 +1,6 @@
+package x0;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface a {
+    void accept(Object obj);
+}

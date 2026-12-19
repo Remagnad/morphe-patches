@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceCellLayoutContainer android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/minus_one_edit_page_0" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/minus_one_switch_container" layout="@layout/minus_one_switch" />
+    <com.honeyspace.ui.honeypots.workspace.presentation.MinusOneEditPage android:gravity="center" android:id="@id/minus_one_content_container" android:tag="binding_1" android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="2.0" android:showDividers="middle" />
+</com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceCellLayoutContainer>

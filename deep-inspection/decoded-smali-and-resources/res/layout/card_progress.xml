@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/card_progress_0" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ProgressBar android:layout_gravity="center_horizontal" android:layout_width="@dimen/progress_circle_width" android:layout_height="@dimen/progress_circle_height" android:indeterminateDrawable="@drawable/search_sem_progress_material" style="?android:progressBarStyle" />
+    <View android:layout_width="match_parent" android:layout_height="@dimen/progress_view_height" />
+</LinearLayout>

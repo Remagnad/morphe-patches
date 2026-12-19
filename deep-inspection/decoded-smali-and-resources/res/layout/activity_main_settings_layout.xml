@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/root_layout" android:tag="layout/activity_main_settings_layout_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="match_parent" app:expanded="false" style="@style/Widget.Design.AppBarLayout">
+        <com.google.android.material.appbar.CollapsingToolbarLayout android:background="@color/settings_background_color" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_scrollFlags="scroll|exitUntilCollapsed|snap" app:title="@string/search_settings_main_title" style="@style/CollapsingToolbarTheme">
+            <androidx.appcompat.widget.Toolbar android:theme="@style/ToolbarTheme" android:layout_gravity="bottom" android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" app:layout_collapseMode="pin" app:title="@string/search_settings_main_title" />
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:orientation="horizontal" android:id="@id/content_start_pane" android:background="@color/settings_background_color" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="@dimen/tablet_side_weight" />
+        <RelativeLayout android:id="@id/content_new" android:layout_width="@dimen/setting_content_body_width" android:layout_height="match_parent" android:layout_weight="@dimen/tablet_content_weight" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <ListView android:id="@android:id/list" android:layout_width="wrap_content" android:layout_height="match_parent" />
+        </RelativeLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/content_end_pane" android:background="@color/settings_background_color" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="@dimen/tablet_side_weight" />
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

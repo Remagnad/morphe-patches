@@ -1,0 +1,42 @@
+package com.google.api.services.youtube.model;
+
+import com.google.api.client.json.GenericJson;
+import com.google.api.client.util.Key;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class MembershipsDuration extends GenericJson {
+
+    @Key
+    private String memberSince;
+
+    @Key
+    private Integer memberTotalDurationMonths;
+
+    public String getMemberSince() {
+        return this.memberSince;
+    }
+
+    public Integer getMemberTotalDurationMonths() {
+        return this.memberTotalDurationMonths;
+    }
+
+    public MembershipsDuration setMemberSince(String str) {
+        this.memberSince = str;
+        return this;
+    }
+
+    public MembershipsDuration setMemberTotalDurationMonths(Integer num) {
+        this.memberTotalDurationMonths = num;
+        return this;
+    }
+
+    @Override // com.google.api.client.json.GenericJson, com.google.api.client.util.GenericData
+    public MembershipsDuration set(String str, Object obj) {
+        return (MembershipsDuration) super.set(str, obj);
+    }
+
+    @Override // com.google.api.client.json.GenericJson, com.google.api.client.util.GenericData, java.util.AbstractMap
+    public MembershipsDuration clone() {
+        return (MembershipsDuration) super.clone();
+    }
+}

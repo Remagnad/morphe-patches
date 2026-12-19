@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="end" android:id="@id/sync_on_guide" android:tag="layout/sync_on_guide_layout_0" android:background="@drawable/sync_on_guide_background" android:padding="@dimen/sync_on_page_guide_layout_background_padding" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textColor="@color/sync_on_guide_text_color" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/you_can_add_items_here" />
+</FrameLayout>

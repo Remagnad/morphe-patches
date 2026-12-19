@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.widgetlist.presentation.WidgetListContainer android:orientation="vertical" android:id="@id/widget_list_container" android:tag="layout/widget_list_view_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/search_bar" android:layout_width="match_parent" android:layout_height="@dimen/widget_search_bar_container_height" layout="@layout/widget_search_bar" />
+    <com.honeyspace.ui.honeypots.widgetlist.presentation.ListRecyclerView android:layout_gravity="center_vertical" android:id="@id/list_recycler_view" android:tag="binding_1" android:background="@drawable/widget_list_bg" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/search_bar" android:clipToOutline="true" />
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="17.0sp" android:textColor="#fafafa" android:gravity="center" android:id="@id/no_result_view" android:tag="binding_2" android:focusable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/search_no_results_found" android:fontFamily="sec-roboto-light" />
+</com.honeyspace.ui.honeypots.widgetlist.presentation.WidgetListContainer>

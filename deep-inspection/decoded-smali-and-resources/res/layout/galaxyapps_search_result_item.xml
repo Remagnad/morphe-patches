@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.samsung.app.honeyspace.edge.cocktailsettings.search.ContrastTextView android:textAppearance="@style/SecSemiBold" android:textSize="12.0dp" android:textColor="@color/settings_panel_title_color" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/panel_list_item_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:lines="2" />
+    <FrameLayout android:background="@drawable/search_panel_img_bg" android:padding="@dimen/settings_search_result_imageview_padding" android:layout_width="@dimen/settings_search_result_imageview_width" android:layout_height="@dimen/settings_search_result_imageview_height" android:layout_marginTop="@dimen/edge_panel_list_panel_title_top_margin">
+        <ImageView android:layout_gravity="center" android:id="@id/panel_list_item_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+    </FrameLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/item_price_group" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/widget_switchbar_padding_top">
+        <TextView android:textAppearance="@style/SecRegular" android:textSize="13.0dp" android:textColor="#56c0e5" android:ellipsize="end" android:gravity="center" android:id="@id/panel_list_selling_price" android:layout_width="0.0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="0.5" />
+        <TextView android:textAppearance="@style/SecRegular" android:textSize="13.0dp" android:textColor="#0074d4" android:ellipsize="end" android:gravity="center" android:id="@id/panel_list_original_price" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="0.5" android:layout_marginStart="3.0dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@id/panel_list_item_ratingbar_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <RatingBar android:layout_gravity="center_horizontal" android:id="@id/panel_list_item_ratingbar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/settings_galaxy_apps_rating_bar_top_margin" android:max="5" android:progressDrawable="@drawable/search_custom_ratingbar_selector" android:numStars="5" android:stepSize="0.5" android:isIndicator="true" android:importantForAccessibility="no" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">تتعذر إضافة أكثر من %d تطبيق مصغر مكدّس.</item>
+        <item quantity="one">تتعذر إضافة أكثر من تطبيق مصغر مكدّس واحد.</item>
+        <item quantity="two">تتعذر إضافة أكثر من تطبيقين مصغرين مكدّسين.</item>
+        <item quantity="few">تتعذر إضافة أكثر من %d تطبيقات مصغرة مكدّسة.</item>
+        <item quantity="many">تتعذر إضافة أكثر من %d تطبيقاً مصغراً مكدّساً.</item>
+        <item quantity="other">تتعذر إضافة أكثر من %d تطبيق مصغر مكدّس.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">تتبقى %d ساعة اليوم</item>
+        <item quantity="one">تتبقى ساعة واحدة اليوم</item>
+        <item quantity="two">تتبقى ساعتان اليوم</item>
+        <item quantity="few">تتبقى %d ساعات اليوم</item>
+        <item quantity="many">تتبقى %d ساعةً اليوم</item>
+        <item quantity="other">تتبقى %d ساعة اليوم</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">يتبقى %d دقيقة اليوم</item>
+        <item quantity="one">يتبقى دقيقة واحدة اليوم</item>
+        <item quantity="two">يتبقى دقيقتان اليوم</item>
+        <item quantity="few">يتبقى %d دقائق اليوم</item>
+        <item quantity="many">يتبقى %d دقيقةً اليوم</item>
+        <item quantity="other">يتبقى %d دقيقة اليوم</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">%d خدمة نشطة في الخلفية</item>
+        <item quantity="one">خدمة واحدة نشطة في الخلفية</item>
+        <item quantity="two">خدمتان نشطتان في الخلفية</item>
+        <item quantity="few">%d خدمات نشطة في الخلفية</item>
+        <item quantity="many">%d خدمةً نشطةً في الخلفية</item>
+        <item quantity="other">%d خدمة نشطة في الخلفية</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">%d عنصر نشط في الخلفية</item>
+        <item quantity="one">عنصر واحد نشط في الخلفية</item>
+        <item quantity="two">عنصران نشطان في الخلفية</item>
+        <item quantity="few">%d عناصر نشطة في الخلفية</item>
+        <item quantity="many">%d عنصراً نشطاً في الخلفية</item>
+        <item quantity="other">%d عنصر نشط في الخلفية</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="zero">%d إشعار جديد</item>
+        <item quantity="one">إشعار جديد واحد (%d)</item>
+        <item quantity="two">إشعاران جديدان (%d)</item>
+        <item quantity="few">%d إشعارات جديدة</item>
+        <item quantity="many">%d إشعارًا جديدًا</item>
+        <item quantity="other">%d إشعار جديد</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">يتعذر تحديد أكثر من %d لوحة.</item>
+        <item quantity="one">يتعذر تحديد أكثر من لوحة واحدة.</item>
+        <item quantity="two">يتعذر تحديد أكثر من لوحتَين.</item>
+        <item quantity="few">يتعذر تحديد أكثر من %d لوحات.</item>
+        <item quantity="many">يتعذر تحديد أكثر من %d لوحة.</item>
+        <item quantity="other">يتعذر تحديد أكثر من %d لوحة.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">%1$s أو %2$s أو %3$d تطبيق آخر</item>
+        <item quantity="one">%1$s أو %2$s أو تطبيق واحد آخر</item>
+        <item quantity="two">%1$s أو %2$s أو تطبيقان آخران</item>
+        <item quantity="few">%1$s أو %2$s أو %3$d تطبيقات أخرى</item>
+        <item quantity="many">%1$s أو %2$s أو %3$d تطبيقاً آخر</item>
+        <item quantity="other">%1$s أو %2$s أو %3$d تطبيق آخر</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">تم تحديد %d</item>
+        <item quantity="one">تم تحديد %d</item>
+        <item quantity="two">تم تحديد %d</item>
+        <item quantity="few">تم تحديد %d</item>
+        <item quantity="many">تم تحديد %d</item>
+        <item quantity="other">تم تحديد %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">وقت النوم: %d ساعة</item>
+        <item quantity="one">وقت النوم: ساعة واحدة</item>
+        <item quantity="two">وقت النوم: ساعتان</item>
+        <item quantity="few">وقت النوم: %d ساعات</item>
+        <item quantity="many">وقت النوم: %d ساعةً</item>
+        <item quantity="other">وقت النوم: %d ساعة</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">وقت النوم: %d دقيقة</item>
+        <item quantity="one">وقت النوم: دقيقة واحدة</item>
+        <item quantity="two">وقت النوم: دقيقتان</item>
+        <item quantity="few">وقت النوم: %d دقائق</item>
+        <item quantity="many">وقت النوم: %d دقيقةً</item>
+        <item quantity="other">وقت النوم: %d دقيقة</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">تم إبقاء %d تطبيق مفتوحاً لتشغيله سريعاً.</item>
+        <item quantity="one">تم إبقاء تطبيق واحد مفتوحاً لتشغيله سريعاً.</item>
+        <item quantity="two">تم إبقاء تطبيقَين مفتوحَين لتشغيلهما سريعاً.</item>
+        <item quantity="few">تم إبقاء %d تطبيقات مفتوحة لتشغيلها سريعاً.</item>
+        <item quantity="many">تم إبقاء %d تطبيقاً مفتوحاً لتشغيله سريعاً.</item>
+        <item quantity="other">تم إبقاء %d تطبيق مفتوحاً لتشغيله سريعاً.</item>
+    </plurals>
+</resources>

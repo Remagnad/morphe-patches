@@ -1,0 +1,107 @@
+package kotlinx.coroutines.flow;
+
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.jvm.internal.v;
+import mm.n;
+import uh.a;
+import um.e;
+
+/* JADX INFO: loaded from: classes2.dex */
+public final class FlowKt__LimitKt$dropWhile$1$1<T> implements FlowCollector {
+    final /* synthetic */ v $matched;
+    final /* synthetic */ e $predicate;
+    final /* synthetic */ FlowCollector<T> $this_unsafeFlow;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public FlowKt__LimitKt$dropWhile$1$1(v vVar, FlowCollector<? super T> flowCollector, e eVar) {
+        this.$matched = vVar;
+        this.$this_unsafeFlow = flowCollector;
+        this.$predicate = eVar;
+    }
+
+    /* JADX WARN: Code duplicated, block: B:29:0x0073  */
+    /* JADX WARN: Code duplicated, block: B:31:0x0086 A[RETURN] */
+    /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$UnknownArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
+    @Override // kotlinx.coroutines.flow.FlowCollector
+    public final Object emit(T t10, Continuation<? super n> continuation) {
+        FlowKt__LimitKt$dropWhile$1$1$emit$1 flowKt__LimitKt$dropWhile$1$1$emit$1;
+        FlowCollector<T> flowCollector;
+        if (continuation instanceof FlowKt__LimitKt$dropWhile$1$1$emit$1) {
+            flowKt__LimitKt$dropWhile$1$1$emit$1 = (FlowKt__LimitKt$dropWhile$1$1$emit$1) continuation;
+            int i6 = flowKt__LimitKt$dropWhile$1$1$emit$1.label;
+            if ((i6 & Integer.MIN_VALUE) != 0) {
+                flowKt__LimitKt$dropWhile$1$1$emit$1.label = i6 - Integer.MIN_VALUE;
+            } else {
+                flowKt__LimitKt$dropWhile$1$1$emit$1 = new FlowKt__LimitKt$dropWhile$1$1$emit$1(this, continuation);
+            }
+        } else {
+            flowKt__LimitKt$dropWhile$1$1$emit$1 = new FlowKt__LimitKt$dropWhile$1$1$emit$1(this, continuation);
+        }
+        Object objInvoke = flowKt__LimitKt$dropWhile$1$1$emit$1.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i10 = flowKt__LimitKt$dropWhile$1$1$emit$1.label;
+        n nVar = n.f17980a;
+        if (i10 == 0) {
+            a.l0(objInvoke);
+            if (this.$matched.f16615e) {
+                FlowCollector<T> flowCollector2 = this.$this_unsafeFlow;
+                flowKt__LimitKt$dropWhile$1$1$emit$1.label = 1;
+                return flowCollector2.emit(t10, flowKt__LimitKt$dropWhile$1$1$emit$1) == coroutine_suspended ? coroutine_suspended : nVar;
+            }
+            e eVar = this.$predicate;
+            flowKt__LimitKt$dropWhile$1$1$emit$1.L$0 = this;
+            flowKt__LimitKt$dropWhile$1$1$emit$1.L$1 = t10;
+            flowKt__LimitKt$dropWhile$1$1$emit$1.label = 2;
+            objInvoke = eVar.invoke(t10, flowKt__LimitKt$dropWhile$1$1$emit$1);
+            if (objInvoke == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+            if (!((Boolean) objInvoke).booleanValue()) {
+                this.$matched.f16615e = true;
+                flowCollector = this.$this_unsafeFlow;
+                flowKt__LimitKt$dropWhile$1$1$emit$1.L$0 = null;
+                flowKt__LimitKt$dropWhile$1$1$emit$1.L$1 = null;
+                flowKt__LimitKt$dropWhile$1$1$emit$1.label = 3;
+                if (flowCollector.emit(t10, flowKt__LimitKt$dropWhile$1$1$emit$1) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            }
+        } else {
+            if (i10 == 1) {
+                a.l0(objInvoke);
+            }
+            if (i10 == 2) {
+                t10 = (T) flowKt__LimitKt$dropWhile$1$1$emit$1.L$1;
+                this = (FlowKt__LimitKt$dropWhile$1$1) flowKt__LimitKt$dropWhile$1$1$emit$1.L$0;
+                a.l0(objInvoke);
+                if (!((Boolean) objInvoke).booleanValue()) {
+                    this.$matched.f16615e = true;
+                    flowCollector = this.$this_unsafeFlow;
+                    flowKt__LimitKt$dropWhile$1$1$emit$1.L$0 = null;
+                    flowKt__LimitKt$dropWhile$1$1$emit$1.L$1 = null;
+                    flowKt__LimitKt$dropWhile$1$1$emit$1.label = 3;
+                    if (flowCollector.emit(t10, flowKt__LimitKt$dropWhile$1$1$emit$1) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                }
+            } else {
+                if (i10 != 3) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                a.l0(objInvoke);
+            }
+        }
+        return nVar;
+    }
+}

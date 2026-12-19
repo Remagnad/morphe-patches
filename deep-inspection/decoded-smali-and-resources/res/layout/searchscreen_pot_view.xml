@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.search.ui.honeypot.presentation.control.GestureControlView android:id="@id/gesture_control_layout" android:tag="layout/searchscreen_pot_view_0" android:focusable="false" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/root_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/left_guideline" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintGuide_percent="@dimen/guideline_root_left_percent" />
+        <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/right_guideline" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintGuide_percent="@dimen/guideline_root_right_percent" />
+        <RelativeLayout android:orientation="vertical" android:id="@id/main_ui" android:tag="binding_1" android:layout_width="0.0dp" android:layout_height="match_parent" app:layout_constraintEnd_toStartOf="@id/right_guideline" app:layout_constraintStart_toEndOf="@id/left_guideline" style="?mainUiContainer">
+            <RelativeLayout android:id="@id/content_area" android:tag="binding_2" android:paddingTop="@dimen/main_ui_top_padding" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/input_layout">
+                <LinearLayout android:id="@id/no_recent_searches" android:focusable="true" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:paddingHorizontal="@dimen/contents_ui_horizontal_padding">
+                    <FrameLayout android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="0.125" />
+                    <TextView android:textSize="@dimen/no_recent_searches_text_size" android:textColor="@color/no_recent_searches_text_color" android:gravity="center" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/search_card_recent_searches_no_recent_searches_message" android:layout_weight="0.75" android:importantForAccessibility="yes" style="@style/RobotoRegular" />
+                    <FrameLayout android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="0.125" />
+                </LinearLayout>
+            </RelativeLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/input_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:id="@id/input_area" android:tag="binding_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:paddingVertical="@dimen/input_ui_vertical_padding" app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.honeyspace.search.ui.honeypot.presentation.control.GestureControlView>

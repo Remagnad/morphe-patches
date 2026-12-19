@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceCellLayoutContainer android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/workspace_celllayout_0" android:focusable="false" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:tag="binding_1" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include android:id="@id/delete_page_layout" layout="@layout/delete_page_layout" />
+    </FrameLayout>
+    <com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceCellLayout android:id="@id/wsCellLayout" android:tag="binding_2" android:focusable="false" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+</com.honeyspace.ui.honeypots.workspace.presentation.WorkspaceCellLayoutContainer>

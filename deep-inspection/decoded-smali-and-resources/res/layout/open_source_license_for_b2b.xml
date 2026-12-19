@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.Toolbar android:theme="@style/EdgeSettingsMainActionBarStyle" android:layout_gravity="top" android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" />
+    <ScrollView android:id="@id/license_scrollview" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.samsung.app.honeyspace.edge.cocktailsettings.widget.RoundedCornerRelativeLayout android:id="@id/chunk_container" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="@dimen/open_source_licenses_text_size" android:textColor="@color/opensource_text_color" android:id="@id/license_textview" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/open_source_licenses_layout_margin_start" />
+        </com.samsung.app.honeyspace.edge.cocktailsettings.widget.RoundedCornerRelativeLayout>
+    </ScrollView>
+</LinearLayout>

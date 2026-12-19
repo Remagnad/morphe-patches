@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:key="setting_activity_top_title"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.preference.Preference android:persistent="true" android:title="@string/settings_panels" android:key="@string/pref_key_panels" />
+    <androidx.preference.Preference android:persistent="true" android:title="@string/settings_handle" android:key="@string/pref_key_handle" />
+    <androidx.preference.DropDownPreference android:title="@string/settings_show_on" android:key="@string/pref_key_show_on" />
+    <PreferenceCategory android:key="@string/prefs_about_page_category">
+        <Preference android:title="@string/settings_aboout_edge_panels" android:key="@string/prefs_key_about_page" />
+        <Preference android:title="@string/settings_contact_us" android:key="@string/prefs_key_contact_us" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="@string/prefs_relative_link_category">
+        <com.samsung.app.honeyspace.edge.cocktailsettings.widget.RelativeLinkPreference android:key="@string/prefs_relative_link" />
+    </PreferenceCategory>
+</PreferenceScreen>

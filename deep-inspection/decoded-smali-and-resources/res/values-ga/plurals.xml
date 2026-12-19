@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir níos mó ná %d ghiuirléid chruachta a chur leis.</item>
+        <item quantity="two">Ní féidir níos mó ná %d ghiuirléid chruachta a chur leis.</item>
+        <item quantity="few">Ní féidir níos mó ná %d ghiuirléid chruachta a chur leis.</item>
+        <item quantity="many">Ní féidir níos mó ná %d ngiuirléid chruachta a chur leis.</item>
+        <item quantity="other">Ní féidir níos mó ná %d giuirléid chruachta a chur leis.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uair an chloig fágtha inniu</item>
+        <item quantity="two">%d uair an chloig fágtha inniu</item>
+        <item quantity="few">%d uair an chloig fágtha inniu</item>
+        <item quantity="many">%d n-uair an chloig fágtha inniu</item>
+        <item quantity="other">%d uair an chloig fágtha inniu</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nóiméad fágtha inniu</item>
+        <item quantity="two">%d nóiméad fágtha inniu</item>
+        <item quantity="few">%d nóiméad fágtha inniu</item>
+        <item quantity="many">%d nóiméad fágtha inniu</item>
+        <item quantity="other">%d nóiméad fágtha inniu</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d gníomhach sa chúlra</item>
+        <item quantity="two">%d gníomhach sa chúlra</item>
+        <item quantity="few">%d gníomhach sa chúlra</item>
+        <item quantity="many">%d gníomhach sa chúlra</item>
+        <item quantity="other">%d gníomhach sa chúlra</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá %d mhír gníomhach sa chúlra</item>
+        <item quantity="two">Tá %d mhír gníomhach sa chúlra</item>
+        <item quantity="few">Tá %d mhír gníomhach sa chúlra</item>
+        <item quantity="many">Tá %d mír gníomhach sa chúlra</item>
+        <item quantity="other">Tá %d mír gníomhach sa chúlra</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir níos mó ná %d phainéal a roghnú.</item>
+        <item quantity="two">Ní féidir níos mó ná %d phainéal a roghnú.</item>
+        <item quantity="few">Ní féidir níos mó ná %d phainéal a roghnú.</item>
+        <item quantity="many">Ní féidir níos mó ná %d bpainéal a roghnú.</item>
+        <item quantity="other">Ní féidir níos mó ná %d painéal a roghnú.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s, %2$s nó %3$d fheidhmchlár eile</item>
+        <item quantity="two">%1$s, %2$s nó %3$d fheidhmchlár eile</item>
+        <item quantity="few">%1$s, %2$s nó %3$d fheidhmchlár eile</item>
+        <item quantity="many">%1$s, %2$s nó %3$d bhfeidhmchlár eile</item>
+        <item quantity="other">%1$s, %2$s nó %3$d feidhmchlár eile</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d roghnaithe</item>
+        <item quantity="two">%d roghnaithe</item>
+        <item quantity="few">%d roghnaithe</item>
+        <item quantity="many">%d roghnaithe</item>
+        <item quantity="other">%d roghnaithe</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Am codlata: %d uair an chloig</item>
+        <item quantity="two">Am codlata: %d uair an chloig</item>
+        <item quantity="few">Am codlata: %d uair an chloig</item>
+        <item quantity="many">Am codlata: %d n-uair an chloig</item>
+        <item quantity="other">Am codlata: %d uair an chloig</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Am codlata: %d nóiméad</item>
+        <item quantity="two">Am codlata: %d nóiméad</item>
+        <item quantity="few">Am codlata: %d nóiméad</item>
+        <item quantity="many">Am codlata: %d nóiméad</item>
+        <item quantity="other">Am codlata: %d nóiméad</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fheidhmchlár coinnithe ar oscailt lena mhearlainseáil.</item>
+        <item quantity="two">%d fheidhmchlár coinnithe ar oscailt lena mearlainseáil.</item>
+        <item quantity="few">%d fheidhmchlár coinnithe ar oscailt lena mearlainseáil.</item>
+        <item quantity="many">%d bhfeidhmchlár coinnithe ar oscailt lena mearlainseáil.</item>
+        <item quantity="other">%d feidhmchlár coinnithe ar oscailt lena mearlainseáil.</item>
+    </plurals>
+</resources>

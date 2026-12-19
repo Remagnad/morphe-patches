@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.folder.presentation.OpenFolderPalette android:gravity="center" android:id="@id/palette" android:tag="layout/open_folder_color_palette_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/white" android:tag="binding_1" android:background="@drawable/folder_color_white" android:contentDescription="@string/default_folder_color" style="@style/ColorPaletteButtonStyle" />
+    <ImageView android:id="@id/orange" android:tag="binding_2" android:background="@drawable/folder_color_orange" android:contentDescription="@string/orange" style="@style/ColorPaletteButtonStyle" />
+    <ImageView android:id="@id/yellow" android:tag="binding_3" android:background="@drawable/folder_color_yellow" android:contentDescription="@string/yellow" style="@style/ColorPaletteButtonStyle" />
+    <ImageView android:id="@id/green" android:tag="binding_4" android:background="@drawable/folder_color_green" android:contentDescription="@string/light_green" style="@style/ColorPaletteButtonStyle" />
+    <ImageView android:id="@id/blue" android:tag="binding_5" android:background="@drawable/folder_color_blue" android:contentDescription="@string/light_blue" style="@style/ColorPaletteButtonStyle" />
+    <ImageView android:id="@id/custom" android:tag="binding_6" android:background="@drawable/folder_color_custom" android:contentDescription="@string/color_picker" style="@style/ColorPaletteButtonStyle" />
+    <ImageView android:id="@id/cancel" android:tag="binding_7" android:foreground="@drawable/option_button_background_focus" android:contentDescription="@string/close" style="@style/ColorPaletteButtonStyle" />
+</com.honeyspace.ui.honeypots.folder.presentation.OpenFolderPalette>

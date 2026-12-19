@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/store_action_background_radius" />
+    <size android:height="@dimen/store_action_background_height" android:width="@dimen/store_action_background_width" />
+    <solid android:color="@color/store_action_button_color" />
+</shape>

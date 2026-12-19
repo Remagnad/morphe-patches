@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/more_option_layout_tablet_0" android:background="@android:color/transparent" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_gravity="end|top" android:orientation="horizontal" android:id="@id/moreInnerContainer" android:tag="binding_1" android:paddingTop="@dimen/more_padding_top_tablet" android:paddingBottom="@dimen/more_padding_bottom_tablet" android:layout_width="@dimen/more_width_tablet" android:layout_height="@dimen/more_height_tablet" android:paddingStart="@dimen/more_padding_start_tablet" android:paddingEnd="@dimen/more_padding_end_tablet" android:layout_marginEnd="@dimen/more_margin_end_tablet">
+        <ImageButton android:id="@id/moreIcon" android:background="?android:selectableItemBackgroundBorderless" android:focusable="false" android:clickable="false" android:layout_width="@dimen/more_icon_size_tablet" android:layout_height="@dimen/more_icon_size_tablet" android:src="@drawable/tw_ic_ab_more_mtrl" android:scaleType="fitXY" android:importantForAccessibility="no" android:tintMode="src_in" app:tint="@color/search_icon_color" />
+    </FrameLayout>
+</FrameLayout>

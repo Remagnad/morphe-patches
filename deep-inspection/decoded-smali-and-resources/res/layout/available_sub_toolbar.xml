@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/sub_tool_bar" android:tag="layout/available_sub_toolbar_0" android:layout_width="match_parent" android:layout_height="56.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/search_button" android:tag="binding_1" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_centerVertical="true" android:contentDescription="@string/all_apps_saerch_hint" android:paddingStart="@dimen/all_apps_search_icon_padding_side" android:layout_alignParentEnd="true">
+        <ImageView android:layout_gravity="center_vertical" android:id="@id/search_image_view" android:background="?android:selectableItemBackgroundBorderless" android:layout_width="@dimen/all_apps_search_icon_size" android:layout_height="@dimen/all_apps_search_icon_size" android:src="@drawable/settings_search_icon" />
+    </FrameLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/spinner_container" android:tag="binding_2" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toStartOf="@id/search_button">
+        <TextView android:textAppearance="@style/SecRegular" android:textSize="@dimen/settings_spinner_text_size" android:textColor="@color/pair_app_text_color" android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@id/settings_all_apps_label" android:tag="binding_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/all_apps" android:maxLines="1" />
+        <androidx.appcompat.widget.AppCompatSpinner android:layout_gravity="center_vertical" android:id="@id/spinner" android:tag="binding_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/all_apps_spinner_height" />
+    </LinearLayout>
+    <androidx.appcompat.widget.SearchView android:textAppearance="@style/SecSemiBold" android:textSize="19.0sp" android:id="@id/search_view" android:tag="binding_5" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" android:imeOptions="actionSearch|flagNoExtractUi" android:iconifiedByDefault="false" android:queryHint="@string/all_apps_saerch_hint" android:layout_alignParentStart="true" />
+</RelativeLayout>

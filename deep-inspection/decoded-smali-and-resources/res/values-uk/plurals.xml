@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Неможливо додати понад %d упорядкований віджет.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Неможливо додати понад %d упорядковані віджети.</item>
+        <item quantity="many">Неможливо додати понад %d упорядкованих віджетів.</item>
+        <item quantity="other">Неможливо додати понад %d упорядкованого віджету.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Залишилося сьогодні: %d година</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Залишилося сьогодні: %d години</item>
+        <item quantity="many">Залишилося сьогодні: %d годин</item>
+        <item quantity="other">Залишилося сьогодні: %d години</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Залишилося сьогодні: %d хвилина</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Залишилося сьогодні: %d хвилини</item>
+        <item quantity="many">Залишилося сьогодні: %d хвилин</item>
+        <item quantity="other">Залишилося сьогодні: %d хвилини</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d активний фоновий об’єкт</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d активні фонові об’єкти</item>
+        <item quantity="many">%d активних фонових об’єктів</item>
+        <item quantity="other">%d активного фонового об’єкта</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d активний об’єкт у фоновому режимі</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d активних об’єкти у фоновому режимі</item>
+        <item quantity="many">%d активних об’єктів у фоновому режимі</item>
+        <item quantity="other">%d активного об’єкта у фоновому режимі</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d нове сповіщення</item>
+        <item quantity="few">%d нові сповіщення</item>
+        <item quantity="many">%d нових сповіщень</item>
+        <item quantity="other">%d нового сповіщення</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Неможливо вибрати більше ніж %d панель.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Неможливо вибрати більше ніж %d панелі.</item>
+        <item quantity="many">Неможливо вибрати більше ніж %d панелей.</item>
+        <item quantity="other">Неможливо вибрати більше ніж %d панелі.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s, %2$s або ще %3$d програма</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$s, %2$s або ще %3$d програми</item>
+        <item quantity="many">%1$s, %2$s або ще %3$d програм</item>
+        <item quantity="other">%1$s, %2$s або ще %3$d програми</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Вибрано: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Вибрано: %d</item>
+        <item quantity="many">Вибрано: %d</item>
+        <item quantity="other">Вибрано: %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Час сну: %d година</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Час сну: %d години</item>
+        <item quantity="many">Час сну: %d годин</item>
+        <item quantity="other">Час сну: %d години</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Час сну: %d хвилина</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Час сну: %d хвилини</item>
+        <item quantity="many">Час сну: %d хвилин</item>
+        <item quantity="other">Час сну: %d хвилини</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d програму відкрито для швидкого запуску.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d програми відкрито для швидкого запуску.</item>
+        <item quantity="many">%d програм відкрито для швидкого запуску.</item>
+        <item quantity="other">%d програми відкрито для швидкого запуску.</item>
+    </plurals>
+</resources>

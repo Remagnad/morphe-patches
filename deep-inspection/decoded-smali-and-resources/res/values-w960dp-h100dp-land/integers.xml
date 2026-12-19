@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="column_count_for_list_card">2</integer>
+    <integer name="default_count_for_list_card">4</integer>
+    <integer name="defualt_item_count_for_gird_content_card">7</integer>
+    <integer name="result_view_grid_span_count">7</integer>
+</resources>

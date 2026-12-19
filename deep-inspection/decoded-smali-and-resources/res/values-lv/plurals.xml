@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">Var pievienot ne vairāk kā %d logrīku kopas.</item>
+        <item quantity="one">Var pievienot ne vairāk kā %d logrīku kopu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Var pievienot ne vairāk kā %d logrīku kopas.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">Šodien atlikušas: %d stundas</item>
+        <item quantity="one">Šodien atlikusi: %d stunda</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Šodien atlikušas: %d stundas</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">Šodien atlikušas %d minūtes</item>
+        <item quantity="one">Šodien atlikusi %d minūte</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Šodien atlikušas %d minūtes</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">%d aktīvi fonā</item>
+        <item quantity="one">%d aktīvs fonā</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d aktīvi fonā</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">Fonā darbojas %d objekti</item>
+        <item quantity="one">Fonā darbojas %d objekts</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Fonā darbojas %d objekti</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="zero">%d jaunu paziņojumu</item>
+        <item quantity="one">%d jauns paziņojums</item>
+        <item quantity="other">%d jauni paziņojumi</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">Var izvēlēties ne vairāk kā %d paneļus.</item>
+        <item quantity="one">Var izvēlēties ne vairāk kā %d paneli.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Var izvēlēties ne vairāk kā %d paneļus.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">%1$s, %2$s vai %3$d citas programmas</item>
+        <item quantity="one">%1$s, %2$s vai %3$d cita programma</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%1$s, %2$s vai %3$d citas programmas</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">Izvēlēti %d</item>
+        <item quantity="one">Izvēlēts %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Izvēlēti %d vienumi</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">Miega ilgums: %d stundas</item>
+        <item quantity="one">Miega ilgums: %d stunda</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Miega ilgums: %d stundas</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">Miega ilgums: %d minūtes</item>
+        <item quantity="one">Miega ilgums: %d minūte</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Miega ilgums: %d minūtes</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">%d programmas atvērtas ātrai palaišanai.</item>
+        <item quantity="one">%d programma atvērta ātrai palaišanai.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d programmas atvērtas ātrai palaišanai.</item>
+    </plurals>
+</resources>

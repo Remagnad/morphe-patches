@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/handler_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/handler_img" android:background="@drawable/edge_screen_moving_handler_bg_r" android:layout_width="@dimen/trigger_width_thin" android:layout_height="match_parent" android:layout_alignParentLeft="true" android:rotation="180.0" />
+        <ImageView android:id="@id/up_down_arrow_container" android:layout_width="@dimen/handler_drag_up_down_arrow_size" android:layout_height="@dimen/handler_drag_up_down_arrow_size" android:layout_marginLeft="@dimen/handler_drag_up_down_arrow_side_margin" android:src="@drawable/edge_handle_position_moving_cue" android:layout_alignParentLeft="true" android:layout_centerVertical="true" />
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:gravity="center_vertical" android:orientation="horizontal" android:tag="layout/email_card_item_layout_0" android:background="@drawable/search_ripple_background_list_rounded" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/common_list_item_min_height" android:paddingHorizontal="@dimen/common_card_inner_horizontal_padding"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@id/info_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingVertical="@dimen/card_item_list_padding_top_bottom">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.honeyspace.search.ui.honeypot.presentation.content.ContrastTextView android:gravity="end" android:layout_gravity="end" android:id="@id/quaternaryText" android:tag="binding_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" android:layout_centerVertical="true" android:layout_alignParentEnd="true" app:contrastColor="@color/highlight_text_color" style="@style/SearchCardTertiaryTitle" />
+                <com.honeyspace.search.ui.honeypot.presentation.content.ContrastTextView android:gravity="start" android:layout_gravity="start" android:id="@id/secondaryText" android:tag="binding_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" android:layout_toStartOf="@id/quaternaryText" android:layout_alignParentStart="true" app:contrastColor="@color/highlight_text_color" style="@style/SearchCardSecondaryTitle" />
+            </RelativeLayout>
+            <com.honeyspace.search.ui.honeypot.presentation.content.ContrastTextView android:id="@id/primaryText" android:tag="binding_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" android:textAlignment="viewStart" app:contrastColor="@color/highlight_text_color" style="@style/SearchCardPrimaryTitle" />
+            <com.honeyspace.search.ui.honeypot.presentation.content.ContrastTextView android:id="@id/tertiaryText" android:tag="binding_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" android:textAlignment="viewStart" app:contrastColor="@color/highlight_text_color" style="@style/SearchCardTertiaryTitle" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

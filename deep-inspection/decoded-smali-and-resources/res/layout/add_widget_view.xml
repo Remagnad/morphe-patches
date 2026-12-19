@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.widgetlist.presentation.AddWidgetView android:id="@id/add_widget_container" android:tag="layout/add_widget_view_0" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="@dimen/add_widget_elevation"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/add_widget_dim" android:background="@color/add_widget_bg_dim_color" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.4" />
+    <FrameLayout android:tag="binding_1" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_gravity="center" android:id="@id/add_widget_coordinator" android:tag="binding_2" android:background="@drawable/widget_list_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:backgroundTint="@color/transparent" android:clipToOutline="true">
+            <LinearLayout android:orientation="vertical" android:id="@id/add_widget_expand" android:tag="binding_3" android:background="@drawable/widget_list_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToOutline="true" app:layout_behavior="@string/bottom_sheet_behavior">
+                <FrameLayout android:id="@id/add_widget_handle" android:tag="binding_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="@dimen/add_widget_handle_vertical_padding">
+                    <View android:layout_gravity="center_horizontal" android:background="@color/add_widget_handle_color" android:layout_width="@dimen/add_widget_handle_width" android:layout_height="@dimen/add_widget_handle_height" />
+                </FrameLayout>
+                <include android:id="@id/add_widget_header" layout="@layout/add_widget_header" />
+                <include android:id="@id/add_widget_scroll_expand" layout="@layout/add_widget_scroll_expand" />
+            </LinearLayout>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </FrameLayout>
+</com.honeyspace.ui.honeypots.widgetlist.presentation.AddWidgetView>

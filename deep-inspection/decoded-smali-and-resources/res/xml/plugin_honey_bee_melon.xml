@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bee apps:beeCategory="Search" apps:beeIcon="@drawable/textinput_qwerty_cm_key_ic_melon_dim" apps:beeId="plugin_honey_bee_melon" apps:beeIgnoreTint="false" apps:beeLabel="@string/plugin_honeyboard_melon" apps:beeSelectedIcon="@drawable/textinput_qwerty_cm_key_ic_melon" apps:beeUseExpandView="true"
+  xmlns:apps="http://schemas.android.com/apk/res-auto" />

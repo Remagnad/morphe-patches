@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:gravity="center" android:height="512.0dp" android:width="512.0dp">
+        <bitmap android:src="@drawable/battery_widget_bg" />
+    </item>
+    <item android:left="-40.0dp" android:top="-30.0dp">
+        <vector android:height="216.0dp" android:width="216.0dp" android:viewportWidth="200.0" android:viewportHeight="200.0">
+            <path android:fillColor="#fdfdfd" android:pathData="M100,84C100,82.34 101.34,81 103,81L113,81C114.66,81 116,82.34 116,84L116,88L120.32,88C123.45,88 126,90.69 126,94L126,126C126,129.31 123.45,132 120.32,132L95.68,132C92.54,132 90,129.31 90,126L90,94C90,90.69 92.54,88 95.68,88L100,88L100,84Z" android:strokeColor="#00000000" android:strokeWidth="1.0" android:fillType="evenOdd" />
+            <path android:fillColor="#d2e6f8" android:pathData="M144.46,140.64C142.11,138.93 141.58,135.63 143.28,133.27C148.45,126.07 151.29,117.56 151.5,108.64C152.01,86.91 137,68.34 115.81,64.48C112.96,63.96 111.07,61.21 111.59,58.34C112.1,55.47 114.83,53.56 117.68,54.09C143.98,58.88 162.61,81.93 161.98,108.89C161.72,119.95 158.2,130.52 151.78,139.46C150.75,140.89 149.15,141.64 147.53,141.64C146.46,141.64 145.38,141.32 144.46,140.64Z" android:strokeColor="#00000000" android:strokeWidth="1.0" android:fillType="evenOdd" />
+            <path android:fillColor="#d2e6f8" android:pathData="M108.03,162C107.6,162 107.16,161.99 106.73,161.98C76.96,161.28 53.31,136.31 54.02,106.32C54.62,80.65 73.23,58.69 98.27,54.09C101.12,53.57 103.85,55.47 104.37,58.34C104.89,61.21 103,63.96 100.15,64.48C79.98,68.19 64.98,85.89 64.5,106.57C63.93,130.73 82.99,150.86 106.97,151.42C116.32,151.65 125.27,148.93 132.9,143.56C135.27,141.89 138.54,142.47 140.2,144.86C141.86,147.25 141.28,150.54 138.9,152.21C129.79,158.63 119.14,162 108.03,162" android:strokeColor="#00000000" android:strokeWidth="1.0" android:fillType="evenOdd" />
+        </vector>
+    </item>
+</layer-list>

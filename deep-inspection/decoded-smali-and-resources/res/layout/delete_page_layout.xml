@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.honeyspace.ui.honeypots.workspace.presentation.DeletePageLayout android:id="@id/delete_page_button" android:tag="layout/delete_page_layout_0" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center" android:id="@id/delete_page_icon" android:tag="binding_1" android:background="@drawable/ic_delete_page" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <View android:layout_gravity="bottom" android:id="@id/remove_page_divider" android:tag="binding_2" android:background="@color/delete_page_divider_color" android:focusable="false" android:layout_width="match_parent" android:layout_height="@dimen/delete_page_divider_height" />
+</com.honeyspace.ui.honeypots.workspace.presentation.DeletePageLayout>

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.recyclerview.widget.RecyclerView android:id="@id/list" android:tag="layout/vertical_app_list_layout_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:TabStrip="http://schemas.android.com/apk/res-auto" />

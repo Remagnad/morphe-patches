@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/edge_settings_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="noHideDescendants">
+        <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/check_button" android:layout_width="@dimen/settings_wide_panel_check_width" android:layout_height="@dimen/settings_wide_panel_check_height" android:layout_marginBottom="@dimen/settings_wide_panel_check_bottom_margin">
+            <CheckBox android:layout_gravity="center" android:id="@id/check" android:focusable="true" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </FrameLayout>
+        <com.samsung.app.honeyspace.edge.cocktailsettings.search.ContrastTextView android:textAppearance="@style/SecSemiBold" android:textSize="12.0dp" android:textColor="@color/settings_panel_title_color" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/panel_list_item_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="35.0dp" android:lines="2" />
+        <FrameLayout android:id="@id/panel_preview" android:background="@drawable/search_panel_img_bg" android:padding="@dimen/settings_search_result_imageview_padding" android:layout_width="@dimen/settings_search_result_imageview_width" android:layout_height="@dimen/settings_search_result_imageview_height">
+            <ImageView android:layout_gravity="center" android:id="@id/panel_list_item_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+        </FrameLayout>
+    </LinearLayout>
+    <Button android:textSize="@dimen/settings_edit_text_size" android:textColor="@color/settings_edit_btn_color" android:ellipsize="end" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/panel_edit" android:background="?android:selectableItemBackground" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/settings_installed_list_edit_top_margin" android:text="@string/settings_edit" android:maxLines="1" android:textAllCaps="false" />
+</LinearLayout>

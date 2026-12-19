@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@id/icon_image" android:focusable="false" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </FrameLayout>
+        <TextView android:textSize="@dimen/sec_inline_radio_entry_title_text_size" android:textColor="@color/sec_search_result_radio_entry_text_selector" android:gravity="center" android:id="@id/title_view" android:focusable="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sec-roboto-light" />
+        <RadioButton android:gravity="center" android:id="@id/radio" android:background="@android:color/transparent" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sec_inline_radio_entry_button_margin_top" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dodate lahko največ %d zložen pripomoček.</item>
+        <item quantity="two">Dodate lahko največ %d zložena pripomočka.</item>
+        <item quantity="few">Dodate lahko največ %d zložene pripomočke.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Dodate lahko največ %d zloženih pripomočkov.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Danes je ostala še %d ura</item>
+        <item quantity="two">Danes sta ostali še %d uri</item>
+        <item quantity="few">Danes so ostale še %d ure</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Danes je ostalo še %d ur</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Danes je ostala še %d minuta</item>
+        <item quantity="two">Danes sta ostali še %d minuti</item>
+        <item quantity="few">Danes so ostale še %d minute</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Danes je ostalo še %d minut</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">V ozadju je aktivna %d stor.</item>
+        <item quantity="two">V ozadju sta aktivni %d stor.</item>
+        <item quantity="few">V ozadju so aktivne %d stor.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">V ozadju je aktivnih %d stor.</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element je dejaven v ozadju</item>
+        <item quantity="two">%d elementa sta dejavna v ozadju</item>
+        <item quantity="few">%d elementi so dejavni v ozadju</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d elementov je dejavnih v ozadju</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d novo obvestilo</item>
+        <item quantity="two">%d novi obvestili</item>
+        <item quantity="few">%d nova obvestila</item>
+        <item quantity="other">%d novih obvestil</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Izberete lahko največ %d ploščo.</item>
+        <item quantity="two">Izberete lahko največ %d plošči.</item>
+        <item quantity="few">Izberete lahko največ %d plošče.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Izberete lahko največ %d plošč.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s, %2$s ali %3$d druga aplikacija</item>
+        <item quantity="two">%1$s, %2$s ali %3$d drugi aplikaciji</item>
+        <item quantity="few">%1$s, %2$s ali %3$d druge aplikacije</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%1$s, %2$s ali %3$d drugih aplikacij</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Izbrano: %d</item>
+        <item quantity="two">Izbrano: %d</item>
+        <item quantity="few">Izbrano: %d</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Izbrano: %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Čas spanja: %d ura</item>
+        <item quantity="two">Čas spanja: %d uri</item>
+        <item quantity="few">Čas spanja: %d ure</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Čas spanja: %d ur</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Čas spanja: %d minuta</item>
+        <item quantity="two">Čas spanja: %d minuti</item>
+        <item quantity="few">Čas spanja: %d minute</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Čas spanja: %d minut</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplikacija je ostala odprta za hitri zagon.</item>
+        <item quantity="two">%d aplikaciji sta ostali odprti za hitri zagon.</item>
+        <item quantity="few">%d aplikacije so ostale odprte za hitri zagon.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d aplikacij je ostalo odprtih za hitri zagon.</item>
+    </plurals>
+</resources>

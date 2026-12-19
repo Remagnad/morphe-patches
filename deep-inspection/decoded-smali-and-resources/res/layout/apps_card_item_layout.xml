@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:tag="layout/apps_card_item_layout_0" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/tray" android:background="@drawable/search_ripple_background_rounded" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/icon" android:layout_width="@dimen/card_item_apps_icon_size" android:layout_height="@dimen/card_item_apps_icon_size" android:scaleType="fitXY" />
+        <com.honeyspace.search.ui.honeypot.presentation.content.AppLabelTextView android:ellipsize="end" android:gravity="center|top" android:id="@id/label" android:tag="binding_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" android:hyphenationFrequency="normal" app:contrastColor="@color/highlight_text_color" style="@style/SearchCardAppNameTitle" />
+    </LinearLayout>
+</RelativeLayout>

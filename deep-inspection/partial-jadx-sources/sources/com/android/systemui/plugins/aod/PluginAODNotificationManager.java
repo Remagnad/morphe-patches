@@ -1,0 +1,48 @@
+package com.android.systemui.plugins.aod;
+
+import android.graphics.drawable.Icon;
+import android.service.notification.StatusBarNotification;
+import android.widget.ImageView;
+import com.android.systemui.plugins.annotations.VersionCheck;
+import java.util.ArrayList;
+import java.util.List;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface PluginAODNotificationManager extends PluginAODBaseManager {
+
+    public interface Callback {
+        void animateExpandLockedShadePanel(StatusBarNotification statusBarNotification);
+
+        void clickNotification(String str);
+
+        Icon getNotificationIcon(String str);
+
+        void requestActiveNotifications();
+
+        void requestVisibleNotifications();
+
+        void showSubScreenNotification(String str);
+    }
+
+    void addNotification(StatusBarNotification statusBarNotification);
+
+    @VersionCheck(version = 1050)
+    void lockscreenNotificationTypeChanged(int i6);
+
+    void removeNotification(String str);
+
+    void setCallback(Callback callback);
+
+    void setTagId(int i6, int i10);
+
+    @VersionCheck(version = 1050)
+    void subLauncherUpdateNotification(ArrayList<ImageView> arrayList);
+
+    void updateActiveNotifications(List<StatusBarNotification> list);
+
+    void updateNotification(StatusBarNotification statusBarNotification);
+
+    void updateNotification(ArrayList<ImageView> arrayList);
+
+    void updateVisibleNotifications(List<StatusBarNotification> list, int i6);
+}

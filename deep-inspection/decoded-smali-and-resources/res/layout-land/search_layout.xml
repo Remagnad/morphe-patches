@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout-land/search_layout_0" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_gravity="end|top" android:id="@id/searchInnerContainer" android:tag="binding_1" android:background="@drawable/search_icon_bg" android:paddingTop="@dimen/search_padding_top" android:paddingBottom="@dimen/search_padding_bottom" android:layout_width="@dimen/search_width" android:layout_height="@dimen/search_height" android:layout_marginTop="@dimen/search_margin_top" android:paddingStart="@dimen/search_padding_start" android:paddingEnd="@dimen/search_padding_end" android:layout_marginEnd="@dimen/search_margin_end">
+        <ImageButton android:layout_gravity="center" android:id="@id/searchIcon" android:background="@null" android:focusable="false" android:clickable="false" android:layout_width="@dimen/search_icon_size" android:layout_height="@dimen/search_icon_size" android:src="@drawable/tw_ic_ab_search_mtrl" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    </FrameLayout>
+</FrameLayout>

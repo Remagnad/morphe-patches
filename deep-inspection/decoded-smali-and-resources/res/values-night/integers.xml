@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="config_appsBgDarken">55</integer>
+    <integer name="config_appsBgDarkenDimOnly">80</integer>
+    <integer name="config_appsFolderBgDarken">55</integer>
+    <integer name="config_homeFolderBgDarken">45</integer>
+    <integer name="config_recentBgDarken">55</integer>
+    <integer name="config_recentBgDarkenDimOnly">80</integer>
+    <integer name="config_screenGridBgDarken">55</integer>
+    <integer name="config_widgetListBgDarken">55</integer>
+    <integer name="relative_link_back_transparency">66</integer>
+    <item type="integer" name="stacked_widget_scroll_bg_alpha" format="float">0.3</item>
+    <integer name="wallpaper_view_blur_curve">8</integer>
+    <integer name="wallpaper_view_blur_folder_max_y">152</integer>
+    <integer name="wallpaper_view_blur_max_y">132</integer>
+    <integer name="wallpaper_view_blur_min_y">2</integer>
+    <integer name="wallpaper_view_blur_normal_max_y">225</integer>
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nelze přidat více než %d seřazenou pomůcku.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nelze přidat více než %d seřazené pomůcky.</item>
+        <item quantity="many">Nelze přidat více než %d seřazené pomůcky.</item>
+        <item quantity="other">Nelze přidat více než %d seřazených pomůcek.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dnes zbývá %d hodina</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Dnes zbývají %d hodiny</item>
+        <item quantity="many">Dnes zbývá %d hodin</item>
+        <item quantity="other">Dnes zbývá %d hodin</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dnes zbývá %d minuta</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Dnes zbývají %d minuty</item>
+        <item quantity="many">Dnes zbývá %d minut</item>
+        <item quantity="other">Dnes zbývá %d minut</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aktivní na pozadí</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d aktivní na pozadí</item>
+        <item quantity="many">%d aktivních na pozadí</item>
+        <item quantity="other">%d aktivních na pozadí</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka je aktivní na pozadí</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky jsou aktivní na pozadí</item>
+        <item quantity="many">%d položek je aktivních na pozadí</item>
+        <item quantity="other">%d položek je aktivních na pozadí</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nové oznámení</item>
+        <item quantity="few">%d nová oznámení</item>
+        <item quantity="many">%d nového oznámení</item>
+        <item quantity="other">%d nových oznámení</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nelze vybrat více než %d panel.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nelze vybrat více než %d panely.</item>
+        <item quantity="many">Nelze vybrat více než %d panelů.</item>
+        <item quantity="other">Nelze vybrat více než %d panelů.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s, %2$s nebo %3$d jiná aplikace</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$s, %2$s nebo %3$d jiné aplikace</item>
+        <item quantity="many">%1$s, %2$s nebo %3$d jiných aplikací</item>
+        <item quantity="other">%1$s, %2$s nebo %3$d jiných aplikací</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vybráno: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Vybráno: %d</item>
+        <item quantity="many">Vybráno: %d</item>
+        <item quantity="other">Vybráno: %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Doba spánku: %d hodina</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Doba spánku: %d hodiny</item>
+        <item quantity="many">Doba spánku: %d hodin</item>
+        <item quantity="other">Doba spánku: %d hodin</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Doba spánku: %d minuta</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Doba spánku: %d minuty</item>
+        <item quantity="many">Doba spánku: %d minut</item>
+        <item quantity="other">Doba spánku: %d minut</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplikace zůstala otevřená pro rychlé spuštění.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d aplikace zůstaly otevřené pro rychlé spuštění.</item>
+        <item quantity="many">%d aplikací zůstalo otevřených pro rychlé spuštění.</item>
+        <item quantity="other">%d aplikací zůstalo otevřených pro rychlé spuštění.</item>
+    </plurals>
+</resources>

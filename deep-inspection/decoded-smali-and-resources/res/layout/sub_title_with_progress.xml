@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="horizontal" android:id="@id/sut_title_layout" android:background="@color/sec_widget_round_and_bgcolor" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="locale"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/sub_title_name" android:layout_width="wrap_content" android:textAllCaps="false" style="?android:listSeparatorTextViewStyle" />
+    <ProgressBar android:id="@id/sub_title_progress" android:visibility="invisible" android:layout_width="15.0dp" android:layout_height="15.0dp" android:layout_marginTop="18.75dp" android:layout_marginBottom="10.0dp" android:layout_marginStart="5.0dp" android:layout_marginEnd="24.0dp" android:layout_alignParentEnd="true" />
+</RelativeLayout>

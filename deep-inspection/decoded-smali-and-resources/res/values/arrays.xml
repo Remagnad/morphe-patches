@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="allow_pkg_to_non_main_activity">
+        <item>08C45E85121A40B1997CBD4EE284FBEFF6324CFE03A875E31016A9B6BD5EFCEE</item>
+        <item>0528B7E19ACB5C57A23446CCE05CA22F65AB639D072FDDAE18F1C5C4A77EC253</item>
+        <item>41F99EA8D0BC4CA31C5668626462A5E231607C413B8B38125373618DCEF1E37D</item>
+        <item>057F8F9F5EF1F5D5B959353EE000543BF16C1DAE0FEB85AEAA401E471D9635D4</item>
+    </string-array>
+    <string-array name="binder_call_allow_list">
+        <item>android.content.ContentResolver</item>
+        <item>android.view.ViewRootImpl</item>
+        <item>android.media.AudioManager.playSoundEffect</item>
+        <item>java.lang.reflect</item>
+    </string-array>
+    <string-array name="block_list_for_suggested_apps">
+        <item>Y29tLnNhbXN1bmcuYW5kcm9pZC5hcHBzZXBhcmF0aW9uL2NvbS5zYW1zdW5nLmFuZHJvaWQuYXBwc2VwYXJhdGlvbi52aWV3LmxhdW5jaGVyLkxhdW5jaGVyQWN0aXZpdHk=</item>
+    </string-array>
+    <string-array name="changed_component_array">
+        <item>com.sec.android.app.myfiles/.ui.MainActivity</item>
+    </string-array>
+    <string-array name="config_pluginAllowlist">
+        <item>com.samsung.android.app.homestar</item>
+        <item>com.samsung.discover</item>
+        <item>com.samsung.android.app.hometools</item>
+    </string-array>
+    <string-array name="config_pluginPermissionAllowlist">
+        <item>com.samsung.android.app.hometools</item>
+    </string-array>
+    <string-array name="default_edge_panels">
+        <item>com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.appsedge.ui.panel.AppsEdgePanelProvider</item>
+    </string-array>
+    <string-array name="deprecated_package_array">
+        <item>com.samsung.android.app.galaxyfinder</item>
+    </string-array>
+    <string-array name="edge_panels_multi_user_not_allowed">
+        <item>D2E6C7FAFF32E435702587C23AA384A9A6BC176B3603CA671645D38540348949</item>
+    </string-array>
+    <string-array name="edge_panels_priority">
+        <item>com.samsung.app.honeyspace.edge.appsedge.ui.panel.AppsEdgePanelProvider</item>
+        <item>com.samsung.android.voc.cocktail.SinglePlusCocktailProvider</item>
+        <item>com.samsung.android.service.livedrawing.edgepanel.EdgePanelProvider</item>
+        <item>com.samsung.android.service.peoplestripe.people.edgepanel.PeopleEdgePanelProvider</item>
+        <item>com.samsung.android.app.smartselect.edge.SmartClipEdgeProvider</item>
+        <item>com.samsung.android.app.taskedge.edgepanel.TaskEdgePanelProvider</item>
+        <item>com.sec.android.daemonapp.edge.EdgeProvider</item>
+        <item>com.sec.android.app.quicktool.QuickToolCocktailProvider</item>
+        <item>com.samsung.android.sm.smartmanageredge.SmartManagerEdgeProvider</item>
+        <item>com.sec.android.app.music.edgepanel.MusicEdgePanelProvider</item>
+        <item>com.android.calendar.widget.edge.EdgeProvider</item>
+        <item>com.samsung.android.app.sbrowseredge.edgepanel.CocktailProvider</item>
+        <item>com.samsung.android.app.reminder.remote.edge.EdgeProvider</item>
+        <item>com.samsung.android.app.clipboardedge.edgepanel.ClipboardEdgePanelProvider</item>
+        <item>com.samsung.android.app.catchfavorites.news.yahoo.fat.YahooFatNewsCocktailProvider</item>
+        <item>com.samsung.android.app.catchfavorites.scoreboard.yahoo.YahooSportFatCocktailProvider</item>
+        <item>com.samsung.android.app.catchfavorites.news.daum.fat.DaumFatNewsCocktailProvider</item>
+        <item>com.samsung.android.app.catchfavorites.finance.yahoo.fat.YahooCocktailProvider</item>
+        <item>com.cnn.mobile.android.phone.edgepanel.view.CocktailListAdapterProviderNew</item>
+        <item>com.samsung.android.app.catchfavorites.dkakao.fat.FatDKakaoCocktailProvider</item>
+        <item>com.samsung.android.app.catchfavorites.scoreboard.daum.DaumSportFatCocktailProvider</item>
+        <item>com.samsung.android.app.naver.v.NaverVCocktailProvider</item>
+        <item>com.samsung.android.app.naver.tv.NaverTvCocktailProvider</item>
+        <item>com.sohu.newsclient.samsungcocktail.wide.WideCocktailProvider</item>
+        <item>com.samsung.android.app.catchfavorites.finance.sina.fat.SinaFinanceProvider</item>
+        <item>com.iloen.melon.slook.CocktailPlayerPanelProvider</item>
+        <item>com.yelp.android.samsungedge.appwidget.SamsungWidgetProvider</item>
+        <item>com.samsung.android.app.catchfavorites.news.newscafe.fat.NewsCafeFatNewsCocktailProvider</item>
+    </string-array>
+    <string-array name="edge_panels_tablet_allow">
+        <item>258C235B3AEC762869D06903C2231C9204A2FA4970EC1AD8072CCF3CD275AE3B</item>
+        <item>030A669D4C49FF1B8ABB13C9406A2D1B97ADE23895915A2BE0C9CF52B35398D8</item>
+        <item>4E7B7559E1D2F92A70ED9A3E33C12B11D95E6DFA090DE23222067879EA9B137A</item>
+        <item>0EB1672DF4860A0B445896163D2B026837A275E5870C6CBFC56EFC2B724338CE</item>
+        <item>6F8392AAF1011C600D32548C665B8EA9B7BCFA1CF0208FD020BF3252D0A5CC10</item>
+        <item>CE108F26DE027EC0310EE1227C025CF6A9D887A448BDBFCB3780B4A10E40F695</item>
+        <item>AC3C51292A2DECB32F11C988DA7EA62CC79F7724BA5473002DED489D9DD386FD</item>
+        <item>EBDC6F141B547078A4B049ECB9F2F97200817507978CD262262E79354EFF04A0</item>
+        <item>36C57704C62F036535283153C900568AD23BADC80B4DEFBEE230B85B177EA941</item>
+        <item>3E20FE220E1738278A35110E1534410FC59A5D14497C7E30D1BBB6AA204BD5A5</item>
+        <item>958C252EFE0B8DF708373B33C5302F8D4724DA4D4D2978F3E6A54BE32872EF79</item>
+        <item>4808134D5AE90B92522ABF0E15BBEEDD7CBEA4F2DD8110BE725CC51DC0712803</item>
+        <item>D2E6C7FAFF32E435702587C23AA384A9A6BC176B3603CA671645D38540348949</item>
+    </string-array>
+    <string-array name="from_recent_block_array">
+        <item>com.android.settings/.password.ConfirmLockPattern$KnoxWorkChallengeActivity</item>
+        <item>com.android.settings/.password.ConfirmLockPassword$KnoxWorkChallengeActivity</item>
+        <item>com.android.settings/.password.ConfirmDeviceCredentialActivity$InternalActivity</item>
+        <item>com.google.android.setupwizard/.deferred.DeferredTrampolineActivity</item>
+    </string-array>
+    <string-array name="invalid_lock_package_list">
+        <item>48F96AB723A440C715FA22CCEBBBDE72F8363ABDE37074BEFF64C14C221C5FA4</item>
+        <item>F439F0543D82A1FF4E2320A5DAE9DE090C3422F3B50574FEB3E822FE42B1270E</item>
+        <item>5CBF419441EDDF7D4CA91A87A339B7998DECE15E4145C66B25B2DA68AAB5D279</item>
+        <item>921889FB2763C0730002480E9E7506A2EE256F4019E859D34696A8102229099C</item>
+        <item>5450A64E756894C07060C26C6ED2D49417335FAF409BFD8525EED32DCDE7FD9E</item>
+        <item>7D24A843A8AA56DAF56BCFD4D20E67C8CAD28ABD9FCD46CAB9E0F865B6028A7A</item>
+        <item>BBC721DDC04C9CA6FEBBDE36E42A82CE80E4431AED83717659A0A8D4173ABA2A</item>
+        <item>1568B107F0686A7FFF158242B5A1009CD645436F58AD0881C1A34F031933077B</item>
+        <item>38880E7966BA1CFFEE1240B91386801A42F08EFE5E2ADB3477F2F748FB46BEBB</item>
+        <item>DB74F3B9128E02D8908E8DB21DA4C6BABC3981D43C1D305F577F67DDC1923536</item>
+        <item>26F64DA322A5F75FA9ACBC980E6D1D34F11A4711056896B1B69B0347FCF8C6FB</item>
+        <item>2DF036322B31578E49990D60054308FC84BEC24764BB0D60CF768AA6EAFCD4BB</item>
+        <item>DEDC0BB58134A2E6B3550C0D2AA573A99A371E99FDC2A51C771EA5EED70E62BC</item>
+        <item>25F4C11BC5FEF5FB80CF5B9467E82616DA571EF71D2EBCF7B991535E704730C6</item>
+        <item>6427EF9CD5974D273E961F6C0784BE73522700F1D6E62F91633373B274590CE7</item>
+        <item>E4B98B74A78E361671324C28E19F0F5FBDAA30FC11B7B684A901805D7AC11189</item>
+    </string-array>
+    <string-array name="package_block_array">
+        <item>com.sec.android.app.launcher</item>
+        <item>com.android.systemui</item>
+    </string-array>
+    <string-array name="recent_block_array">
+        <item>com.sec.android.app.launcher</item>
+    </string-array>
+    <string-array name="running_component_check_allow_list">
+        <item>01F526B90B93A0DD7BD9F49EB3A89BEC2F526E238B36948FF91DA8B61176B603</item>
+        <item>A7B6A6D4CBBB5EC247FF9746BD9B56D61B6E23008F40E3A649D6A6E6FADDF2E5</item>
+        <item>A0FB2A3F257910BFABE3797BC877617FA26309E654374E47008798AA207B8295</item>
+    </string-array>
+    <string-array name="settings_spinner_list">
+        <item>@string/settings_spinner_all</item>
+        <item>@string/settings_spinner_multi_window</item>
+    </string-array>
+    <string-array name="write_allow_pkg_for_external_method">
+        <item>7E61D228ABA305049C82B44E659BE5421461EDC09F41F9AFA90A0AA234A75C80</item>
+        <item>1FDD47B9AD945FAE177D50AB27809260B14A28BC17A920C15C284B0791151B0D</item>
+        <item>45946B23F32C34ED297DF88953E25F9FE75B604AFB6177581E7648BF8C5E5116</item>
+        <item>A1B188A3E6C04B4BABC5E1B1EED24E1A12BD5A982081A5BD20BF0860D7453F2C</item>
+        <item>6FE3A1A96FFD3F72A6D25D6375D5F1CE3D4FAA284C58A132A03D28D1304BE00F</item>
+        <item>2BE925E10CDAEF6ED18D3148B603ACB706607CA940B4B0633A7CB1C4057CCD4D</item>
+        <item>39A18C09D8DCC3D9592651D6AAAD09AB42BFFEB6AAB340BDB0205D61DF397F79</item>
+    </string-array>
+</resources>

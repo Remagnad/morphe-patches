@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="animation_duration">200</integer>
+    <integer name="animation_start_offset">116</integer>
+    <integer name="app_bar_elevation_anim_duration">150</integer>
+    <item type="integer" name="applist_cell_layout_bg_alpha" format="float">0.2</item>
+    <integer name="blur_radius">200</integer>
+    <integer name="bottom_sheet_slide_duration">150</integer>
+    <item type="integer" name="bottom_task_count_slim_fold_cover" format="float">3.0</item>
+    <item type="integer" name="bottom_task_count_slim_fold_main" format="float">2.0</item>
+    <item type="integer" name="bottom_task_count_slim_phone" format="float">3.0</item>
+    <item type="integer" name="bottom_task_count_slim_tablet" format="float">4.0</item>
+    <item type="integer" name="bottom_task_count_vertical_fold_cover" format="float">1.0</item>
+    <item type="integer" name="bottom_task_count_vertical_fold_main" format="float">1.0</item>
+    <item type="integer" name="bottom_task_count_vertical_phone" format="float">1.0</item>
+    <item type="integer" name="bottom_task_count_vertical_tablet" format="float">1.0</item>
+    <integer name="cancel_button_image_alpha">127</integer>
+    <item type="integer" name="circular_list_gap_vertical_fold_cover" format="float">0.364</item>
+    <item type="integer" name="circular_list_gap_vertical_fold_main" format="float">0.25</item>
+    <item type="integer" name="circular_list_gap_vertical_phone" format="float">0.25</item>
+    <item type="integer" name="circular_list_gap_vertical_tablet" format="float">0.185</item>
+    <item type="integer" name="clear_all_top_margin" format="float">0.754</item>
+    <item type="integer" name="clear_all_top_margin_fold_front" format="float">0.758</item>
+    <item type="integer" name="clear_all_top_margin_fold_main" format="float">0.721</item>
+    <item type="integer" name="clear_all_top_margin_no_suggested_apps" format="float">0.804</item>
+    <item type="integer" name="clear_all_top_margin_no_suggested_apps_fold_front" format="float">0.818</item>
+    <item type="integer" name="clear_all_top_margin_no_suggested_apps_fold_main" format="float">0.774</item>
+    <item type="integer" name="clear_all_top_margin_no_suggested_apps_tablet" format="float">0.837</item>
+    <item type="integer" name="clear_all_top_margin_no_suggested_apps_tablet_new_dex" format="float">0.835</item>
+    <item type="integer" name="clear_all_top_margin_no_suggested_apps_with_gesture_hint_fold_front" format="float">0.818</item>
+    <item type="integer" name="clear_all_top_margin_tablet" format="float">0.803</item>
+    <item type="integer" name="clear_all_top_margin_tablet_new_dex" format="float">0.795</item>
+    <item type="integer" name="clear_all_top_margin_with_gesture_hint" format="float">0.78</item>
+    <item type="integer" name="clear_all_top_margin_with_gesture_hint_fold_front" format="float">0.758</item>
+    <item type="integer" name="clear_all_top_margin_with_gesture_hint_fold_main" format="float">0.721</item>
+    <integer name="column_count_for_directory_card">1</integer>
+    <integer name="column_count_for_list_card">1</integer>
+    <integer name="config_PageEditBgDarken">25</integer>
+    <integer name="config_PageEditBgDarkenDimOnly">30</integer>
+    <integer name="config_applicationLaunchBgDarken">50</integer>
+    <integer name="config_appsBgDarken">25</integer>
+    <integer name="config_appsBgDarkenDimOnly">65</integer>
+    <integer name="config_appsFolderBgDarken">25</integer>
+    <integer name="config_folderBgDarkenDimOnly">80</integer>
+    <integer name="config_homeFolderBgDarken">20</integer>
+    <integer name="config_longpress_distance">24</integer>
+    <integer name="config_pageSnapAnimationDuration">750</integer>
+    <integer name="config_recentBgDarken">25</integer>
+    <integer name="config_recentBgDarkenDimOnly">65</integer>
+    <integer name="config_screenGridBgDarken">25</integer>
+    <integer name="config_screenGridBgDarkenDimOnly">30</integer>
+    <integer name="config_stackedWidgetEditBgDarken">25</integer>
+    <integer name="config_widgetListBgDarken">25</integer>
+    <integer name="config_widgetListBgDarkenDimOnly">65</integer>
+    <item type="integer" name="curve_effect_list_fold_cover" format="float">0.132</item>
+    <item type="integer" name="curve_effect_list_fold_main" format="float">0.132</item>
+    <item type="integer" name="curve_effect_list_phone" format="float">0.135</item>
+    <item type="integer" name="curve_effect_list_tablet" format="float">0.135</item>
+    <integer name="custom_search_text_max_length">100</integer>
+    <integer name="default_count_for_list_card">3</integer>
+    <item type="integer" name="default_one" format="float">1.0</item>
+    <item type="integer" name="default_zero" format="float">0.0</item>
+    <integer name="defualt_item_count_for_gird_content_card">3</integer>
+    <integer name="design_snackbar_text_max_lines">2</integer>
+    <integer name="design_tab_indicator_anim_duration_ms">300</integer>
+    <integer name="dex_result_view_grid_span_count">3</integer>
+    <integer name="docked_taskbar_blur_radius">150</integer>
+    <integer name="docked_taskbar_small_blur_radius">52</integer>
+    <integer name="easy_mode_widget_text_max_lines">2</integer>
+    <item type="integer" name="empty_message_height" format="float">0.837</item>
+    <item type="integer" name="empty_message_top_margin" format="float">0.03</item>
+    <integer name="expansion_button_duration">1200</integer>
+    <integer name="expansion_button_fade_anim_duration">150</integer>
+    <integer name="expansion_button_rotate_anim_duration">300</integer>
+    <item type="integer" name="extra_row_gap_grid_fold_cover" format="float">30.0</item>
+    <item type="integer" name="extra_row_gap_grid_fold_main" format="float">30.0</item>
+    <item type="integer" name="extra_row_gap_grid_phone" format="float">30.0</item>
+    <item type="integer" name="extra_row_gap_grid_tablet" format="float">0.0</item>
+    <item type="integer" name="fgs_button_width_ratio" format="float">0.425</item>
+    <integer name="ged_home_cell_count_x">4</integer>
+    <integer name="ged_home_cell_count_y">4</integer>
+    <integer name="google_play_services_version">12451000</integer>
+    <integer name="gts_cell_version">2</integer>
+    <item type="integer" name="hand_off_container_guideline_end_percent" format="float">0.92</item>
+    <item type="integer" name="hand_off_container_guideline_end_percent_fold_main" format="float">0.84</item>
+    <item type="integer" name="hand_off_container_guideline_end_percent_tablet" format="float">0.84</item>
+    <item type="integer" name="hand_off_container_guideline_start_percent" format="float">0.08</item>
+    <item type="integer" name="hand_off_container_guideline_start_percent_fold_main" format="float">0.16</item>
+    <item type="integer" name="hand_off_container_guideline_start_percent_tablet" format="float">0.16</item>
+    <integer name="hide_password_duration">320</integer>
+    <integer name="homescreen_multi_select_panel_blur_radius">150</integer>
+    <integer name="homescreen_multi_select_panel_captured_blur_radius">55</integer>
+    <integer name="locale_mirror_flip">0</integer>
+    <integer name="m3_btn_anim_delay_ms">100</integer>
+    <integer name="m3_btn_anim_duration_ms">100</integer>
+    <integer name="m3_card_anim_delay_ms">75</integer>
+    <integer name="m3_card_anim_duration_ms">120</integer>
+    <integer name="m3_chip_anim_duration">100</integer>
+    <integer name="m3_sys_motion_duration_100">100</integer>
+    <integer name="m3_sys_motion_duration_1000">1000</integer>
+    <integer name="m3_sys_motion_duration_150">150</integer>
+    <integer name="m3_sys_motion_duration_200">200</integer>
+    <integer name="m3_sys_motion_duration_250">250</integer>
+    <integer name="m3_sys_motion_duration_300">300</integer>
+    <integer name="m3_sys_motion_duration_350">350</integer>
+    <integer name="m3_sys_motion_duration_400">400</integer>
+    <integer name="m3_sys_motion_duration_450">450</integer>
+    <integer name="m3_sys_motion_duration_50">50</integer>
+    <integer name="m3_sys_motion_duration_500">500</integer>
+    <integer name="m3_sys_motion_duration_550">550</integer>
+    <integer name="m3_sys_motion_duration_600">600</integer>
+    <integer name="m3_sys_motion_duration_700">700</integer>
+    <integer name="m3_sys_motion_duration_800">800</integer>
+    <integer name="m3_sys_motion_duration_900">900</integer>
+    <integer name="m3_sys_motion_duration_extra_long1">700</integer>
+    <integer name="m3_sys_motion_duration_extra_long2">800</integer>
+    <integer name="m3_sys_motion_duration_extra_long3">900</integer>
+    <integer name="m3_sys_motion_duration_extra_long4">1000</integer>
+    <integer name="m3_sys_motion_duration_long1">450</integer>
+    <integer name="m3_sys_motion_duration_long2">500</integer>
+    <integer name="m3_sys_motion_duration_long3">550</integer>
+    <integer name="m3_sys_motion_duration_long4">600</integer>
+    <integer name="m3_sys_motion_duration_medium1">250</integer>
+    <integer name="m3_sys_motion_duration_medium2">300</integer>
+    <integer name="m3_sys_motion_duration_medium3">350</integer>
+    <integer name="m3_sys_motion_duration_medium4">400</integer>
+    <integer name="m3_sys_motion_duration_short1">50</integer>
+    <integer name="m3_sys_motion_duration_short2">100</integer>
+    <integer name="m3_sys_motion_duration_short3">150</integer>
+    <integer name="m3_sys_motion_duration_short4">200</integer>
+    <integer name="material_motion_duration_long_1">300</integer>
+    <integer name="material_motion_duration_long_2">350</integer>
+    <integer name="material_motion_duration_medium_1">200</integer>
+    <integer name="material_motion_duration_medium_2">250</integer>
+    <integer name="material_motion_duration_short_1">75</integer>
+    <integer name="material_motion_duration_short_2">150</integer>
+    <integer name="material_motion_path">0</integer>
+    <integer name="max_blur_radius">150</integer>
+    <integer name="min_home_cell_count_x">4</integer>
+    <integer name="min_home_cell_count_y">4</integer>
+    <item type="integer" name="mini_mode_scale_grid_fold_cover" format="float">0.5</item>
+    <item type="integer" name="mini_mode_scale_grid_fold_main" format="float">0.5</item>
+    <item type="integer" name="mini_mode_scale_grid_phone" format="float">0.5</item>
+    <item type="integer" name="mini_mode_scale_grid_tablet" format="float">0.5</item>
+    <item type="integer" name="mini_mode_scale_list_fold_cover" format="float">0.5</item>
+    <item type="integer" name="mini_mode_scale_list_fold_main" format="float">0.5</item>
+    <item type="integer" name="mini_mode_scale_list_phone" format="float">0.5</item>
+    <item type="integer" name="mini_mode_scale_list_tablet" format="float">0.5</item>
+    <item type="integer" name="mini_mode_top_margin" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_grid_fold_cover" format="float">0.28</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_grid_fold_main" format="float">0.29</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_grid_phone" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_grid_tablet" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_list_fold_cover" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_list_fold_main" format="float">0.25</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_list_phone" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_list_tablet" format="float">0.27</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_stack_fold_cover" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_stack_fold_main" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_stack_phone" format="float">0.3</item>
+    <item type="integer" name="mini_mode_top_margin_ratio_stack_tablet" format="float">0.27</item>
+    <integer name="mtrl_badge_max_character_count">4</integer>
+    <integer name="mtrl_btn_anim_delay_ms">100</integer>
+    <integer name="mtrl_btn_anim_duration_ms">100</integer>
+    <integer name="mtrl_calendar_header_orientation">1</integer>
+    <integer name="mtrl_calendar_selection_text_lines">1</integer>
+    <integer name="mtrl_calendar_year_selector_span">3</integer>
+    <integer name="mtrl_card_anim_delay_ms">75</integer>
+    <integer name="mtrl_card_anim_duration_ms">120</integer>
+    <integer name="mtrl_chip_anim_duration">100</integer>
+    <integer name="mtrl_switch_thumb_motion_duration">250</integer>
+    <integer name="mtrl_switch_thumb_post_morphing_duration">150</integer>
+    <integer name="mtrl_switch_thumb_pre_morphing_duration">100</integer>
+    <integer name="mtrl_switch_thumb_pressed_duration">100</integer>
+    <integer name="mtrl_switch_thumb_viewport_center_coordinate">16</integer>
+    <integer name="mtrl_switch_thumb_viewport_size">32</integer>
+    <integer name="mtrl_switch_track_viewport_height">32</integer>
+    <integer name="mtrl_switch_track_viewport_width">52</integer>
+    <integer name="mtrl_tab_indicator_anim_duration_ms">250</integer>
+    <integer name="mtrl_view_gone">2</integer>
+    <integer name="mtrl_view_invisible">1</integer>
+    <integer name="mtrl_view_visible">0</integer>
+    <item type="integer" name="page_side_margin_grid_fold_cover" format="float">0.09</item>
+    <item type="integer" name="page_side_margin_grid_fold_main" format="float">0.09</item>
+    <item type="integer" name="page_side_margin_grid_phone" format="float">0.09</item>
+    <item type="integer" name="page_side_margin_grid_tablet" format="float">0.188</item>
+    <item type="integer" name="page_spacing_grid_fold_cover" format="float">0.04</item>
+    <item type="integer" name="page_spacing_grid_fold_main" format="float">0.04</item>
+    <item type="integer" name="page_spacing_grid_phone" format="float">0.04</item>
+    <item type="integer" name="page_spacing_grid_tablet" format="float">0.025</item>
+    <item type="integer" name="page_spacing_list_fold_cover" format="float">0.064</item>
+    <item type="integer" name="page_spacing_list_fold_main" format="float">0.03</item>
+    <item type="integer" name="page_spacing_list_phone" format="float">0.056</item>
+    <item type="integer" name="page_spacing_list_tablet" format="float">0.03</item>
+    <item type="integer" name="page_spacing_vertical_fold_cover" format="float">0.064</item>
+    <item type="integer" name="page_spacing_vertical_fold_main" format="float">0.03</item>
+    <item type="integer" name="page_spacing_vertical_phone" format="float">0.056</item>
+    <item type="integer" name="page_spacing_vertical_tablet" format="float">0.0025</item>
+    <integer name="panel_description_title_max_line">2</integer>
+    <integer name="panel_window_blur_radius">95</integer>
+    <integer name="plugin_honeyboard_contacts_preview_count">2</integer>
+    <integer name="plugin_honeyboard_contacts_preview_count_land">4</integer>
+    <integer name="plugin_honeyboard_contacts_span_size">1</integer>
+    <integer name="plugin_honeyboard_contacts_span_size_land">2</integer>
+    <integer name="plugin_honeyboard_gallery_preview_count">8</integer>
+    <integer name="plugin_honeyboard_gallery_preview_count_land">7</integer>
+    <integer name="plugin_honeyboard_gallery_span_size">4</integer>
+    <integer name="plugin_honeyboard_gallery_span_size_land">7</integer>
+    <integer name="plugin_honeyboard_melon_preview_count">2</integer>
+    <integer name="plugin_honeyboard_melon_preview_count_land">4</integer>
+    <integer name="plugin_honeyboard_melon_span_size">1</integer>
+    <integer name="plugin_honeyboard_melon_span_size_land">2</integer>
+    <integer name="plugin_honeyboard_netflix_preview_count">3</integer>
+    <integer name="plugin_honeyboard_netflix_preview_count_land">6</integer>
+    <integer name="plugin_honeyboard_netflix_span_size">3</integer>
+    <integer name="plugin_honeyboard_netflix_span_size_land">6</integer>
+    <integer name="pop_over_activity_height">731</integer>
+    <integer name="pop_over_activity_margin_right">12</integer>
+    <integer name="pop_over_activity_margin_top">12</integer>
+    <integer name="pop_over_activity_width">340</integer>
+    <integer name="popup_fade_in_alpha_duration">150</integer>
+    <integer name="popup_fade_in_scale_duration">250</integer>
+    <integer name="popup_fade_out_alpha_duration">150</integer>
+    <integer name="popup_fade_out_scale_duration">250</integer>
+    <integer name="preferences_detail_pane_weight">1</integer>
+    <integer name="preferences_header_pane_weight">0</integer>
+    <integer name="relative_link_back_transparency">15</integer>
+    <integer name="result_view_grid_span_count">3</integer>
+    <item type="integer" name="scene_start_vertical_fold_cover" format="float">0.364</item>
+    <item type="integer" name="scene_start_vertical_fold_main" format="float">0.243</item>
+    <item type="integer" name="scene_start_vertical_phone" format="float">0.367</item>
+    <item type="integer" name="scene_start_vertical_tablet" format="float">0.415</item>
+    <integer name="sesl_chip_default_anim_duration">450</integer>
+    <integer name="sesl_config_activityDefaultDur">220</integer>
+    <integer name="sesl_config_activityShortDur">150</integer>
+    <integer name="sesl_config_tooltipAnimTime">150</integer>
+    <integer name="sesl_date_picker_abnormal_start_end_date_background_alpha">38</integer>
+    <integer name="sesl_date_picker_spinner_long_month_text_size">19</integer>
+    <integer name="sesl_date_picker_spinner_number_text_size">22</integer>
+    <integer name="sesl_date_picker_spinner_number_text_size_with_unit">19</integer>
+    <integer name="sesl_day_number_disabled_alpha_dark">51</integer>
+    <integer name="sesl_day_number_disabled_alpha_light">26</integer>
+    <integer name="sesl_day_number_theme_disabled_alpha">102</integer>
+    <integer name="sesl_dialog_disabled_anim_duration">100</integer>
+    <integer name="sesl_dialog_enter_anim_duration">100</integer>
+    <integer name="sesl_dialog_exit_anim_duration">100</integer>
+    <integer name="sesl_loading_progress_anim_duration">750</integer>
+    <integer name="sesl_loading_progress_rot_duration">3000</integer>
+    <integer name="sesl_menu_popup_max_item_count">10</integer>
+    <integer name="sesl_menu_popup_max_item_count_mobile_keyboard">7</integer>
+    <integer name="sesl_people_picker_alpha_delay">200</integer>
+    <integer name="sesl_people_picker_alpha_duration">200</integer>
+    <integer name="sesl_spinning_date_picker_spinner_view_weight">47</integer>
+    <item type="integer" name="sesl_spinning_date_time_picker_empty_view_left_weight" format="float">7.5</item>
+    <integer name="sesl_spinning_date_time_picker_margin_view_left_weight">4</integer>
+    <integer name="sesl_spinning_datepicker_time_ampm_weight">13</integer>
+    <integer name="sesl_spinning_datepicker_time_hr_min_container_weight">30</integer>
+    <integer name="sesl_spinning_datepicker_time_hr_weight">14</integer>
+    <integer name="sesl_spinning_datepicker_time_margin_right_weight">6</integer>
+    <integer name="sesl_spinning_datepicker_time_min_weight">14</integer>
+    <item type="integer" name="sesl_spinning_datepicker_time_padding_left" format="float">11.5</item>
+    <item type="integer" name="sesl_spinning_datepicker_time_padding_right" format="float">11.5</item>
+    <integer name="sesl_tablayout_over_screen_width_dp">480</integer>
+    <integer name="show_password_duration">200</integer>
+    <item type="integer" name="side_icon_ratio_grid_fold_cover" format="float">0.5</item>
+    <item type="integer" name="side_icon_ratio_grid_fold_main" format="float">0.5</item>
+    <item type="integer" name="side_icon_ratio_grid_phone" format="float">0.5</item>
+    <item type="integer" name="side_icon_ratio_grid_tablet" format="float">0.7</item>
+    <item type="integer" name="side_icon_ratio_list_fold_cover" format="float">0.5</item>
+    <item type="integer" name="side_icon_ratio_list_fold_main" format="float">0.5</item>
+    <item type="integer" name="side_icon_ratio_list_phone" format="float">0.5</item>
+    <item type="integer" name="side_icon_ratio_list_tablet" format="float">0.5</item>
+    <item type="integer" name="stacked_widget_indicator_alpha" format="float">1.0</item>
+    <item type="integer" name="stacked_widget_scroll_bg_alpha" format="float">0.5</item>
+    <integer name="status_bar_notification_info_maxnum">999</integer>
+    <integer name="sudTransitionDuration">450</integer>
+    <item type="integer" name="task_icon_ratio_grid_fold_cover" format="float">0.638</item>
+    <item type="integer" name="task_icon_ratio_grid_fold_main" format="float">0.7</item>
+    <item type="integer" name="task_icon_ratio_grid_phone" format="float">0.638</item>
+    <item type="integer" name="task_icon_ratio_grid_tablet" format="float">0.8</item>
+    <item type="integer" name="task_icon_ratio_list_fold_cover" format="float">0.808</item>
+    <item type="integer" name="task_icon_ratio_list_fold_main" format="float">0.9</item>
+    <item type="integer" name="task_icon_ratio_list_phone" format="float">0.93</item>
+    <item type="integer" name="task_icon_ratio_list_tablet" format="float">0.87</item>
+    <item type="integer" name="task_icon_ratio_slim_fold_cover" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_slim_fold_main" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_slim_phone" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_slim_tablet" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_stack_fold_cover" format="float">0.4</item>
+    <item type="integer" name="task_icon_ratio_stack_fold_main" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_stack_phone" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_stack_tablet" format="float">0.47</item>
+    <item type="integer" name="task_icon_ratio_vertical_fold_cover" format="float">0.4</item>
+    <item type="integer" name="task_icon_ratio_vertical_fold_main" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_vertical_phone" format="float">0.44</item>
+    <item type="integer" name="task_icon_ratio_vertical_tablet" format="float">0.42</item>
+    <item type="integer" name="task_icon_start_margin_ratio_stack_fold_cover" format="float">0.13</item>
+    <item type="integer" name="task_icon_start_margin_ratio_stack_fold_main" format="float">0.065</item>
+    <item type="integer" name="task_icon_start_margin_ratio_stack_phone" format="float">0.1</item>
+    <item type="integer" name="task_icon_start_margin_ratio_stack_tablet" format="float">0.05</item>
+    <item type="integer" name="task_menu_alpha" format="float">1.0</item>
+    <item type="integer" name="task_menu_dimmed_alpha" format="float">0.4</item>
+    <item type="integer" name="task_scene_scale_grid_fold_cover" format="float">0.282</item>
+    <item type="integer" name="task_scene_scale_grid_fold_main" format="float">0.27</item>
+    <item type="integer" name="task_scene_scale_grid_phone" format="float">0.282</item>
+    <item type="integer" name="task_scene_scale_grid_tablet" format="float">0.283</item>
+    <item type="integer" name="task_scene_scale_list_fold_cover" format="float">0.6</item>
+    <item type="integer" name="task_scene_scale_list_fold_main" format="float">0.449</item>
+    <item type="integer" name="task_scene_scale_list_phone" format="float">0.6</item>
+    <item type="integer" name="task_scene_scale_list_tablet" format="float">0.6</item>
+    <item type="integer" name="task_scene_scale_stack_fold_cover" format="float">0.65</item>
+    <item type="integer" name="task_scene_scale_stack_fold_main" format="float">0.6</item>
+    <item type="integer" name="task_scene_scale_stack_phone" format="float">0.65</item>
+    <item type="integer" name="task_scene_scale_stack_tablet" format="float">0.7</item>
+    <item type="integer" name="task_scene_scale_x_slim_fold_cover" format="float">0.92</item>
+    <item type="integer" name="task_scene_scale_x_slim_fold_main" format="float">0.9</item>
+    <item type="integer" name="task_scene_scale_x_slim_phone" format="float">0.9</item>
+    <item type="integer" name="task_scene_scale_x_slim_tablet" format="float">0.899</item>
+    <item type="integer" name="task_scene_scale_x_vertical_fold_cover" format="float">0.544</item>
+    <item type="integer" name="task_scene_scale_x_vertical_fold_main" format="float">0.39</item>
+    <item type="integer" name="task_scene_scale_x_vertical_phone" format="float">0.542</item>
+    <item type="integer" name="task_scene_scale_x_vertical_tablet" format="float">0.483</item>
+    <item type="integer" name="task_scene_scale_y_slim_fold_cover" format="float">0.072</item>
+    <item type="integer" name="task_scene_scale_y_slim_fold_main" format="float">0.098</item>
+    <item type="integer" name="task_scene_scale_y_slim_phone" format="float">0.077</item>
+    <item type="integer" name="task_scene_scale_y_slim_tablet" format="float">0.066</item>
+    <item type="integer" name="task_scene_scale_y_vertical_fold_cover" format="float">0.173</item>
+    <item type="integer" name="task_scene_scale_y_vertical_fold_main" format="float">0.27</item>
+    <item type="integer" name="task_scene_scale_y_vertical_phone" format="float">0.206</item>
+    <item type="integer" name="task_scene_scale_y_vertical_tablet" format="float">0.227</item>
+    <item type="integer" name="task_scene_search_button_gap_grid_fold_cover" format="float">0.03</item>
+    <item type="integer" name="task_scene_search_button_gap_grid_fold_main" format="float">0.03</item>
+    <item type="integer" name="task_scene_search_button_gap_grid_phone" format="float">0.03</item>
+    <item type="integer" name="task_scene_search_button_gap_grid_tablet" format="float">0.03</item>
+    <item type="integer" name="task_scene_search_button_gap_list_fold_cover" format="float">0.023</item>
+    <item type="integer" name="task_scene_search_button_gap_list_fold_main" format="float">0.023</item>
+    <item type="integer" name="task_scene_search_button_gap_list_phone" format="float">0.023</item>
+    <item type="integer" name="task_scene_search_button_gap_list_tablet" format="float">0.023</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_grid_fold_cover" format="float">0.04</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_grid_fold_main" format="float">0.029</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_grid_phone" format="float">0.025</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_grid_tablet" format="float">0.034</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_list_fold_cover" format="float">0.04</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_list_fold_main" format="float">0.029</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_list_phone" format="float">0.025</item>
+    <item type="integer" name="task_scene_suggested_apps_gap_list_tablet" format="float">0.022</item>
+    <item type="integer" name="task_scene_top_grid_fold_cover" format="float">0.165</item>
+    <item type="integer" name="task_scene_top_grid_fold_main" format="float">0.165</item>
+    <item type="integer" name="task_scene_top_grid_phone" format="float">0.165</item>
+    <item type="integer" name="task_scene_top_grid_tablet" format="float">0.15</item>
+    <item type="integer" name="task_scene_top_list_fold_cover" format="float">0.148</item>
+    <item type="integer" name="task_scene_top_list_fold_main" format="float">0.224</item>
+    <item type="integer" name="task_scene_top_list_phone" format="float">0.161</item>
+    <item type="integer" name="task_scene_top_list_tablet" format="float">0.17</item>
+    <item type="integer" name="task_scene_top_slim_fold_cover" format="float">0.666</item>
+    <item type="integer" name="task_scene_top_slim_fold_main" format="float">0.726</item>
+    <item type="integer" name="task_scene_top_slim_phone" format="float">0.677</item>
+    <item type="integer" name="task_scene_top_slim_tablet" format="float">0.653</item>
+    <item type="integer" name="task_scene_top_stack_fold_cover" format="float">0.16</item>
+    <item type="integer" name="task_scene_top_stack_fold_main" format="float">0.17</item>
+    <item type="integer" name="task_scene_top_stack_phone" format="float">0.161</item>
+    <item type="integer" name="task_scene_top_stack_tablet" format="float">0.13</item>
+    <item type="integer" name="task_scene_top_vertical_fold_cover" format="float">0.579</item>
+    <item type="integer" name="task_scene_top_vertical_fold_main" format="float">0.621</item>
+    <item type="integer" name="task_scene_top_vertical_phone" format="float">0.593</item>
+    <item type="integer" name="task_scene_top_vertical_tablet" format="float">0.612</item>
+    <integer name="text_shadow_dy">0</integer>
+    <integer name="text_shadow_radius">2</integer>
+    <item type="integer" name="top_task_count_slim_fold_cover" format="float">4.0</item>
+    <item type="integer" name="top_task_count_slim_fold_main" format="float">3.0</item>
+    <item type="integer" name="top_task_count_slim_phone" format="float">4.0</item>
+    <item type="integer" name="top_task_count_slim_tablet" format="float">5.0</item>
+    <item type="integer" name="top_task_count_vertical_fold_cover" format="float">2.0</item>
+    <item type="integer" name="top_task_count_vertical_fold_main" format="float">2.0</item>
+    <item type="integer" name="top_task_count_vertical_phone" format="float">2.0</item>
+    <item type="integer" name="top_task_count_vertical_tablet" format="float">2.0</item>
+    <item type="integer" name="vertical_list_app_label_shadow_dx" format="float">2.0</item>
+    <item type="integer" name="vertical_list_app_label_shadow_dy" format="float">2.0</item>
+    <item type="integer" name="vertical_list_app_label_shadow_radius" format="float">2.0</item>
+    <integer name="wallpaper_view_blur_curve">5</integer>
+    <integer name="wallpaper_view_blur_folder_max_y">212</integer>
+    <integer name="wallpaper_view_blur_max_x">255</integer>
+    <integer name="wallpaper_view_blur_max_y">192</integer>
+    <integer name="wallpaper_view_blur_min_x">0</integer>
+    <integer name="wallpaper_view_blur_min_y">1</integer>
+    <integer name="wallpaper_view_blur_normal_max_y">245</integer>
+    <integer name="wallpaper_view_blur_saturation">0</integer>
+</resources>

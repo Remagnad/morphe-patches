@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Negalima pridėti daugiau nei %d dėklo valdiklio.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Negalima pridėti daugiau nei %d dėklo valdiklių.</item>
+        <item quantity="many">Negalima pridėti daugiau nei %d dėklo valdiklių.</item>
+        <item quantity="other">Negalima pridėti daugiau nei %d dėklo valdiklių.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Šiandien liko %d val.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Šiandien liko %d val.</item>
+        <item quantity="many">Šiandien liko %d val.</item>
+        <item quantity="other">Šiandien liko %d val.</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Šiandien liko %d min.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Šiandien liko %d min.</item>
+        <item quantity="many">Šiandien liko %d min.</item>
+        <item quantity="other">Šiandien liko %d min.</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d veikia fone</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d veikia fone</item>
+        <item quantity="many">%d veikia fone</item>
+        <item quantity="other">%d veikia fone</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fone aktyvus %d elementas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Fone aktyvūs %d elementai</item>
+        <item quantity="many">Fone aktyvūs %d elementų</item>
+        <item quantity="other">Fone aktyvūs %d elementų</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d naujas pranešimas</item>
+        <item quantity="few">%d nauji pranešimai</item>
+        <item quantity="many">%d naujo pranešimo</item>
+        <item quantity="other">%d naujų pranešimų</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Negalima pasirinkti daugiau nei %d skydelio.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Negalima pasirinkti daugiau nei %d skydelius.</item>
+        <item quantity="many">Negalima pasirinkti daugiau nei %d skydelių.</item>
+        <item quantity="other">Negalima pasirinkti daugiau nei %d skydelių.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s, %2$s arba dar %3$d programa</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$s, %2$s arba dar %3$d programos</item>
+        <item quantity="many">%1$s, %2$s arba dar %3$d programos</item>
+        <item quantity="other">%1$s, %2$s arba dar %3$d programų</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Parinkta: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Parinkta: %d</item>
+        <item quantity="many">Parinkta: %d</item>
+        <item quantity="other">Parinkta: %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Miegojimo laikas: %d val.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Miegojimo laikas: %d val.</item>
+        <item quantity="many">Miegojimo laikas: %d val.</item>
+        <item quantity="other">Miegojimo laikas: %d val.</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Miegojimo laikas: %d min.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Miegojimo laikas: %d min.</item>
+        <item quantity="many">Miegojimo laikas: %d min.</item>
+        <item quantity="other">Miegojimo laikas: %d min.</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d programa laikoma atidaryta, kad ją būtų galima greitai paleisti.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d programos laikomos atidarytos, kad jas būtų galima greitai paleisti.</item>
+        <item quantity="many">%d programų laikomos atidarytos, kad jas būtų galima greitai paleisti.</item>
+        <item quantity="other">%d programų laikomos atidarytos, kad jas būtų galima greitai paleisti.</item>
+    </plurals>
+</resources>

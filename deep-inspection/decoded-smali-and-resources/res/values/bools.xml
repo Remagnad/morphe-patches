@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="command_provider_enabled">true</bool>
+    <bool name="config_materialPreferenceIconSpaceReserved">false</bool>
+    <bool name="floating_rotation_button_position_left">true</bool>
+    <bool name="sesl_action_bar_text_item_mode">false</bool>
+    <bool name="sesl_config_closeDialogWhenTouchOutside">true</bool>
+    <bool name="sesl_config_desktop_mode">false</bool>
+    <bool name="sesl_config_showMenuShortcutsWhenKeyboardPresent">false</bool>
+    <bool name="sesl_seekbar_sliding_animation">true</bool>
+    <bool name="sudUseTabletLayout">false</bool>
+    <bool name="use_light_status_bar">true</bool>
+    <bool name="use_light_status_navi_bar">true</bool>
+    <bool name="window_light_status_bar_light_theme">true</bool>
+</resources>

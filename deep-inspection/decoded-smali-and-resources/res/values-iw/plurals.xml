@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לא ניתן להוסיף יותר מיישומון %d בערמה.</item>
+        <item quantity="two">לא ניתן להוסיף יותר מ-%d יישומונים בערמה.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לא ניתן להוסיף יותר מ-%d יישומונים בערמה.</item>
+        <item quantity="other">לא ניתן להוסיף יותר מ-%d יישומונים בערמה.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">נותרה שעה %d היום</item>
+        <item quantity="two">נותרו %d שעות היום</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">נותרו %d שעות היום</item>
+        <item quantity="other">נותרו %d שעות היום</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">היום נותרה דקה %d</item>
+        <item quantity="two">היום נותרו %d דקות</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">היום נותרו %d דקות</item>
+        <item quantity="other">היום נותרו %d דקות</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d פעילים ברקע</item>
+        <item quantity="two">%d פעילים ברקע</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פעילים ברקע</item>
+        <item quantity="other">%d פעילים ברקע</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">פריט %d פעיל ברקע</item>
+        <item quantity="two">%d פריטים פעילים ברקע</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים פעילים ברקע</item>
+        <item quantity="other">%d פריטים פעילים ברקע</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">התראה חדשה אחת (%d)</item>
+        <item quantity="two">%d התראות חדשות</item>
+        <item quantity="many">%d התראות חדשות</item>
+        <item quantity="other">%d התראות חדשות</item>
+    </plurals>
+    <plurals name="panel_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ניתן לבחור לכל היותר %d חלונית.</item>
+        <item quantity="two">ניתן לבחור לכל היותר %d חלוניות.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">ניתן לבחור לכל היותר %d חלוניות.</item>
+        <item quantity="other">ניתן לבחור לכל היותר %d חלוניות.</item>
+    </plurals>
+    <plurals name="plurals_routine_launch_panel_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$s‎, %2$s‎, או %3$d יישום אחר</item>
+        <item quantity="two">%1$s‎, %2$s‎, או %3$d יישומים אחרים</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$s‎, %2$s‎, או %3$d יישומים אחרים</item>
+        <item quantity="other">%1$s‎, %2$s‎, או %3$d יישומים אחרים</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d נבחר/ו</item>
+        <item quantity="two">%d נבחר/ו</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d נבחר/ו</item>
+        <item quantity="other">%d נבחר/ו</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">זמן שינה: שעה %d</item>
+        <item quantity="two">זמן שינה: %d שעות</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">זמן שינה: %d שעות</item>
+        <item quantity="other">זמן שינה: %d שעות</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">זמן שינה: דקה %d</item>
+        <item quantity="two">זמן שינה: %d דקות</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">זמן שינה: %d דקות</item>
+        <item quantity="other">זמן שינה: %d דקות</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d יישום במצב פתוח כדי לאפשר הפעלה מהירה.</item>
+        <item quantity="two">%d יישומים במצב פתוח כדי לאפשר הפעלה מהירה.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d יישומים במצב פתוח כדי לאפשר הפעלה מהירה.</item>
+        <item quantity="other">%d יישומים במצב פתוח כדי לאפשר הפעלה מהירה.</item>
+    </plurals>
+</resources>

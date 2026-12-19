@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" android:layout_gravity="bottom" android:orientation="horizontal" android:tag="layout/apps_change_page_mode_button_0" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.tabs.TabLayout android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" android:id="@id/workspace_tab_layout" android:tag="binding_1" android:layout_width="match_parent" android:layout_height="match_parent" app:tabGravity="fill" app:tabIndicatorColor="@color/workspace_tab_selected_line_color" app:tabMaxWidth="0.0dp" app:tabMode="fixed" app:tabSelectedTextColor="@color/workspace_tab_select_text_color" app:tabTextColor="@color/workspace_tab_unselect_text_color" />
+</LinearLayout>

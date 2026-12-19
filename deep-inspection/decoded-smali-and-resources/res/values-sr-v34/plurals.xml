@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cannot_add_to_stacked_widget">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Можете да додате највише %d стекован виџет.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Можете да додате највише %d стекована виџета.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Можете да додате највише %d стекованих виџета.</item>
+    </plurals>
+    <plurals name="dwb_left_time_hour">
+        <item quantity="zero">N/А</item>
+        <item quantity="one">Данас је преостао %d сат</item>
+        <item quantity="two">N/А</item>
+        <item quantity="few">Данас су преостала %d сата</item>
+        <item quantity="many">N/А</item>
+        <item quantity="other">Данас је преостало %d сати</item>
+    </plurals>
+    <plurals name="dwb_left_time_minute">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Данас је преостао %d минут</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Данас су преостала %d минута</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Данас је преостало %d минута</item>
+    </plurals>
+    <plurals name="fgs_button_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d активна у позадини</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d активне у позадини</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d активних у позадини</item>
+    </plurals>
+    <plurals name="fgs_button_tts_text">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ставка је активна у позадини</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ставке су активне у позадини</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">%d ставки је активно у позадини</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Изабрано: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Изабрано: %d</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Изабрано: %d</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_hour_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Време спавања: %d сат</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Време спавања: %d сата</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Време спавања: %d сати</item>
+    </plurals>
+    <plurals name="sesl_sleep_duration_in_min_plurals">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Време спавања: %d минут</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Време спавања: %d минута</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Време спавања: %d минута</item>
+    </plurals>
+    <plurals name="task_option_dedicated_app_toast">
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Апликација (%d) је остала отворена за брзо покретање.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Апликације (%d) су остале отворене за брзо покретање.</item>
+        <item quantity="many">N/A</item>
+        <item quantity="other">Апликације (%d) су остале отворене за брзо покретање.</item>
+    </plurals>
+</resources>

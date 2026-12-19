@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.Toolbar android:theme="@style/ToolbarStyle" android:id="@id/home_mode_change_toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:background="?roundedCornerColor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <ScrollView android:id="@id/home_screen_mode_view" android:fadingEdgeLength="0.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:descendantFocusability="beforeDescendants" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/home_screen_preview" android:paddingTop="@dimen/home_mode_setting_preview_image_padding" android:paddingBottom="@dimen/home_mode_setting_preview_image_padding" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:gravity="center" android:id="@id/mode_preview_image" android:focusable="false" android:focusableInTouchMode="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/home_mode_settings_home_apps_preview_image" android:scaleType="fitCenter" android:adjustViewBounds="true" />
+                </LinearLayout>
+                <View android:id="@id/home_screen_mode_gap" android:background="@color/home_settings_sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="0.0dp" />
+                <LinearLayout android:orientation="vertical" android:id="@id/home_screen_mode" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center_vertical" android:id="@id/mode_apps" android:background="?android:listChoiceBackgroundIndicator" android:paddingLeft="@dimen/home_mode_setting_mode_list_side_padding" android:paddingRight="@dimen/home_mode_setting_mode_list_side_padding" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?android:listPreferredItemHeightSmall">
+                        <androidx.appcompat.widget.AppCompatRadioButton android:gravity="center_vertical" android:id="@id/mode_apps_radio" android:background="@null" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="@color/about_page_retry_update_btn_bg_color" />
+                        <TextView android:paddingTop="@dimen/list_item_top_padding" android:paddingBottom="@dimen/list_item_bottom_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_screen_mode_apps" android:paddingStart="@dimen/home_mode_setting_mode_list_side_padding" android:paddingEnd="0.0dp" style="?android:textAppearanceListItem" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/home_mode_settings_divider_start_margin">
+                        <View android:background="?android:listDivider" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/home_mode_settings_radio_button_start_margin" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:id="@id/mode_home_only" android:background="?android:listChoiceBackgroundIndicator" android:paddingLeft="@dimen/home_mode_setting_mode_list_side_padding" android:paddingRight="@dimen/home_mode_setting_mode_list_side_padding" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?android:listPreferredItemHeightSmall">
+                        <androidx.appcompat.widget.AppCompatRadioButton android:gravity="center_vertical" android:id="@id/mode_home_only_radio" android:background="@null" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="@color/about_page_retry_update_btn_bg_color" />
+                        <TextView android:paddingTop="@dimen/list_item_top_padding" android:paddingBottom="@dimen/list_item_bottom_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_screen_mode_only_home" android:paddingStart="@dimen/home_mode_setting_mode_list_side_padding" android:paddingEnd="0.0dp" style="?android:textAppearanceListItem" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/mode_help_text_layout" android:background="@color/home_settings_sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:id="@id/mode_help_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_screen_mode_home_apps_body_text" android:layout_marginStart="@dimen/home_mode_setting_help_text_side_padding" android:layout_marginEnd="@dimen/home_mode_setting_help_text_side_padding" style="@style/HomeModeSettingHelpTextTheme" />
+                </LinearLayout>
+                <View android:id="@id/home_mode_apply_button_gap" android:background="@color/home_settings_sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="0.0dp" />
+                <LinearLayout android:gravity="center" android:layout_gravity="center" android:background="@color/home_settings_sec_widget_round_and_bgcolor" android:paddingBottom="@dimen/home_mode_setting_apply_button_bottom_padding_portrait" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <androidx.appcompat.widget.AppCompatButton android:textSize="@dimen/settings_apply_button_text_size" android:textColor="@color/home_page_apply_btn_text_color" android:layout_gravity="center" android:id="@id/home_mode_apply_button" android:background="@drawable/home_settings_apply_button_background" android:layout_width="wrap_content" android:layout_height="@dimen/cover_main_sync_apply_button_height" android:text="@string/apply" style="@style/ApplyButtonStyle" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <View android:background="?roundedCornerColor" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/blackView" android:layout_width="match_parent" android:layout_height="match_parent" android:foreground="@color/home_settings_sec_widget_round_and_bgcolor" />
+</LinearLayout>
