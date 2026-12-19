@@ -30,6 +30,8 @@ import java.util.List;
  * OneUi).
  */
 final class Fallbacks {
+    private static final String TAG = "OneUiIcons";
+
     static final Object NONE = new Object();
 
     private Fallbacks() {
@@ -83,6 +85,13 @@ final class Fallbacks {
         return density > 0 ? density : android.util.DisplayMetrics.DENSITY_DEFAULT;
     }
 
+    private static int iconTrayDensity(String target, int flags) {
+        int density = resolveIconDensity(0);
+        android.util.Log.d(TAG, "Icon tray fallback for " + target
+                + ": flags=0x" + Integer.toHexString(flags) + ", requested density=" + density + "dpi");
+        return density;
+    }
+
     private static LauncherActivityInfo findLauncherActivity(
             ComponentName component, String packageName, UserHandle user) {
         Context context = App.context();
@@ -104,7 +113,7 @@ final class Fallbacks {
                 if (activities != null && !activities.isEmpty()) return activities.get(0);
             }
         } catch (RuntimeException error) {
-            android.util.Log.w("OneUiIcons", "Could not resolve original app icon for " + target, error);
+            android.util.Log.w(TAG, "Could not resolve original app icon for " + target, error);
         }
         return null;
     }
@@ -159,14 +168,22 @@ final class Fallbacks {
                     return new ArrayList<>();
                 case "Landroid/content/pm/LauncherActivityInfo;->semGetBadgedIconForIconTray(I)Landroid/graphics/drawable/Drawable;":
                     return launcherActivityIcon((LauncherActivityInfo) receiver, (Integer) args[0]);
+                // These PackageManager overloads take icon-tray flags, not a resource density.
+                // Use the device density and log the original flags while validating non-One UI behavior.
                 case "Landroid/content/pm/PackageManager;->semGetActivityIconForIconTray(Landroid/content/ComponentName;I)Landroid/graphics/drawable/Drawable;":
-                    return activityIcon((PackageManager) receiver, (ComponentName) args[0], (Integer) args[1]);
-                case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;":
-                    return applicationIcon((PackageManager) receiver, (ApplicationInfo) args[0], (Integer) args[1]);
-                case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;":
-                    return applicationIcon((PackageManager) receiver,
-                            ((PackageManager) receiver).getApplicationInfo((String) args[0], 0),
-                            (Integer) args[1]);
+                    return activityIcon((PackageManager) receiver, (ComponentName) args[0],
+                            iconTrayDensity(((ComponentName) args[0]).flattenToShortString(), (Integer) args[1]));
+                case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;": {
+                    ApplicationInfo applicationInfo = (ApplicationInfo) args[0];
+                    return applicationIcon((PackageManager) receiver, applicationInfo,
+                            iconTrayDensity(applicationInfo.packageName, (Integer) args[1]));
+                }
+                case "Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;": {
+                    String packageName = (String) args[0];
+                    ApplicationInfo applicationInfo = ((PackageManager) receiver).getApplicationInfo(packageName, 0);
+                    return applicationIcon((PackageManager) receiver, applicationInfo,
+                            iconTrayDensity(packageName, (Integer) args[1]));
+                }
                 case "Landroid/content/pm/PackageManager;->semGetDrawableForIconTray(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;":
                     return (Drawable) args[0];
                 case "Landroid/content/pm/PackageManager;->semGetPackageInfoAsUser(Ljava/lang/String;II)Landroid/content/pm/PackageInfo;":
