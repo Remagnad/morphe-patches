@@ -79,6 +79,7 @@ jobs:
             ${{ runner.temp }}/clock-analysis/manifest-relevant.txt
             ${{ runner.temp }}/clock-analysis/resource-candidates.txt
             ${{ runner.temp }}/clock-analysis/source-search-results.txt
+            ${{ runner.temp }}/clock-analysis/live-icon-implementation.txt
             ${{ runner.temp }}/clock-analysis/apk-sha256.txt
             ${{ runner.temp }}/clock-analysis/apk-size.txt
             ${{ runner.temp }}/clock-analysis/apktool.log
