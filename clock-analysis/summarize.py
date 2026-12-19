@@ -33,9 +33,9 @@ def read_apktool_metadata(path: Path) -> dict[str, str]:
     text = path.read_text(encoding="utf-8", errors="ignore")
     values: dict[str, str] = {}
     for key in ("versionName", "versionCode", "minSdkVersion", "targetSdkVersion"):
-        match = re.search(rf"(?m)^[ \t]*{key}:[ \t]*['"]?([^'"\r\n]+)['"]?[ \t]*$", text)
+        match = re.search(rf"(?m)^[ \t]*{key}:[ \t]*([^\r\n#]+?)[ \t]*$", text)
         if match:
-            values[key] = match.group(1).strip()
+            values[key] = match.group(1).strip().strip("'\\\"")
     return values
 
 
