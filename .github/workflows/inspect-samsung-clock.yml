@@ -27,7 +27,7 @@ jobs:
           mkdir -p work analysis
           curl --fail --location --retry 3 "$APK_URL" --output work/samsung-clock.apk
           sudo apt-get update
-          sudo apt-get install -y apktool unzip
+          sudo apt-get install -y apktool unzip ripgrep
           apktool d --force work/samsung-clock.apk --output work/decoded
 
           cp work/decoded/AndroidManifest.xml analysis/AndroidManifest.xml
@@ -57,7 +57,12 @@ jobs:
           unzip -q work/jadx.zip -d work/jadx
           JADX="$(find work/jadx -type f -path '*/bin/jadx' | head -n 1)"
           test -n "$JADX"
+          set +e
           "$JADX" --show-bad-code --deobf -d work/jadx-out work/samsung-clock.apk
+          JADX_STATUS=$?
+          set -e
+          echo "JADX exit status: $JADX_STATUS (partial output is kept when available)"
+          test -d work/jadx-out/sources
           rg -n -i -C 6 'LiveIcon|live.?icon|ClockPackage|EVERY_MINUTE_CLOCK_UPDATE|clock_adaptive|semGetApplicationIconForIconTray' work/jadx-out/sources > analysis/jadx-matches.txt || true
           rg -l -i 'LiveIcon|live.?icon|ClockPackage|EVERY_MINUTE_CLOCK_UPDATE|clock_adaptive' work/jadx-out/sources > work/matched-jadx.txt || true
           while IFS= read -r file; do
