@@ -1,7 +1,5 @@
 package org.ungoogled.samsunglauncher;
 
-import android.util.Log;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -17,7 +15,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * "Lowner;->name:type".
  */
 public final class OneUi {
-    private static final String TAG = "UA";
     private static final Object MISSING = new Object();
     private static final ConcurrentHashMap<String, Object> MEMBERS = new ConcurrentHashMap<>();
 
@@ -77,7 +74,6 @@ public final class OneUi {
             }
         } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
             found = MISSING;
-            if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "One UI member missing: " + key);
         }
         MEMBERS.put(key, found);
         return found;
@@ -169,7 +165,6 @@ public final class OneUi {
             constructor.setAccessible(true);
             return constructor.newInstance(args);
         } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-            if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "Constructor refused: " + key + ": " + e);
             return null;
         }
     }
