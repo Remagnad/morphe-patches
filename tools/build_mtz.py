@@ -12,11 +12,12 @@ import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 
 MASK_SIZE = 400
+MASK_CORNER_RADIUS = 109.9
+MASK_SUPERSAMPLE = 8
 THEME_TITLE = "Samsung Squircle"
 THEME_AUTHOR = "Remagnad"
 DENSITY_PATH = "res/drawable-xxhdpi"
 MASK_ENTRY = f"{DENSITY_PATH}/icon_mask.png"
-MASK_SOURCE = Path(__file__).resolve().parents[1] / "assets" / "icon_mask.png"
 
 # Cubic Bézier contour copied from the working theme's ConfigIconMask.
 CONFIG_ICON_MASK = (
@@ -54,10 +55,21 @@ def _fmt(value: float) -> str:
 
 
 def make_mask_png() -> bytes:
-    """Return the reference's black silhouette mask (transparent outside)."""
-    if not MASK_SOURCE.is_file():
-        raise FileNotFoundError(f"Reference mask asset not found: {MASK_SOURCE}")
-    return MASK_SOURCE.read_bytes()
+    """Recreate the reference's black rounded-square silhouette with alpha corners."""
+    large_size = MASK_SIZE * MASK_SUPERSAMPLE
+    alpha = Image.new("L", (large_size, large_size), 0)
+    ImageDraw.Draw(alpha).rounded_rectangle(
+        (0, 0, large_size - 1, large_size - 1),
+        radius=round(MASK_CORNER_RADIUS * MASK_SUPERSAMPLE),
+        fill=255,
+    )
+    alpha = alpha.resize((MASK_SIZE, MASK_SIZE), Image.Resampling.LANCZOS)
+
+    mask = Image.new("RGBA", (MASK_SIZE, MASK_SIZE), (0, 0, 0, 0))
+    mask.putalpha(alpha)
+    stream = io.BytesIO()
+    mask.save(stream, format="PNG", optimize=True)
+    return stream.getvalue()
 
 
 def expected_mapping(content_scale: float) -> list[tuple[str, str, str, str]]:
