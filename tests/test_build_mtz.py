@@ -9,8 +9,8 @@ from PIL import Image
 from tools.build_mtz import (
     CONFIG_ICON_MASK,
     MASK_ENTRY,
+    MASK_CORNER_RADIUS,
     MASK_SIZE,
-    MASK_SOURCE,
     build_mtz,
     make_mask_png,
     make_transform_config,
@@ -35,14 +35,18 @@ class ReferenceMaskMtzTests(unittest.TestCase):
         self.assertIn('toX="93.0" toY="94.9"', config)
         self.assertIn('toX="94.9" toY="-4.9"', config)
 
-    def test_mask_is_the_black_400px_reference_asset(self):
-        self.assertTrue(MASK_SOURCE.is_file())
-        self.assertEqual(make_mask_png(), MASK_SOURCE.read_bytes())
-        validate_mask(make_mask_png())
-        with Image.open(io.BytesIO(make_mask_png())) as image:
+    def test_mask_recreates_black_reference_silhouette(self):
+        data = make_mask_png()
+        validate_mask(data)
+        with Image.open(io.BytesIO(data)) as image:
             self.assertEqual(image.size, (MASK_SIZE, MASK_SIZE))
             self.assertEqual(image.getpixel((MASK_SIZE // 2, MASK_SIZE // 2)), (0, 0, 0, 255))
             self.assertEqual(image.getpixel((0, 0))[3], 0)
+            self.assertEqual(image.getpixel((0, MASK_SIZE // 2)), (0, 0, 0, 255))
+            alpha = image.getchannel("A")
+            visible_percent = 100 * sum(alpha.histogram()[1:]) / (MASK_SIZE * MASK_SIZE)
+            self.assertGreater(visible_percent, 93.5)
+            self.assertLess(visible_percent, 94.5)
 
     def test_builds_only_global_mask_and_transform_resources(self):
         with tempfile.TemporaryDirectory() as temporary:
