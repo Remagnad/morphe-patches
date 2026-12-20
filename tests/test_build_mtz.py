@@ -5,66 +5,119 @@ import zipfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from PIL import Image
+
 from tools.build_mtz import (
+    BACKGROUND_ENTRY,
+    BORDER_ENTRY,
     EXPECTED_CONFIGS,
+    MASK_ENTRY,
+    MASK_SIZE,
+    ONE_UI_MASK_PATH,
+    PATTERN_ENTRY,
     build_mtz,
     make_description,
+    make_mask_png,
     make_transform_config,
+    one_ui_contour,
     validate_transform_config,
 )
 
 
-class NativeFullMaskMtzTests(unittest.TestCase):
-    def test_emits_all_native_full_mask_contracts(self):
+class OneUiMaskTests(unittest.TestCase):
+    def test_uses_the_exact_one_ui_cubic_path(self):
+        expected = (
+            "M99 50"
+            "C99 6.935 77.063 1 50 1"
+            "C22.935 1 1 6.935 1 50"
+            "C1 93.063 22.935 99 50 99"
+            "C77.063 99 99 93.063 99 50"
+            "Z"
+        )
+        self.assertEqual(ONE_UI_MASK_PATH, expected)
+
+        points = one_ui_contour()
+        self.assertEqual(len(points), 4 * 512)
+        self.assertAlmostEqual(points[0][0], 99.0, places=6)
+        self.assertAlmostEqual(points[0][1], 50.0, places=6)
+        self.assertAlmostEqual(points[512][0], 50.0, places=6)
+        self.assertAlmostEqual(points[512][1], 1.0, places=6)
+
+    def test_transform_uses_same_path_and_stable_layer_contract(self):
         config = make_transform_config()
         validate_transform_config(config)
         root = ET.fromstring(config)
-        self.assertEqual(
-            {node.attrib["name"]: node.attrib["value"] for node in root},
-            EXPECTED_CONFIGS,
-        )
-        self.assertEqual(len(root), 3)
+        configs = {
+            node.attrib["name"]: node.attrib["value"]
+            for node in root.findall("Config")
+        }
+        self.assertEqual(configs, EXPECTED_CONFIGS)
+        self.assertEqual(configs["SupportLayerIcon"], "false")
+        self.assertEqual(configs["UseDynamicIcon"], "true")
+        self.assertEqual(configs["ConfigIconMask"], ONE_UI_MASK_PATH)
+        self.assertEqual(len(root.findall("PointsMapping/Point")), 4)
 
-    def test_uses_full_bleed_mask_without_legacy_compositor(self):
-        config = make_transform_config().decode()
-        self.assertIn('name="SupportLayerIcon" value="true"', config)
-        self.assertIn('name="UseDynamicIcon" value="true"', config)
-        self.assertIn('name="ConfigIconMask"', config)
-        self.assertNotIn("PointsMapping", config)
-        self.assertNotIn('weight=', config)
-        self.assertIn("H50H66.7731", config)
-        self.assertIn("100 36.7781", config)
+    def test_png_mask_keeps_one_ui_one_percent_inset(self):
+        with Image.open(io.BytesIO(make_mask_png())) as mask:
+            self.assertEqual(mask.size, (MASK_SIZE, MASK_SIZE))
+            alpha = mask.getchannel("A")
+            middle = MASK_SIZE // 2
+            self.assertGreater(alpha.getpixel((middle, middle)), 250)
+            for point in (
+                (0, 0),
+                (MASK_SIZE - 1, 0),
+                (0, MASK_SIZE - 1),
+                (MASK_SIZE - 1, MASK_SIZE - 1),
+                (middle, 0),
+                (0, middle),
+                (middle, MASK_SIZE - 1),
+                (MASK_SIZE - 1, middle),
+            ):
+                self.assertLess(alpha.getpixel(point), 8, f"Expected transparent at {point}")
+            self.assertGreater(alpha.getpixel((middle, 12)), 240)
 
-    def test_metadata_is_v17(self):
+    def test_metadata_is_current_v17(self):
         description = make_description()
         self.assertIn(b"<theme>", description)
         self.assertIn(b"<uiVersion>17</uiVersion>", description)
-        self.assertIn(b"<version><![CDATA[1.0.5]]></version>", description)
+        self.assertIn(b"<version><![CDATA[1.0.6]]></version>", description)
 
-    def test_build_contains_no_legacy_bitmap_icon_layers(self):
+    def test_build_contains_matching_mask_and_empty_auxiliary_layers(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "samsung-squircle.mtz"
             build_mtz(output)
-
             with zipfile.ZipFile(output) as mtz:
                 self.assertEqual(
                     set(mtz.namelist()),
                     {"description.xml", "icons", "preview/preview_icons_0.jpg"},
                 )
                 with zipfile.ZipFile(io.BytesIO(mtz.read("icons"))) as icons:
-                    self.assertEqual(set(icons.namelist()), {"transform_config.xml"})
+                    self.assertEqual(
+                        set(icons.namelist()),
+                        {
+                            "transform_config.xml",
+                            MASK_ENTRY,
+                            BACKGROUND_ENTRY,
+                            PATTERN_ENTRY,
+                            BORDER_ENTRY,
+                        },
+                    )
                     validate_transform_config(icons.read("transform_config.xml"))
-                    self.assertNotIn("res/drawable-xxhdpi/icon_mask.png", icons.namelist())
-                    self.assertNotIn("res/drawable-xxhdpi/icon_pattern.png", icons.namelist())
-                    self.assertNotIn("res/drawable-xxhdpi/icon_border.png", icons.namelist())
-                    self.assertNotIn("res/drawable-xxhdpi/icon_background.png", icons.namelist())
+                    for layer in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
+                        with Image.open(io.BytesIO(icons.read(layer))) as image:
+                            self.assertEqual(image.getchannel("A").getextrema(), (0, 0))
 
-    def test_rejects_legacy_mapping_and_false_layer_contract(self):
+    def test_rejects_changed_support_layer_or_path(self):
         bad = b"""<IconTransform>
-          <Config name="SupportLayerIcon" value="false"/>
+          <Config name="SupportLayerIcon" value="true"/>
           <Config name="UseDynamicIcon" value="true"/>
           <Config name="ConfigIconMask" value="M0 0H100V100H0Z"/>
-          <PointsMapping/>
+          <PointsMapping>
+            <Point fromX="0.0" fromY="0.0" toX="0.0" toY="0.0"/>
+            <Point fromX="0.0" fromY="90.0" toX="0.0" toY="90.0"/>
+            <Point fromX="90.0" fromY="90.0" toX="90.0" toY="90.0"/>
+            <Point fromX="90.0" fromY="0.0" toX="90.0" toY="0.0"/>
+          </PointsMapping>
         </IconTransform>"""
         with self.assertRaises(ValueError):
             validate_transform_config(bad)
