@@ -24,7 +24,7 @@ class SquircleMtzTests(unittest.TestCase):
         self.assertTrue(all(0.0 <= x <= 100.0 and 0.0 <= y <= 100.0 for x, y in points))
         self.assertTrue(make_config_path(3.0).startswith("M100 50"))
 
-    def test_builds_nested_icons_archive_and_preview(self):
+    def test_builds_mask_only_archive_without_decorative_layers(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "samsung-squircle.mtz"
             build_mtz(output)
@@ -45,8 +45,9 @@ class SquircleMtzTests(unittest.TestCase):
                         self.assertIn(entry, icons.namelist())
 
                     config = icons.read("transform_config.xml")
-                    self.assertIn(b'name="ConfigIconMask"', config)
+                    self.assertIn(b'name="SupportLayerIcon" value="false"', config)
                     self.assertIn(b'name="UseDynamicIcon" value="true"', config)
+                    self.assertIn(b'name="ConfigIconMask"', config)
 
                     for entry in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
                         with Image.open(io.BytesIO(icons.read(entry))) as layer:
