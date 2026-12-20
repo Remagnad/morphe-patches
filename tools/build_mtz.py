@@ -8,7 +8,6 @@ import io
 import math
 import zipfile
 from pathlib import Path
-from typing import Iterable
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -18,6 +17,9 @@ THEME_TITLE = "Samsung Squircle"
 THEME_AUTHOR = "Remagnad"
 DENSITY_PATH = "res/drawable-xxhdpi"
 MASK_ENTRY = f"{DENSITY_PATH}/icon_mask.png"
+BACKGROUND_ENTRY = f"{DENSITY_PATH}/icon_background.png"
+PATTERN_ENTRY = f"{DENSITY_PATH}/icon_pattern.png"
+BORDER_ENTRY = f"{DENSITY_PATH}/icon_border.png"
 
 
 def _fmt(value: float) -> str:
@@ -42,12 +44,10 @@ def squircle_points(exponent: float, samples: int = 192) -> list[tuple[float, fl
 
 
 def make_mask_png(exponent: float, size: int = MASK_SIZE) -> bytes:
-    scale = SUPERSAMPLE
-    large_size = size * scale
-    points = squircle_points(exponent)
+    large_size = size * SUPERSAMPLE
     polygon = [
         (x * (large_size - 1) / 100.0, y * (large_size - 1) / 100.0)
-        for x, y in points
+        for x, y in squircle_points(exponent)
     ]
 
     alpha = Image.new("L", (large_size, large_size), 0)
@@ -58,6 +58,14 @@ def make_mask_png(exponent: float, size: int = MASK_SIZE) -> bytes:
     mask.putalpha(alpha)
     stream = io.BytesIO()
     mask.save(stream, format="PNG", optimize=True)
+    return stream.getvalue()
+
+
+def make_transparent_png(size: int = MASK_SIZE) -> bytes:
+    """Write an explicit empty layer instead of letting HyperOS use a theme default."""
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    stream = io.BytesIO()
+    image.save(stream, format="PNG", optimize=True)
     return stream.getvalue()
 
 
@@ -99,7 +107,7 @@ def make_description() -> bytes:
     <title>{THEME_TITLE}</title>
     <designer>{THEME_AUTHOR}</designer>
     <author>{THEME_AUTHOR}</author>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <uiVersion>10</uiVersion>
     <miuiAdapterVersion>3.0</miuiAdapterVersion>
     <keywords>icons,squircle,hyperos</keywords>
@@ -131,23 +139,31 @@ def make_preview(exponent: float) -> bytes:
         tile.putalpha(mask)
         preview.paste(tile, (x, tile_y), tile)
         label_width = draw.textbbox((0, 0), labels[index], font=font)[2]
-        draw.text((x + (tile_size - label_width) / 2, tile_y + tile_size + 24),
-                  labels[index], fill="#d1d5db", font=font)
+        draw.text(
+            (x + (tile_size - label_width) / 2, tile_y + tile_size + 24),
+            labels[index],
+            fill="#d1d5db",
+            font=font,
+        )
 
-    footer = "One shared mask • Original app artwork • Dynamic icons retained"
+    footer = "Shared mask • No overlay or background • Dynamic icons retained"
     draw.text((48, height - 48), footer, fill="#9ca3af", font=font)
     stream = io.BytesIO()
     preview.save(stream, format="JPEG", quality=90, optimize=True)
     return stream.getvalue()
 
 
-def build_mtz(output: Path, exponent: float = 4.0, content_scale: float = 1.0) -> Path:
+def build_mtz(output: Path, exponent: float = 3.0, content_scale: float = 1.0) -> Path:
     output.parent.mkdir(parents=True, exist_ok=True)
 
     icons_buffer = io.BytesIO()
     with zipfile.ZipFile(icons_buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as icons:
         icons.writestr("transform_config.xml", make_transform_config(exponent, content_scale))
         icons.writestr(MASK_ENTRY, make_mask_png(exponent))
+        transparent_layer = make_transparent_png()
+        icons.writestr(BACKGROUND_ENTRY, transparent_layer)
+        icons.writestr(PATTERN_ENTRY, transparent_layer)
+        icons.writestr(BORDER_ENTRY, transparent_layer)
 
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as mtz:
         mtz.writestr("description.xml", make_description())
@@ -171,9 +187,16 @@ def validate_mtz(path: Path) -> None:
             raise ValueError("description.xml has an unexpected root element")
 
         with zipfile.ZipFile(io.BytesIO(mtz.read("icons"))) as icons:
-            icon_names = set(icons.namelist())
-            if "transform_config.xml" not in icon_names or MASK_ENTRY not in icon_names:
-                raise ValueError("icons archive is missing the mask or transform config")
+            required_layers = {
+                "transform_config.xml",
+                MASK_ENTRY,
+                BACKGROUND_ENTRY,
+                PATTERN_ENTRY,
+                BORDER_ENTRY,
+            }
+            missing_layers = required_layers - set(icons.namelist())
+            if missing_layers:
+                raise ValueError(f"icons archive is missing layers: {sorted(missing_layers)}")
 
             config = icons.read("transform_config.xml")
             if b'name="ConfigIconMask"' not in config or b'name="UseDynamicIcon" value="true"' not in config:
@@ -188,11 +211,19 @@ def validate_mtz(path: Path) -> None:
                 if alpha.getpixel((0, 0)) > 8:
                     raise ValueError("The mask corners must be transparent")
 
+            # Empty auxiliary layers prevent HyperOS from falling back to a default white border.
+            for layer in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
+                with Image.open(io.BytesIO(icons.read(layer))) as image:
+                    if image.size != (MASK_SIZE, MASK_SIZE):
+                        raise ValueError(f"Unexpected layer size in {layer}")
+                    if image.getchannel("A").getextrema() != (0, 0):
+                        raise ValueError(f"{layer} must be fully transparent")
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("dist/samsung-squircle.mtz"))
-    parser.add_argument("--exponent", type=float, default=4.0)
+    parser.add_argument("--exponent", type=float, default=3.0)
     parser.add_argument("--content-scale", type=float, default=1.0)
     return parser.parse_args()
 
