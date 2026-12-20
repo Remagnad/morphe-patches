@@ -1,0 +1,35 @@
+name: Moscas Artifact
+
+on:
+  push:
+    branches:
+      - moscas-caidas
+      - mexicam-flys-rebirth
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build patch bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build
+        run: ./gradlew clean :patches:buildAndroid --no-daemon
+
+      - name: Upload patch bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-patches-${{ github.ref_name }}-${{ github.run_number }}
+          path: patches/build/libs/patches-*.mpp
+          if-no-files-found: error
+          retention-days: 30
