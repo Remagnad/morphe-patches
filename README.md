@@ -1,22 +1,38 @@
 # Samsung Squircle for HyperOS
 
-An icons-only Xiaomi MTZ theme that asks HyperOS's native icon loader to use a full-viewport adaptive-icon mask inspired by Samsung One UI.
+An icons-only Xiaomi MTZ theme that uses the **same four cubic Bézier curves as the One UI Home icon mask**.
 
-This revision changes the rendering contract rather than only changing mask artwork.
+This revision changes only the geometry. The icon-resource layout stays on the earlier package contract: a raster mask, explicitly transparent background/pattern/border plates, and dynamic icon support. The V17 metadata from the current branch is retained.
 
-## Native mask contract
+## Exact One UI contour
 
-The nested \`icons\` archive contains exactly one file: \`transform_config.xml\`.
+The source of truth is the IconShape.maskPath() implementation in the moscas-caidas branch:
 
-It declares:
+https://github.com/Remagnad/morphe-patches/blob/moscas-caidas/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/IconShape.java
 
-- \`SupportLayerIcon=true\`
-- \`UseDynamicIcon=true\`
-- \`ConfigIconMask\` with a full-bleed 0..100 path. The path reaches the top midpoint at \`(50, 0)\`.
+The four curves use these normalized coordinates:
 
-It deliberately contains **no** \`icon_mask.png\`, \`icon_pattern.png\`, \`icon_background.png\`, \`icon_border.png\`, \`PointsMapping\`, or per-app PNGs. Those resources belong to the legacy bitmap compositor. The full-mask path is intended to keep MIUI on its native adaptive-icon route.
+- Start: (99, 50)
+- Top: C(99, 6.935) (77.063, 1) (50, 1)
+- Left: C(22.935, 1) (1, 6.935) (1, 50)
+- Bottom: C(1, 93.063) (22.935, 99) (50, 99)
+- Right: C(77.063, 99) (99, 93.063) (99, 50)
 
-The contour is normalized from the rounded-square geometry found in the supplied reference MTZ, but expanded to the entire viewport. The original app artwork is not replaced.
+The original 1% inset is preserved. This is not a fitted superellipse or a rounded rectangle. The PNG mask and ConfigIconMask are generated from the same control points so the bitmap and vector paths cannot drift apart.
+
+## Resource contract
+
+The nested icons ZIP contains:
+
+- transform_config.xml
+- res/drawable-xxhdpi/icon_mask.png
+- res/drawable-xxhdpi/icon_background.png (fully transparent)
+- res/drawable-xxhdpi/icon_pattern.png (fully transparent)
+- res/drawable-xxhdpi/icon_border.png (fully transparent)
+
+SupportLayerIcon=false prevents decorative layer composition, while UseDynamicIcon=true retains dynamic icon support. The transparent placeholders are intentional: they prevent HyperOS from falling back to a default theme border, pattern or background.
+
+No per-app artwork is replaced. The theme supplies only the global mask.
 
 ## Build locally
 
@@ -28,25 +44,19 @@ python tools/build_mtz.py --output dist/samsung-squircle.mtz
 python -m unittest discover -s tests -v
 \`\`\`
 
-The outer MTZ uses the current V17 \`<theme>\` metadata format and contains \`description.xml\`, the extensionless nested \`icons\` ZIP, and a card preview image. The preview image is not part of the icon resources.
+The outer MTZ uses the current V17 theme metadata format and contains description.xml, the extensionless nested icons ZIP, and a card preview image. The preview image is not part of the icon resources.
 
 ## GitHub Actions
 
-Every push to \`pastel-de-flango\` builds the MTZ and runs structural tests that reject legacy mask layers or transform elements. The \`samsung-squircle-mtz\` artifact is retained for 30 days.
+Every push to pastel-de-flango builds the MTZ and runs tests that compare the transform path with the One UI source geometry, validate the raster alpha contour and reject unintended layers.
 
-Open **Actions → Build Samsung Squircle MTZ → latest run → Artifacts** to download it.
+Open Actions → Build Samsung Squircle MTZ → latest run → Artifacts to download samsung-squircle-mtz.
 
 ## Compatibility notes
 
 - This is an icons-only theme. It does not modify the launcher APK, framework APK, SystemUI, fonts, status bar, or individual app artwork.
-- The native contract mirrors the observed HyperOS framework expectations: full-viewport \`ConfigIconMask\`, \`SupportLayerIcon=true\`, and \`UseDynamicIcon=true\`.
-- A path with an inset boundary, a \`PointsMapping\` program, or legacy \`icon_mask.png\` can route MIUI through the bitmap composition path instead of the native adaptive-mask path.
-- CI validates the archive structure and XML contract. Only applying it through Xiaomi Themes on the target phone can confirm whether this HyperOS build accepts the contract.
-
-## Format and implementation references
-
-- [KeiHome native icon configuration research](https://github.com/hosizoraru/KeiHome/blob/54442ad1b1a9c0d9ffca8bb60d9a1f06cf44b6e1/docs/native-icon-configuration.md)
-- [MonoIcon MIUI full-mask compatibility notes](https://github.com/Jerrey-liang/MonoIcon/blob/1960f4b72fa5a67e8b428b6350df224423f9e9dd/app/src/main/java/com/jerrey/monoicon/theme/render/IconShape.kt)
+- The mask geometry is copied from the One UI Home implementation, not merely inspired by it.
+- CI verifies that the generated PNG and vector path use the same contour. Applying it through Xiaomi Themes on the phone is still required to confirm that Theme Manager renders it identically.
 
 ## License
 
