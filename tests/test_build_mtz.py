@@ -62,6 +62,11 @@ class ReferenceMaskMtzTests(unittest.TestCase):
                     validate_transform_config(icons.read("transform_config.xml"))
                     validate_mask(icons.read(MASK_ENTRY))
 
+    def test_scaled_mapping_is_validated_against_requested_scale(self):
+        config = make_transform_config(0.8)
+        validate_transform_config(config, 0.8)
+        self.assertNotIn('toX="-4.9"', config.decode())
+
     def test_content_scale_validation(self):
         with self.assertRaises(ValueError):
             make_transform_config(1.3)
