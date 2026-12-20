@@ -1,10 +1,7 @@
 name: Moscas Release
 
 on:
-  push:
-    branches:
-      - moscas-caidas
-      - mexicam-flys-rebirth
+  workflow_dispatch:
 
 permissions:
   contents: write
