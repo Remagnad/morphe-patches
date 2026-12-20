@@ -1,103 +1,91 @@
 #!/usr/bin/env python3
-"""Build a minimal Xiaomi MTZ theme with a Samsung-inspired squircle mask."""
+"""Build a mask-only Xiaomi MTZ using the proven HyperOS mask format."""
 
 from __future__ import annotations
 
 import argparse
 import io
-import math
 import zipfile
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
 
-MASK_SIZE = 432
-SUPERSAMPLE = 4
+MASK_SIZE = 400
 THEME_TITLE = "Samsung Squircle"
 THEME_AUTHOR = "Remagnad"
 DENSITY_PATH = "res/drawable-xxhdpi"
 MASK_ENTRY = f"{DENSITY_PATH}/icon_mask.png"
-BACKGROUND_ENTRY = f"{DENSITY_PATH}/icon_background.png"
-PATTERN_ENTRY = f"{DENSITY_PATH}/icon_pattern.png"
-BORDER_ENTRY = f"{DENSITY_PATH}/icon_border.png"
+MASK_SOURCE = Path(__file__).resolve().parents[1] / "assets" / "icon_mask.png"
+
+# Cubic Bézier contour copied from the working theme's ConfigIconMask.
+CONFIG_ICON_MASK = (
+    "M96.4286 62.2772"
+    "C96.4286 72.1118 96.4286 77.029 94.7547 82.3225"
+    "C92.6512 88.1016 88.0988 92.654 82.3196 94.7576"
+    "C77.6553 96.2326 73.278 96.4076 65.575 96.4284"
+    "H50H34.425"
+    "C26.722 96.4076 22.3446 96.2326 17.6803 94.7576"
+    "C11.9012 92.654 7.34879 88.1016 5.24522 82.3225"
+    "C3.57141 77.029 3.57141 72.1118 3.57141 62.2772"
+    "V49.9999V37.7225"
+    "C3.57141 27.888 3.57141 22.9707 5.24522 17.6772"
+    "C7.34879 11.8981 11.9012 7.34569 17.6803 5.24212"
+    "C22.3446 3.76712 26.722 3.59212 34.425 3.57129"
+    "H50H65.575"
+    "C73.278 3.59212 77.6553 3.76712 82.3196 5.24212"
+    "C88.0988 7.34569 92.6512 11.8981 94.7547 17.6772"
+    "C96.4286 22.9707 96.4286 27.888 96.4286 37.7225"
+    "V49.9999V62.2772Z"
+)
+
+# Keep the working theme's source-to-target mapping, including its slight
+# asymmetry at the lower-right point. Scale is applied around coordinate 45.
+SOURCE_TO_TARGET_POINTS = (
+    ("0.0", "0.0", -4.9, -4.9),
+    ("0.0", "90.0", -4.9, 94.9),
+    ("90.0", "90.0", 93.0, 94.9),
+    ("90.0", "0.0", 94.9, -4.9),
+)
 
 
 def _fmt(value: float) -> str:
     return f"{value:.3f}".rstrip("0").rstrip(".")
 
 
-def squircle_points(exponent: float, samples: int = 192) -> list[tuple[float, float]]:
-    """Return the superellipse contour in the 0..100 theme coordinate space."""
-    if exponent <= 2.0:
-        raise ValueError("The squircle exponent must be greater than 2.0")
-
-    points: list[tuple[float, float]] = []
-    power = 2.0 / exponent
-    for index in range(samples):
-        angle = math.tau * index / samples
-        cosine = math.cos(angle)
-        sine = math.sin(angle)
-        x = math.copysign(abs(cosine) ** power, cosine)
-        y = math.copysign(abs(sine) ** power, sine)
-        points.append(((x + 1.0) * 50.0, (y + 1.0) * 50.0))
-    return points
+def make_mask_png() -> bytes:
+    """Return the reference's black silhouette mask (transparent outside)."""
+    if not MASK_SOURCE.is_file():
+        raise FileNotFoundError(f"Reference mask asset not found: {MASK_SOURCE}")
+    return MASK_SOURCE.read_bytes()
 
 
-def make_mask_png(exponent: float, size: int = MASK_SIZE) -> bytes:
-    """Create a pure alpha cut-out; this image contains no border artwork."""
-    large_size = size * SUPERSAMPLE
-    polygon = [
-        (x * (large_size - 1) / 100.0, y * (large_size - 1) / 100.0)
-        for x, y in squircle_points(exponent)
-    ]
-
-    alpha = Image.new("L", (large_size, large_size), 0)
-    ImageDraw.Draw(alpha).polygon(polygon, fill=255)
-    alpha = alpha.resize((size, size), Image.Resampling.LANCZOS)
-
-    mask = Image.new("RGBA", (size, size), (255, 255, 255, 0))
-    mask.putalpha(alpha)
-    stream = io.BytesIO()
-    mask.save(stream, format="PNG", optimize=True)
-    return stream.getvalue()
-
-
-def make_transparent_png(size: int = MASK_SIZE) -> bytes:
-    """Write an explicit empty layer instead of letting HyperOS use theme artwork."""
-    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    stream = io.BytesIO()
-    image.save(stream, format="PNG", optimize=True)
-    return stream.getvalue()
-
-
-def make_config_path(exponent: float) -> str:
-    points = squircle_points(exponent)
-    commands = [f"M{_fmt(points[0][0])} {_fmt(points[0][1])}"]
-    commands.extend(f"L{_fmt(x)} {_fmt(y)}" for x, y in points[1:])
-    commands.append("Z")
-    return "".join(commands)
-
-
-def make_transform_config(exponent: float, content_scale: float) -> bytes:
+def make_transform_config(content_scale: float) -> bytes:
     if not 0.5 <= content_scale <= 1.2:
         raise ValueError("content-scale must be between 0.5 and 1.2")
 
-    lower = 45.0 * (1.0 - content_scale)
-    upper = 45.0 * (1.0 + content_scale)
-    mask_path = make_config_path(exponent)
+    points = []
+    for from_x, from_y, target_x, target_y in SOURCE_TO_TARGET_POINTS:
+        if content_scale == 1.0:
+            to_x, to_y = _fmt(target_x), _fmt(target_y)
+            # Preserve the reference XML's literal decimal formatting.
+            if target_x == 93.0:
+                to_x = "93.0"
+        else:
+            to_x = _fmt(45.0 + (target_x - 45.0) * content_scale)
+            to_y = _fmt(45.0 + (target_y - 45.0) * content_scale)
+        points.append(
+            f'        <Point fromX="{from_x}" fromY="{from_y}" '
+            f'toX="{to_x}" toY="{to_y}" />'
+        )
 
-    # Disable decorative layer composition; keep the native dynamic icon path.
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <IconTransform>
-    <Config name="SupportLayerIcon" value="false" />
-    <Config name="UseDynamicIcon" value="true" />
-    <Config name="ConfigIconMask" value="{mask_path}" />
     <PointsMapping>
-        <Point fromX="0.0" fromY="0.0" toX="{_fmt(lower)}" toY="{_fmt(lower)}" />
-        <Point fromX="0.0" fromY="90.0" toX="{_fmt(lower)}" toY="{_fmt(upper)}" />
-        <Point fromX="90.0" fromY="90.0" toX="{_fmt(upper)}" toY="{_fmt(upper)}" />
-        <Point fromX="90.0" fromY="0.0" toX="{_fmt(upper)}" toY="{_fmt(lower)}" />
+{chr(10).join(points)}
     </PointsMapping>
+    <Config name="SupportLayerIcon" value="false"/>
+    <Config name="ConfigIconMask" weight="0" value="{CONFIG_ICON_MASK}"/>
 </IconTransform>
 """
     return xml.encode("utf-8")
@@ -109,23 +97,23 @@ def make_description() -> bytes:
     <title>{THEME_TITLE}</title>
     <designer>{THEME_AUTHOR}</designer>
     <author>{THEME_AUTHOR}</author>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
     <uiVersion>10</uiVersion>
     <miuiAdapterVersion>3.0</miuiAdapterVersion>
-    <keywords>icons,squircle,hyperos</keywords>
-    <description>Samsung-inspired squircle app icon mask, without decorative layers or borders.</description>
+    <keywords>icons,squircle,hyperos,oneui</keywords>
+    <description>Global Samsung One UI-inspired icon mask based on a working HyperOS theme transform. Original app artwork is preserved.</description>
 </MIUI-Theme>
 """
     return xml.encode("utf-8")
 
 
-def make_preview(exponent: float) -> bytes:
+def make_preview() -> bytes:
     width, height = 960, 540
     preview = Image.new("RGB", (width, height), "#111827")
     draw = ImageDraw.Draw(preview)
     font = ImageFont.load_default()
-    draw.text((48, 42), "SAMSUNG SQUIRCLE", fill="#f9fafb", font=font)
-    draw.text((48, 72), "HyperOS icon mask preview", fill="#9ca3af", font=font)
+    draw.text((48, 42), "SAMSUNG ONE UI-STYLE MASK", fill="#f9fafb", font=font)
+    draw.text((48, 72), "Reference HyperOS transform • no icon artwork replacement", fill="#9ca3af", font=font)
 
     colors = ["#2563eb", "#16a34a", "#9333ea", "#ea580c"]
     labels = ["PHONE", "FILES", "CAMERA", "SETTINGS"]
@@ -133,7 +121,11 @@ def make_preview(exponent: float) -> bytes:
     gap = 52
     start_x = (width - (4 * tile_size + 3 * gap)) // 2
     tile_y = 180
-    mask = Image.open(io.BytesIO(make_mask_png(exponent, tile_size))).convert("RGBA").getchannel("A")
+
+    with Image.open(io.BytesIO(make_mask_png())) as mask_image:
+        mask = mask_image.convert("RGBA").getchannel("A").resize(
+            (tile_size, tile_size), Image.Resampling.LANCZOS
+        )
 
     for index, color in enumerate(colors):
         x = start_x + index * (tile_size + gap)
@@ -148,98 +140,109 @@ def make_preview(exponent: float) -> bytes:
             font=font,
         )
 
-    footer = "Mask only • No border, background or pattern • Dynamic icons retained"
+    footer = "Mask only • Reference geometry • No gradient, border or app icons"
     draw.text((48, height - 48), footer, fill="#9ca3af", font=font)
     stream = io.BytesIO()
     preview.save(stream, format="JPEG", quality=90, optimize=True)
     return stream.getvalue()
 
 
-def build_mtz(output: Path, exponent: float = 3.0, content_scale: float = 1.0) -> Path:
+def build_mtz(output: Path, content_scale: float = 1.0) -> Path:
     output.parent.mkdir(parents=True, exist_ok=True)
 
     icons_buffer = io.BytesIO()
     with zipfile.ZipFile(icons_buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as icons:
-        icons.writestr("transform_config.xml", make_transform_config(exponent, content_scale))
-        icons.writestr(MASK_ENTRY, make_mask_png(exponent))
-        transparent_layer = make_transparent_png()
-        icons.writestr(BACKGROUND_ENTRY, transparent_layer)
-        icons.writestr(PATTERN_ENTRY, transparent_layer)
-        icons.writestr(BORDER_ENTRY, transparent_layer)
+        icons.writestr("transform_config.xml", make_transform_config(content_scale))
+        icons.writestr(MASK_ENTRY, make_mask_png())
 
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as mtz:
         mtz.writestr("description.xml", make_description())
         mtz.writestr("icons", icons_buffer.getvalue())
-        mtz.writestr("preview/preview_icons_0.jpg", make_preview(exponent))
+        mtz.writestr("preview/preview_icons_0.jpg", make_preview())
 
     validate_mtz(output)
     return output
+
+
+def validate_mask(data: bytes) -> None:
+    with Image.open(io.BytesIO(data)) as source:
+        image = source.convert("RGBA")
+        if image.size != (MASK_SIZE, MASK_SIZE):
+            raise ValueError(f"Unexpected reference mask size: {image.size}")
+        alpha = image.getchannel("A")
+        if alpha.getpixel((MASK_SIZE // 2, MASK_SIZE // 2)) < 250:
+            raise ValueError("The mask centre must be opaque")
+        if any(alpha.getpixel(point) > 8 for point in ((0, 0), (0, MASK_SIZE - 1), (MASK_SIZE - 1, 0), (MASK_SIZE - 1, MASK_SIZE - 1))):
+            raise ValueError("The mask corners must be transparent")
+
+        pixels = image.load()
+        for y in range(MASK_SIZE):
+            for x in range(MASK_SIZE):
+                red, green, blue, pixel_alpha = pixels[x, y]
+                if pixel_alpha and (red, green, blue) != (0, 0, 0):
+                    raise ValueError("The mask must use black RGB values, not a white overlay")
+
+
+def validate_transform_config(data: bytes) -> None:
+    root = ET.fromstring(data)
+    if root.tag != "IconTransform":
+        raise ValueError("Unexpected transform_config root")
+    configs = {
+        node.attrib.get("name"): node.attrib
+        for node in root.iter("Config")
+    }
+    if configs.get("SupportLayerIcon", {}).get("value") != "false":
+        raise ValueError("SupportLayerIcon must remain false")
+    if "UseDynamicIcon" in configs:
+        raise ValueError("Do not add UseDynamicIcon; the working reference omits it")
+    mask_config = configs.get("ConfigIconMask", {})
+    if mask_config.get("weight") != "0" or mask_config.get("value") != CONFIG_ICON_MASK:
+        raise ValueError("ConfigIconMask must match the working Bézier mask and weight=0")
+
+    mapping = [
+        (node.attrib.get("fromX"), node.attrib.get("fromY"), node.attrib.get("toX"), node.attrib.get("toY"))
+        for node in root.iter("Point")
+    ]
+    expected = [
+        ("0.0", "0.0", "-4.9", "-4.9"),
+        ("0.0", "90.0", "-4.9", "94.9"),
+        ("90.0", "90.0", "93.0", "94.9"),
+        ("90.0", "0.0", "94.9", "-4.9"),
+    ]
+    if mapping != expected:
+        raise ValueError(f"PointsMapping differs from the reference: {mapping}")
 
 
 def validate_mtz(path: Path) -> None:
     with zipfile.ZipFile(path) as mtz:
         names = set(mtz.namelist())
         required = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
-        missing = required - names
-        if missing:
-            raise ValueError(f"MTZ is missing root entries: {sorted(missing)}")
+        if names != required:
+            raise ValueError(f"Unexpected MTZ root entries: {sorted(names)}")
 
         description = mtz.read("description.xml")
-        if b"<MIUI-Theme>" not in description:
-            raise ValueError("description.xml has an unexpected root element")
-        if b"<version>1.0.2</version>" not in description:
-            raise ValueError("description.xml has an unexpected theme version")
+        if b"<MIUI-Theme>" not in description or b"<version>1.0.3</version>" not in description:
+            raise ValueError("description.xml has an unexpected format or version")
 
         with zipfile.ZipFile(io.BytesIO(mtz.read("icons"))) as icons:
-            required_layers = {
-                "transform_config.xml",
-                MASK_ENTRY,
-                BACKGROUND_ENTRY,
-                PATTERN_ENTRY,
-                BORDER_ENTRY,
-            }
-            missing_layers = required_layers - set(icons.namelist())
-            if missing_layers:
-                raise ValueError(f"icons archive is missing layers: {sorted(missing_layers)}")
-
-            config = icons.read("transform_config.xml")
-            required_config = (
-                b'name="SupportLayerIcon" value="false"',
-                b'name="UseDynamicIcon" value="true"',
-                b'name="ConfigIconMask"',
-            )
-            if not all(item in config for item in required_config):
-                raise ValueError("transform_config.xml does not disable decorative layers and preserve icon masking")
-
-            with Image.open(io.BytesIO(icons.read(MASK_ENTRY))) as mask:
-                if mask.size != (MASK_SIZE, MASK_SIZE):
-                    raise ValueError(f"Unexpected mask size: {mask.size}")
-                alpha = mask.getchannel("A")
-                if alpha.getpixel((MASK_SIZE // 2, MASK_SIZE // 2)) < 250:
-                    raise ValueError("The mask centre must be opaque")
-                if alpha.getpixel((0, 0)) > 8:
-                    raise ValueError("The mask corners must be transparent")
-
-            # Explicitly empty auxiliary layers avoid fallback theme artwork.
-            for layer in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
-                with Image.open(io.BytesIO(icons.read(layer))) as image:
-                    if image.size != (MASK_SIZE, MASK_SIZE):
-                        raise ValueError(f"Unexpected layer size in {layer}")
-                    if image.getchannel("A").getextrema() != (0, 0):
-                        raise ValueError(f"{layer} must be fully transparent")
+            expected_entries = {"transform_config.xml", MASK_ENTRY}
+            actual_entries = set(icons.namelist())
+            if actual_entries != expected_entries:
+                raise ValueError(f"Unexpected icons resources: {sorted(actual_entries)}")
+            validate_transform_config(icons.read("transform_config.xml"))
+            validate_mask(icons.read(MASK_ENTRY))
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("dist/samsung-squircle.mtz"))
-    parser.add_argument("--exponent", type=float, default=3.0)
     parser.add_argument("--content-scale", type=float, default=1.0)
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    output = build_mtz(args.output, args.exponent, args.content_scale)
+    output = build_mtz(args.output, args.content_scale)
     print(f"Built and validated: {output}")
     print(f"Size: {output.stat().st_size:,} bytes")
 
