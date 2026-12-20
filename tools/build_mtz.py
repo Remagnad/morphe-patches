@@ -60,24 +60,29 @@ def make_mask_png() -> bytes:
     return MASK_SOURCE.read_bytes()
 
 
-def make_transform_config(content_scale: float) -> bytes:
+def expected_mapping(content_scale: float) -> list[tuple[str, str, str, str]]:
     if not 0.5 <= content_scale <= 1.2:
         raise ValueError("content-scale must be between 0.5 and 1.2")
 
-    points = []
+    result = []
     for from_x, from_y, target_x, target_y in SOURCE_TO_TARGET_POINTS:
         if content_scale == 1.0:
             to_x, to_y = _fmt(target_x), _fmt(target_y)
-            # Preserve the reference XML's literal decimal formatting.
             if target_x == 93.0:
                 to_x = "93.0"
         else:
             to_x = _fmt(45.0 + (target_x - 45.0) * content_scale)
             to_y = _fmt(45.0 + (target_y - 45.0) * content_scale)
-        points.append(
-            f'        <Point fromX="{from_x}" fromY="{from_y}" '
-            f'toX="{to_x}" toY="{to_y}" />'
-        )
+        result.append((from_x, from_y, to_x, to_y))
+    return result
+
+
+def make_transform_config(content_scale: float) -> bytes:
+    points = [
+        f'        <Point fromX="{from_x}" fromY="{from_y}" '
+        f'toX="{to_x}" toY="{to_y}" />'
+        for from_x, from_y, to_x, to_y in expected_mapping(content_scale)
+    ]
 
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <IconTransform>
@@ -160,7 +165,7 @@ def build_mtz(output: Path, content_scale: float = 1.0) -> Path:
         mtz.writestr("icons", icons_buffer.getvalue())
         mtz.writestr("preview/preview_icons_0.jpg", make_preview())
 
-    validate_mtz(output)
+    validate_mtz(output, content_scale)
     return output
 
 
@@ -183,7 +188,7 @@ def validate_mask(data: bytes) -> None:
                     raise ValueError("The mask must use black RGB values, not a white overlay")
 
 
-def validate_transform_config(data: bytes) -> None:
+def validate_transform_config(data: bytes, content_scale: float = 1.0) -> None:
     root = ET.fromstring(data)
     if root.tag != "IconTransform":
         raise ValueError("Unexpected transform_config root")
@@ -203,17 +208,12 @@ def validate_transform_config(data: bytes) -> None:
         (node.attrib.get("fromX"), node.attrib.get("fromY"), node.attrib.get("toX"), node.attrib.get("toY"))
         for node in root.iter("Point")
     ]
-    expected = [
-        ("0.0", "0.0", "-4.9", "-4.9"),
-        ("0.0", "90.0", "-4.9", "94.9"),
-        ("90.0", "90.0", "93.0", "94.9"),
-        ("90.0", "0.0", "94.9", "-4.9"),
-    ]
+    expected = expected_mapping(content_scale)
     if mapping != expected:
         raise ValueError(f"PointsMapping differs from the reference: {mapping}")
 
 
-def validate_mtz(path: Path) -> None:
+def validate_mtz(path: Path, content_scale: float = 1.0) -> None:
     with zipfile.ZipFile(path) as mtz:
         names = set(mtz.namelist())
         required = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
@@ -229,7 +229,7 @@ def validate_mtz(path: Path) -> None:
             actual_entries = set(icons.namelist())
             if actual_entries != expected_entries:
                 raise ValueError(f"Unexpected icons resources: {sorted(actual_entries)}")
-            validate_transform_config(icons.read("transform_config.xml"))
+            validate_transform_config(icons.read("transform_config.xml"), content_scale)
             validate_mask(icons.read(MASK_ENTRY))
 
 
