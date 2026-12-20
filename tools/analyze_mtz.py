@@ -106,6 +106,8 @@ def inspect_theme(path: Path, output_dir: Path, label: str) -> dict[str, Any]:
     for archive_label, content in entries:
         all_labels.append(archive_label)
         relative = safe_name(archive_label.replace("!", "/"))
+        if zipfile.is_zipfile(io.BytesIO(content)):
+            relative += ".archive.zip"
         destination = extracted / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(content)
