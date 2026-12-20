@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a minimal Xiaomi MTZ that selects HyperOS's native full-mask path."""
+"""Build a Xiaomi MTZ with the exact One UI Home squircle contour."""
 
 from __future__ import annotations
 
@@ -13,52 +13,134 @@ from PIL import Image, ImageDraw, ImageFont
 
 THEME_TITLE = "Samsung Squircle"
 THEME_AUTHOR = "Remagnad"
-THEME_VERSION = "1.0.5"
+THEME_VERSION = "1.0.6"
 
-# Normalized to the full 0..100 viewport from the rounded-square contour
-# measured in the reference MTZ. The top midpoint is exactly (50, 0), which
-# keeps MIUI's full-mask predicate on the native adaptive-icon path.
-CONFIG_ICON_MASK = (
-    "M100 63.2216"
-    "C100 73.8127 100 79.1081 98.1973 84.8088"
-    "C95.932 91.0295 91.0295 95.932 84.8057 98.2005"
-    "C79.7826 99.7889 75.0686 99.9774 66.7731 100"
-    "H50H33.2269"
-    "C24.9314 99.9774 20.2173 99.7889 15.1942 98.2005"
-    "C8.9705 95.932 4.068 91.0295 1.8026 84.8088"
-    "C0 79.1081 0 73.8127 0 63.2216"
-    "V50V36.7781"
-    "C0 26.187 0 20.8915 1.8026 15.1908"
-    "C4.0646 8.9672 8.9672 4.0646 15.1908 1.7992"
-    "C20.2173 0.2108 24.9314 0.0223 33.2269 0"
-    "H50H66.7731"
-    "C75.0686 0.0223 79.7826 0.2108 84.8057 1.7992"
-    "C91.0295 4.0646 95.932 8.9672 98.1973 15.1908"
-    "C100 20.8915 100 26.187 100 36.7781"
-    "V50V63.2216Z"
+MASK_SIZE = 432
+SUPERSAMPLE = 4
+CURVE_SAMPLES = 512
+DENSITY_PATH = "res/drawable-xxhdpi"
+MASK_ENTRY = f"{DENSITY_PATH}/icon_mask.png"
+BACKGROUND_ENTRY = f"{DENSITY_PATH}/icon_background.png"
+PATTERN_ENTRY = f"{DENSITY_PATH}/icon_pattern.png"
+BORDER_ENTRY = f"{DENSITY_PATH}/icon_border.png"
+
+# Direct translation of IconShape.maskPath() in the One UI Home patch.
+# Coordinates are normalized to 0..100; the original 1% inset is preserved.
+ONE_UI_MASK_PATH = (
+    "M99 50"
+    "C99 6.935 77.063 1 50 1"
+    "C22.935 1 1 6.935 1 50"
+    "C1 93.063 22.935 99 50 99"
+    "C77.063 99 99 93.063 99 50"
+    "Z"
+)
+
+# Cubic control points from the same four Path.cubicTo() calls.
+ONE_UI_CURVES = (
+    ((99.0, 50.0), (99.0, 6.935), (77.063, 1.0), (50.0, 1.0)),
+    ((50.0, 1.0), (22.935, 1.0), (1.0, 6.935), (1.0, 50.0)),
+    ((1.0, 50.0), (1.0, 93.063), (22.935, 99.0), (50.0, 99.0)),
+    ((50.0, 99.0), (77.063, 99.0), (99.0, 93.063), (99.0, 50.0)),
 )
 
 EXPECTED_CONFIGS = {
-    "SupportLayerIcon": "true",
+    "SupportLayerIcon": "false",
     "UseDynamicIcon": "true",
-    "ConfigIconMask": CONFIG_ICON_MASK,
+    "ConfigIconMask": ONE_UI_MASK_PATH,
 }
+
+EXPECTED_POINTS_MAPPING = (
+    {"fromX": "0.0", "fromY": "0.0", "toX": "0.0", "toY": "0.0"},
+    {"fromX": "0.0", "fromY": "90.0", "toX": "0.0", "toY": "90.0"},
+    {"fromX": "90.0", "fromY": "90.0", "toX": "90.0", "toY": "90.0"},
+    {"fromX": "90.0", "fromY": "0.0", "toX": "90.0", "toY": "0.0"},
+)
+
+
+def cubic_point(
+    p0: tuple[float, float],
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    t: float,
+) -> tuple[float, float]:
+    """Evaluate one cubic Bézier segment."""
+    inverse = 1.0 - t
+    a = inverse * inverse * inverse
+    b = 3.0 * inverse * inverse * t
+    c = 3.0 * inverse * t * t
+    d = t * t * t
+    return (
+        a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
+        a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1],
+    )
+
+
+def one_ui_contour(samples: int = CURVE_SAMPLES) -> list[tuple[float, float]]:
+    """Sample the same four cubic curves that the One UI launcher clips with."""
+    if samples < 16:
+        raise ValueError("At least 16 samples per curve are required")
+
+    points: list[tuple[float, float]] = []
+    for p0, p1, p2, p3 in ONE_UI_CURVES:
+        for index in range(samples):
+            points.append(cubic_point(p0, p1, p2, p3, index / samples))
+    return points
+
+
+def make_mask_png(size: int = MASK_SIZE) -> bytes:
+    """Rasterize the One UI Bézier mask as a pure alpha cut-out."""
+    if size < 64:
+        raise ValueError("Mask size must be at least 64 pixels")
+
+    large_size = size * SUPERSAMPLE
+    scale = (large_size - 1) / 100.0
+    polygon = [(x * scale, y * scale) for x, y in one_ui_contour()]
+
+    alpha = Image.new("L", (large_size, large_size), 0)
+    ImageDraw.Draw(alpha).polygon(polygon, fill=255)
+    alpha = alpha.resize((size, size), Image.Resampling.LANCZOS)
+
+    mask = Image.new("RGBA", (size, size), (255, 255, 255, 0))
+    mask.putalpha(alpha)
+    stream = io.BytesIO()
+    mask.save(stream, format="PNG", optimize=True)
+    return stream.getvalue()
+
+
+def make_transparent_png(size: int = MASK_SIZE) -> bytes:
+    """Write an empty layer so HyperOS cannot fall back to a default plate."""
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    stream = io.BytesIO()
+    image.save(stream, format="PNG", optimize=True)
+    return stream.getvalue()
+
+
+def make_config_path() -> str:
+    """Return the exact cubic path used by One UI Home."""
+    return ONE_UI_MASK_PATH
 
 
 def make_transform_config() -> bytes:
-    """Emit the native full-mask contract; deliberately omit legacy PNG plates."""
+    """Keep the stable mask/layer contract, with no decorative layer composition."""
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <IconTransform>
-    <Config name="SupportLayerIcon" value="true"/>
+    <Config name="SupportLayerIcon" value="false"/>
     <Config name="UseDynamicIcon" value="true"/>
-    <Config name="ConfigIconMask" value="{CONFIG_ICON_MASK}"/>
+    <Config name="ConfigIconMask" value="{make_config_path()}"/>
+    <PointsMapping>
+        <Point fromX="0.0" fromY="0.0" toX="0.0" toY="0.0"/>
+        <Point fromX="0.0" fromY="90.0" toX="0.0" toY="90.0"/>
+        <Point fromX="90.0" fromY="90.0" toX="90.0" toY="90.0"/>
+        <Point fromX="90.0" fromY="0.0" toX="90.0" toY="0.0"/>
+    </PointsMapping>
 </IconTransform>
 """
     return xml.encode("utf-8")
 
 
 def make_description() -> bytes:
-    """Use the current V17 Xiaomi theme metadata format."""
+    """Use current V17 Xiaomi theme metadata."""
     xml = f"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <theme>
     <version><![CDATA[{THEME_VERSION}]]></version>
@@ -66,7 +148,7 @@ def make_description() -> bytes:
     <author><![CDATA[{THEME_AUTHOR}]]></author>
     <designer><![CDATA[{THEME_AUTHOR}]]></designer>
     <title><![CDATA[{THEME_TITLE}]]></title>
-    <description><![CDATA[Samsung One UI-inspired global adaptive icon shape. Original app artwork is preserved.]]></description>
+    <description><![CDATA[Exact One UI Home squircle contour. Original app artwork is preserved.]]></description>
     <authors>
         <author locale="en_US"><![CDATA[{THEME_AUTHOR}]]></author>
         <author locale="pt_BR"><![CDATA[{THEME_AUTHOR}]]></author>
@@ -80,8 +162,8 @@ def make_description() -> bytes:
         <title locale="pt_BR"><![CDATA[{THEME_TITLE}]]></title>
     </titles>
     <descriptions>
-        <description locale="en_US"><![CDATA[Samsung One UI-inspired global adaptive icon shape. Original app artwork is preserved.]]></description>
-        <description locale="pt_BR"><![CDATA[Formato global de ícones adaptativos inspirado na One UI da Samsung. Mantém a arte original dos aplicativos.]]></description>
+        <description locale="en_US"><![CDATA[Exact One UI Home squircle contour. Keeps original app artwork.]]></description>
+        <description locale="pt_BR"><![CDATA[Contorno squircle exato do One UI Home. Mantém a arte original dos aplicativos.]]></description>
     </descriptions>
     <miuiAdapterVersion/>
 </theme>
@@ -90,13 +172,13 @@ def make_description() -> bytes:
 
 
 def make_preview() -> bytes:
-    """Create a card preview only; it is not embedded as a system icon layer."""
+    """Create a card preview using the same mask; it is not a theme layer."""
     width, height = 960, 540
     preview = Image.new("RGB", (width, height), "#111827")
     draw = ImageDraw.Draw(preview)
     font = ImageFont.load_default()
-    draw.text((48, 42), "SAMSUNG ONE UI-STYLE ICON SHAPE", fill="#f9fafb", font=font)
-    draw.text((48, 72), "Native full-mask configuration • no per-app replacements", fill="#9ca3af", font=font)
+    draw.text((48, 42), "EXACT ONE UI HOME ICON SHAPE", fill="#f9fafb", font=font)
+    draw.text((48, 72), "Same four Bézier curves • original artwork preserved", fill="#9ca3af", font=font)
 
     colors = ["#2563eb", "#16a34a", "#9333ea", "#ea580c"]
     labels = ["PHONE", "FILES", "CAMERA", "SETTINGS"]
@@ -104,15 +186,13 @@ def make_preview() -> bytes:
     gap = 52
     start_x = (width - (4 * tile_size + 3 * gap)) // 2
     tile_y = 180
-    radius = 43
+    mask = Image.open(io.BytesIO(make_mask_png(tile_size))).convert("RGBA").getchannel("A")
 
     for index, color in enumerate(colors):
         x = start_x + index * (tile_size + gap)
-        draw.rounded_rectangle(
-            (x, tile_y, x + tile_size - 1, tile_y + tile_size - 1),
-            radius=radius,
-            fill=color,
-        )
+        tile = Image.new("RGBA", (tile_size, tile_size), color)
+        tile.putalpha(mask)
+        preview.paste(tile, (x, tile_y), tile)
         label_width = draw.textbbox((0, 0), labels[index], font=font)[2]
         draw.text(
             (x + (tile_size - label_width) / 2, tile_y + tile_size + 24),
@@ -121,8 +201,12 @@ def make_preview() -> bytes:
             font=font,
         )
 
-    footer = "Native ConfigIconMask • full viewport • no icon_mask.png or pattern plate"
-    draw.text((48, height - 48), footer, fill="#9ca3af", font=font)
+    draw.text(
+        (48, height - 48),
+        "One UI Bézier mask • no border, background or pattern artwork",
+        fill="#9ca3af",
+        font=font,
+    )
     stream = io.BytesIO()
     preview.save(stream, format="JPEG", quality=90, optimize=True)
     return stream.getvalue()
@@ -134,26 +218,39 @@ def validate_transform_config(data: bytes) -> None:
         raise ValueError("Unexpected transform_config root")
 
     configs: dict[str, str] = {}
+    mapping: list[dict[str, str]] = []
+    mapping_count = 0
+
     for child in root:
-        if child.tag != "Config":
-            raise ValueError(f"Legacy transform element is not allowed: {child.tag}")
-        if set(child.attrib) != {"name", "value"}:
-            raise ValueError(f"Unexpected Config attributes: {child.attrib}")
-        name = child.attrib["name"]
-        if name in configs:
-            raise ValueError(f"Duplicate Config entry: {name}")
-        configs[name] = child.attrib["value"]
+        if child.tag == "Config":
+            if set(child.attrib) != {"name", "value"}:
+                raise ValueError(f"Unexpected Config attributes: {child.attrib}")
+            name = child.attrib["name"]
+            if name in configs:
+                raise ValueError(f"Duplicate Config entry: {name}")
+            configs[name] = child.attrib["value"]
+        elif child.tag == "PointsMapping":
+            mapping_count += 1
+            if child.attrib:
+                raise ValueError("PointsMapping must not have attributes")
+            for point in child:
+                if point.tag != "Point" or set(point.attrib) != {
+                    "fromX", "fromY", "toX", "toY"
+                }:
+                    raise ValueError("Unexpected PointsMapping entry")
+                mapping.append(point.attrib)
+        else:
+            raise ValueError(f"Unexpected transform element: {child.tag}")
 
     if configs != EXPECTED_CONFIGS:
-        raise ValueError(f"Native full-mask contract differs: {configs}")
+        raise ValueError(f"Icon transform contract differs: {configs}")
+    if mapping_count != 1 or tuple(mapping) != EXPECTED_POINTS_MAPPING:
+        raise ValueError(f"Unexpected content mapping: {mapping}")
 
-    # The key MIUI full-mask predicate is that the path reaches the top centre.
-    if "M100 63.2216" not in CONFIG_ICON_MASK or "H50H66.7731" not in CONFIG_ICON_MASK:
-        raise ValueError("The mask must include the full-width top edge")
-    if CONFIG_ICON_MASK.count("Z") != 1:
-        raise ValueError("The icon mask path must be closed exactly once")
-    if not all(token in CONFIG_ICON_MASK for token in ("100", "0", "50")):
-        raise ValueError("The icon mask must occupy the 0..100 viewport")
+    if not ONE_UI_MASK_PATH.startswith("M99 50C99 6.935"):
+        raise ValueError("The One UI mask must start at the right midpoint")
+    if ONE_UI_MASK_PATH.count("C") != 4 or ONE_UI_MASK_PATH.count("Z") != 1:
+        raise ValueError("The One UI mask must contain four cubic curves and one close command")
 
 
 def validate_mtz(path: Path) -> None:
@@ -172,13 +269,36 @@ def validate_mtz(path: Path) -> None:
             raise ValueError("description.xml has an unexpected format or version")
 
         with zipfile.ZipFile(io.BytesIO(mtz.read("icons"))) as icons:
-            actual = set(icons.namelist())
-            if actual != {"transform_config.xml"}:
-                raise ValueError(
-                    "Native full-mask themes must not include legacy bitmap mask/pattern/border layers: "
-                    f"{sorted(actual)}"
-                )
+            required_layers = {
+                "transform_config.xml",
+                MASK_ENTRY,
+                BACKGROUND_ENTRY,
+                PATTERN_ENTRY,
+                BORDER_ENTRY,
+            }
+            if set(icons.namelist()) != required_layers:
+                raise ValueError(f"Unexpected icon archive entries: {sorted(icons.namelist())}")
+
             validate_transform_config(icons.read("transform_config.xml"))
+
+            with Image.open(io.BytesIO(icons.read(MASK_ENTRY))) as mask:
+                if mask.size != (MASK_SIZE, MASK_SIZE):
+                    raise ValueError(f"Unexpected mask size: {mask.size}")
+                alpha = mask.getchannel("A")
+                if alpha.getpixel((MASK_SIZE // 2, MASK_SIZE // 2)) < 250:
+                    raise ValueError("The mask centre must be opaque")
+                if alpha.getpixel((0, 0)) > 8:
+                    raise ValueError("The mask corners must be transparent")
+                midpoint = MASK_SIZE // 2
+                if alpha.getpixel((midpoint, 0)) > 8 or alpha.getpixel((0, midpoint)) > 8:
+                    raise ValueError("The One UI mask must preserve its 1% inset")
+
+            for layer in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
+                with Image.open(io.BytesIO(icons.read(layer))) as image:
+                    if image.size != (MASK_SIZE, MASK_SIZE):
+                        raise ValueError(f"Unexpected layer size in {layer}")
+                    if image.getchannel("A").getextrema() != (0, 0):
+                        raise ValueError(f"{layer} must be fully transparent")
 
 
 def build_mtz(output: Path) -> Path:
@@ -186,6 +306,11 @@ def build_mtz(output: Path) -> Path:
     icons_buffer = io.BytesIO()
     with zipfile.ZipFile(icons_buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as icons:
         icons.writestr("transform_config.xml", make_transform_config())
+        icons.writestr(MASK_ENTRY, make_mask_png())
+        transparent_layer = make_transparent_png()
+        icons.writestr(BACKGROUND_ENTRY, transparent_layer)
+        icons.writestr(PATTERN_ENTRY, transparent_layer)
+        icons.writestr(BORDER_ENTRY, transparent_layer)
 
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as mtz:
         mtz.writestr("description.xml", make_description())
