@@ -1,5 +1,7 @@
 # Samsung Squircle for HyperOS
 
+This build uses the current Xiaomi V17 `<theme>` metadata format, including localized title, author, designer, and description fields.
+
 An icons-only Xiaomi MTZ theme that applies a Samsung One UI-inspired global icon shape while preserving each app's original artwork.
 
 This revision is based on the generic mask resources of the working \`MN.UI.HY.mtz\` reference. It deliberately does **not** copy its individual app icons, launcher, SystemUI, framework, clock widgets, wallpaper, or visual gradient pattern.
