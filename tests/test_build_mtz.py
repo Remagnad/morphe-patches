@@ -7,51 +7,66 @@ from pathlib import Path
 from PIL import Image
 
 from tools.build_mtz import (
-    BACKGROUND_ENTRY,
-    BORDER_ENTRY,
+    CONFIG_ICON_MASK,
     MASK_ENTRY,
-    PATTERN_ENTRY,
+    MASK_SIZE,
+    MASK_SOURCE,
     build_mtz,
-    make_config_path,
-    squircle_points,
+    make_mask_png,
+    make_transform_config,
+    validate_mask,
+    validate_transform_config,
 )
 
 
-class SquircleMtzTests(unittest.TestCase):
-    def test_contour_is_closed_in_theme_coordinate_space(self):
-        points = squircle_points(3.0)
-        self.assertEqual(len(points), 192)
-        self.assertTrue(all(0.0 <= x <= 100.0 and 0.0 <= y <= 100.0 for x, y in points))
-        self.assertTrue(make_config_path(3.0).startswith("M100 50"))
+class ReferenceMaskMtzTests(unittest.TestCase):
+    def test_uses_reference_bezier_path_and_transform_settings(self):
+        config = make_transform_config(1.0)
+        validate_transform_config(config)
+        self.assertIn(b'name="SupportLayerIcon" value="false"', config)
+        self.assertIn(b'name="ConfigIconMask" weight="0"', config)
+        self.assertNotIn(b"UseDynamicIcon", config)
+        self.assertIn(CONFIG_ICON_MASK.encode(), config)
 
-    def test_builds_mask_only_archive_without_decorative_layers(self):
+    def test_mapping_matches_working_reference(self):
+        config = make_transform_config(1.0).decode()
+        self.assertIn('toX="-4.9" toY="-4.9"', config)
+        self.assertIn('toX="-4.9" toY="94.9"', config)
+        self.assertIn('toX="93.0" toY="94.9"', config)
+        self.assertIn('toX="94.9" toY="-4.9"', config)
+
+    def test_mask_is_the_black_400px_reference_asset(self):
+        self.assertTrue(MASK_SOURCE.is_file())
+        self.assertEqual(make_mask_png(), MASK_SOURCE.read_bytes())
+        validate_mask(make_mask_png())
+        with Image.open(io.BytesIO(make_mask_png())) as image:
+            self.assertEqual(image.size, (MASK_SIZE, MASK_SIZE))
+            self.assertEqual(image.getpixel((MASK_SIZE // 2, MASK_SIZE // 2)), (0, 0, 0, 255))
+            self.assertEqual(image.getpixel((0, 0))[3], 0)
+
+    def test_builds_only_global_mask_and_transform_resources(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "samsung-squircle.mtz"
             build_mtz(output)
 
             with zipfile.ZipFile(output) as mtz:
-                self.assertIn("description.xml", mtz.namelist())
-                self.assertIn("icons", mtz.namelist())
-                self.assertIn("preview/preview_icons_0.jpg", mtz.namelist())
-
+                self.assertEqual(
+                    set(mtz.namelist()),
+                    {"description.xml", "icons", "preview/preview_icons_0.jpg"},
+                )
                 with zipfile.ZipFile(io.BytesIO(mtz.read("icons"))) as icons:
-                    for entry in (
-                        "transform_config.xml",
-                        MASK_ENTRY,
-                        BACKGROUND_ENTRY,
-                        PATTERN_ENTRY,
-                        BORDER_ENTRY,
-                    ):
-                        self.assertIn(entry, icons.namelist())
+                    self.assertEqual(
+                        set(icons.namelist()),
+                        {"transform_config.xml", MASK_ENTRY},
+                    )
+                    validate_transform_config(icons.read("transform_config.xml"))
+                    validate_mask(icons.read(MASK_ENTRY))
 
-                    config = icons.read("transform_config.xml")
-                    self.assertIn(b'name="SupportLayerIcon" value="false"', config)
-                    self.assertIn(b'name="UseDynamicIcon" value="true"', config)
-                    self.assertIn(b'name="ConfigIconMask"', config)
-
-                    for entry in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
-                        with Image.open(io.BytesIO(icons.read(entry))) as layer:
-                            self.assertEqual(layer.getchannel("A").getextrema(), (0, 0))
+    def test_content_scale_validation(self):
+        with self.assertRaises(ValueError):
+            make_transform_config(1.3)
+        with self.assertRaises(ValueError):
+            make_transform_config(0.4)
 
 
 if __name__ == "__main__":
