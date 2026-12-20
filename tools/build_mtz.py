@@ -109,17 +109,33 @@ def make_transform_config(content_scale: float) -> bytes:
 
 
 def make_description() -> bytes:
-    xml = f"""<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<MIUI-Theme>
-    <title>{THEME_TITLE}</title>
-    <designer>{THEME_AUTHOR}</designer>
-    <author>{THEME_AUTHOR}</author>
-    <version>1.0.3</version>
-    <uiVersion>10</uiVersion>
-    <miuiAdapterVersion>3.0</miuiAdapterVersion>
-    <keywords>icons,squircle,hyperos,oneui</keywords>
-    <description>Global Samsung One UI-inspired icon mask based on a working HyperOS theme transform. Original app artwork is preserved.</description>
-</MIUI-Theme>
+    """Use the current V17 theme metadata format from the working reference."""
+    xml = f"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<theme>
+    <version><![CDATA[1.0.4]]></version>
+    <uiVersion>17</uiVersion>
+    <author><![CDATA[{THEME_AUTHOR}]]></author>
+    <designer><![CDATA[{THEME_AUTHOR}]]></designer>
+    <title><![CDATA[{THEME_TITLE}]]></title>
+    <description><![CDATA[Samsung One UI-inspired global icon shape. Original app artwork is preserved.]]></description>
+    <authors>
+        <author locale="en_US"><![CDATA[{THEME_AUTHOR}]]></author>
+        <author locale="pt_BR"><![CDATA[{THEME_AUTHOR}]]></author>
+    </authors>
+    <designers>
+        <designer locale="en_US"><![CDATA[{THEME_AUTHOR}]]></designer>
+        <designer locale="pt_BR"><![CDATA[{THEME_AUTHOR}]]></designer>
+    </designers>
+    <titles>
+        <title locale="en_US"><![CDATA[{THEME_TITLE}]]></title>
+        <title locale="pt_BR"><![CDATA[{THEME_TITLE}]]></title>
+    </titles>
+    <descriptions>
+        <description locale="en_US"><![CDATA[Samsung One UI-inspired global icon shape. Original app artwork is preserved.]]></description>
+        <description locale="pt_BR"><![CDATA[Formato global de ícones inspirado na One UI da Samsung. Mantém a arte original dos aplicativos.]]></description>
+    </descriptions>
+    <miuiAdapterVersion/>
+</theme>
 """
     return xml.encode("utf-8")
 
@@ -233,7 +249,7 @@ def validate_mtz(path: Path, content_scale: float = 1.0) -> None:
             raise ValueError(f"Unexpected MTZ root entries: {sorted(names)}")
 
         description = mtz.read("description.xml")
-        if b"<MIUI-Theme>" not in description or b"<version>1.0.3</version>" not in description:
+        if b"<theme>" not in description or b"<uiVersion>17</uiVersion>" not in description or b"1.0.4" not in description:
             raise ValueError("description.xml has an unexpected format or version")
 
         with zipfile.ZipFile(io.BytesIO(mtz.read("icons"))) as icons:
