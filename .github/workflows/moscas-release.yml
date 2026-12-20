@@ -1,0 +1,15 @@
+name: Moscas Release
+
+on:
+  workflow_dispatch:
+
+# The actual release implementation lives on the Moscas branches.
+# Keep the default-branch entry point safe: never release from main.
+jobs:
+  main-branch-guard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Select a Moscas branch
+        run: |
+          echo "::notice title=Manual release::Select moscas-caidas or mexicam-flys-rebirth in the branch dropdown."
