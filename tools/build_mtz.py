@@ -44,6 +44,7 @@ def squircle_points(exponent: float, samples: int = 192) -> list[tuple[float, fl
 
 
 def make_mask_png(exponent: float, size: int = MASK_SIZE) -> bytes:
+    """Create a pure alpha cut-out; this image contains no border artwork."""
     large_size = size * SUPERSAMPLE
     polygon = [
         (x * (large_size - 1) / 100.0, y * (large_size - 1) / 100.0)
@@ -62,7 +63,7 @@ def make_mask_png(exponent: float, size: int = MASK_SIZE) -> bytes:
 
 
 def make_transparent_png(size: int = MASK_SIZE) -> bytes:
-    """Write an explicit empty layer instead of letting HyperOS use a theme default."""
+    """Write an explicit empty layer instead of letting HyperOS use theme artwork."""
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     stream = io.BytesIO()
     image.save(stream, format="PNG", optimize=True)
@@ -85,9 +86,10 @@ def make_transform_config(exponent: float, content_scale: float) -> bytes:
     upper = 45.0 * (1.0 + content_scale)
     mask_path = make_config_path(exponent)
 
-    # Keep dynamic icon support enabled; only replace the fallback shape.
+    # Disable decorative layer composition; keep the native dynamic icon path.
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <IconTransform>
+    <Config name="SupportLayerIcon" value="false" />
     <Config name="UseDynamicIcon" value="true" />
     <Config name="ConfigIconMask" value="{mask_path}" />
     <PointsMapping>
@@ -107,11 +109,11 @@ def make_description() -> bytes:
     <title>{THEME_TITLE}</title>
     <designer>{THEME_AUTHOR}</designer>
     <author>{THEME_AUTHOR}</author>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <uiVersion>10</uiVersion>
     <miuiAdapterVersion>3.0</miuiAdapterVersion>
     <keywords>icons,squircle,hyperos</keywords>
-    <description>Samsung-inspired squircle app icon shape. No individual app icons are replaced.</description>
+    <description>Samsung-inspired squircle app icon mask, without decorative layers or borders.</description>
 </MIUI-Theme>
 """
     return xml.encode("utf-8")
@@ -146,7 +148,7 @@ def make_preview(exponent: float) -> bytes:
             font=font,
         )
 
-    footer = "Shared mask • No overlay or background • Dynamic icons retained"
+    footer = "Mask only • No border, background or pattern • Dynamic icons retained"
     draw.text((48, height - 48), footer, fill="#9ca3af", font=font)
     stream = io.BytesIO()
     preview.save(stream, format="JPEG", quality=90, optimize=True)
@@ -185,6 +187,8 @@ def validate_mtz(path: Path) -> None:
         description = mtz.read("description.xml")
         if b"<MIUI-Theme>" not in description:
             raise ValueError("description.xml has an unexpected root element")
+        if b"<version>1.0.2</version>" not in description:
+            raise ValueError("description.xml has an unexpected theme version")
 
         with zipfile.ZipFile(io.BytesIO(mtz.read("icons"))) as icons:
             required_layers = {
@@ -199,8 +203,13 @@ def validate_mtz(path: Path) -> None:
                 raise ValueError(f"icons archive is missing layers: {sorted(missing_layers)}")
 
             config = icons.read("transform_config.xml")
-            if b'name="ConfigIconMask"' not in config or b'name="UseDynamicIcon" value="true"' not in config:
-                raise ValueError("transform_config.xml does not preserve the expected icon behavior")
+            required_config = (
+                b'name="SupportLayerIcon" value="false"',
+                b'name="UseDynamicIcon" value="true"',
+                b'name="ConfigIconMask"',
+            )
+            if not all(item in config for item in required_config):
+                raise ValueError("transform_config.xml does not disable decorative layers and preserve icon masking")
 
             with Image.open(io.BytesIO(icons.read(MASK_ENTRY))) as mask:
                 if mask.size != (MASK_SIZE, MASK_SIZE):
@@ -211,7 +220,7 @@ def validate_mtz(path: Path) -> None:
                 if alpha.getpixel((0, 0)) > 8:
                     raise ValueError("The mask corners must be transparent")
 
-            # Empty auxiliary layers prevent HyperOS from falling back to a default white border.
+            # Explicitly empty auxiliary layers avoid fallback theme artwork.
             for layer in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
                 with Image.open(io.BytesIO(icons.read(layer))) as image:
                     if image.size != (MASK_SIZE, MASK_SIZE):
