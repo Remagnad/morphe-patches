@@ -71,6 +71,17 @@ class ReferenceMaskMtzTests(unittest.TestCase):
         validate_transform_config(config, 0.8)
         self.assertNotIn('toX="-4.9"', config.decode())
 
+    def test_current_v17_theme_metadata(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "samsung-squircle.mtz"
+            build_mtz(output)
+            with zipfile.ZipFile(output) as mtz:
+                description = mtz.read("description.xml")
+                self.assertIn(b"<theme>", description)
+                self.assertIn(b"<uiVersion>17</uiVersion>", description)
+                self.assertIn(b"<titles>", description)
+                self.assertIn(b"<title locale=\"pt_BR\">", description)
+
     def test_content_scale_validation(self):
         with self.assertRaises(ValueError):
             make_transform_config(1.3)
