@@ -2,7 +2,7 @@
 
 An icons-only Xiaomi MTZ theme that applies a softer Samsung One UI-inspired squircle mask to fallback app icons.
 
-The theme does not replace individual app artwork. It provides the shared Xiaomi icon mask and its matching `ConfigIconMask` vector path so HyperOS can shape icons through its native theme resource pipeline.
+The theme does not replace individual app artwork. It provides the shared Xiaomi icon mask and matching `ConfigIconMask` vector path so HyperOS can shape icons through its native theme resource pipeline.
 
 ## Build locally
 
@@ -34,29 +34,29 @@ python tools/build_mtz.py \
 - `--exponent`: superellipse exponent. 2 is a circle; larger values become squarer. The default 3.0 is softer and rounder than the first 4.0 build.
 - `--content-scale`: scales the source icon content inside the mask. The default 1.0 preserves the full mapped size.
 
-The PNG mask and vector path in `transform_config.xml` are generated from the same geometry.
+The PNG alpha mask and vector path in `transform_config.xml` are generated from the same geometry. The mask file carries no border artwork.
 
-## Theme assets
+## No decorative frame
 
-The nested `icons` archive includes all four generic Xiaomi icon layers:
+The nested `icons` archive includes the four generic Xiaomi icon resources:
 
-- `icon_mask.png`: the squircle alpha mask.
-- `icon_background.png`: explicitly transparent; no added tile/background.
-- `icon_pattern.png`: explicitly transparent; no tint or pattern overlay.
-- `icon_border.png`: explicitly transparent; no decorative outline.
+- `icon_mask.png`: squircle alpha cut-out only.
+- `icon_background.png`: fully transparent.
+- `icon_pattern.png`: fully transparent.
+- `icon_border.png`: fully transparent.
 
-The three empty layers are intentional. Omitting them can let the firmware fall back to default theme artwork, which may show up as a white rim.
+Most importantly, `transform_config.xml` sets `SupportLayerIcon=false`. This disables Xiaomi's decorative background/pattern/border layer composition while retaining `UseDynamicIcon=true` and the shared system mask. The previous build omitted this explicit setting, so the phone could still compose a light frame even though the auxiliary PNGs were empty.
 
 ## Compatibility notes
 
 - This is an icons-only theme. It does not modify the launcher APK, system framework, fonts, status bar, or other theme components.
 - `UseDynamicIcon=true` is retained so HyperOS can keep its dynamic icon path.
-- The package is structurally tested in CI, but the resulting MTZ still needs to be imported and visually tested on the target phone. Xiaomi's local theme import behavior varies by Themes version, region, and firmware.
-- If the shape applies only to some apps, that indicates the system is preferring explicit icon artwork or another dynamic-icon resource for those apps.
+- CI checks the archive structure and key transform settings. The MTZ still needs to be imported and visually tested on the target phone.
+- If a border remains after this version, the next diagnostic is to compare how Xiaomi Themes 3.0.2.23 interprets `SupportLayerIcon` on the target firmware.
 
 ## Format references
 
-The package layout follows the documented MTZ convention: `description.xml` at the root and an extensionless `icons` ZIP containing `res/drawable-xxhdpi` resources. The icon transform uses Xiaomi's `IconTransform`, `ConfigIconMask`, and `PointsMapping` format.
+The package layout follows the MTZ convention: `description.xml` at the root and an extensionless `icons` ZIP containing `res/drawable-xxhdpi` resources. The transform configuration follows the Xiaomi `IconTransform`, `ConfigIconMask`, and `PointsMapping` format.
 
 - [HyperIconPack: Xiaomi mask and transform-config implementation](https://github.com/yungui314/HyperIconPack)
 - [Xiaomi/Honor icon layer reference](https://developer.huawei.com/consumer/en/doc/themes-specification11)
