@@ -39,7 +39,7 @@ jobs:
           echo "ef073281a38992c1f6d72a8c5922afdf827db0f787532f9692aec567c1d0520c  input/MN.UI.HY.mtz" | sha256sum --check
 
       - name: Build current squircle theme for comparison
-        run: python tools/build_mtz.py --output dist/samsung-squircle.mtz --content-scale 1.0
+        run: python tools/build_mtz.py --output dist/samsung-squircle.mtz
 
       - name: Analyze MTZ internals
         run: |
