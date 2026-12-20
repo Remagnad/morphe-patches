@@ -33,6 +33,7 @@ import org.w3c.dom.Element
 internal const val SAMSUNG_LAUNCHER_EXTENSION = "extensions/samsunglauncher.mpe"
 
 private const val EXT = "Lorg/ungoogled/samsunglauncher"
+private const val SAMSUNG_CLOCK_PACKAGE = "com.sec.android.app.clockpackage"
 private const val ACTIVITY_OPTIONS = "Landroid/app/ActivityOptions;"
 
 private val log = java.util.logging.Logger.getLogger("OneUiHome")
@@ -295,9 +296,7 @@ private val systemPrivilegesPatch = bytecodePatch(
         val settings = redirectCalls(SETTINGS_CALLS)
         val widgets = redirectCalls(WIDGET_BINDS)
 
-        // Samsung Clock exposes a public live-icon loader. The existing One UI Home timer asks for a new
-        // snapshot each minute; on non-One-UI ROMs the icon-tray API may only return a static cached icon.
-        // Prefer Samsung's own implementation for Clock, while retaining the original API as a safe fallback.
+        // Reuse Home's minute refresh with Samsung Clock's own snapshot loader.
         val liveIconCompanion = "Lcom/honeyspace/ui/common/iconview/LiveIconSupplier\$Companion;"
         val liveIconSupplier = mutableClassDefByOrNull(liveIconCompanion)
         val liveIconMethod = liveIconSupplier?.methods?.firstOrNull {
@@ -310,7 +309,7 @@ private val systemPrivilegesPatch = bytecodePatch(
         }
         if (liveIconSupplier == null || liveIconMethod == null) {
             if (oneUi61Build) throw PatchException("LiveIconSupplier.getIconFromLauncherApps(Context, ComponentKey) not found")
-            log.warning("LiveIconSupplier.getIconFromLauncherApps not found; Samsung Clock live icon hook was skipped")
+            log.warning("LiveIconSupplier.getIconFromLauncherApps not found; Samsung Clock hook was skipped")
         } else {
             val implementation = liveIconMethod.implementation
                 ?: throw PatchException("LiveIconSupplier.getIconFromLauncherApps has no implementation")
@@ -329,7 +328,7 @@ private val systemPrivilegesPatch = bytecodePatch(
             liveIconMethod.addInstructionsWithLabels(
                 0,
                 """
-                    const-string v0, "com.sec.android.app.clockpackage"
+                    const-string v0, "$SAMSUNG_CLOCK_PACKAGE"
                     invoke-virtual { p2 }, Lcom/honeyspace/sdk/source/entity/ComponentKey;->getPackageName()Ljava/lang/String;
                     move-result-object v1
                     invoke-virtual { v0, v1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -344,7 +343,7 @@ private val systemPrivilegesPatch = bytecodePatch(
                 """,
                 ExternalLabel("platform_icon_fallback", originalEntry),
             )
-            log.info("Samsung Clock live icon loader hooked into LiveIconSupplier.getIconFromLauncherApps")
+            log.info("Samsung Clock live icon hook installed")
         }
 
         val windows = redirectCalls(WINDOW_CALLS)

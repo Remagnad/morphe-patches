@@ -66,14 +66,4 @@ jobs:
         if: steps.release.outputs.new_release_published != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
-
-      # Keep the test package available only from the isolated investigation branch.
-      - name: Upload Samsung Clock live icon test bundle
-        if: github.ref == 'refs/heads/fix/samsung-clock-live-icon-loader' && steps.release.outputs.new_release_published != 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: samsung-clock-live-icon-test-bundle
-          path: patches/build/libs/patches-*.mpp
-          if-no-files-found: error
-          retention-days: 14
+        run: ./gradlew :patches:buildAndroid clean --no-daemon
