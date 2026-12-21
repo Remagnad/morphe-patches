@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a 1.0.6-based probe for MIUI's system icon-normalization dimension."""
+"""Build a 1.0.6-based probe for HyperOS framework icon-normalization dimensions."""
 
 from __future__ import annotations
 
@@ -35,16 +35,18 @@ except ImportError:
         validate_transform_config,
     )
 
-VERSION = "1.0.12"
+VERSION = "1.0.13"
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
-SYSTEM_COMPONENT = "com.miui.system"
-SYSTEM_VALUES_PATH = "theme_values.xml"
+FRAMEWORK_COMPONENT = "framework-miui-res"
+FRAMEWORK_VALUES_PATH = "theme_values.xml"
+ICON_CONTENT_DP = "40.000000dp"
 IRREGULAR_CONTENT_DP = "50.000000dp"
+ICON_SIZE_DP = "50.000000dp"
 
 ROOT_ENTRIES = {
     "description.xml",
     "icons",
-    SYSTEM_COMPONENT,
+    FRAMEWORK_COMPONENT,
     "preview/preview_icons_0.jpg",
 }
 ICON_ENTRIES = {
@@ -56,11 +58,13 @@ ICON_ENTRIES = {
 }
 
 
-def make_system_values() -> bytes:
-    """Override only the system's irregular-icon content target."""
+def make_framework_values() -> bytes:
+    """Mirror the three icon-size dimensions used by an existing framework theme."""
     xml = f"""<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <MIUI_Theme_Values>
+    <dimen name="customizer_icon_content_size">{ICON_CONTENT_DP}</dimen>
     <dimen name="customizer_irregular_content_size">{IRREGULAR_CONTENT_DP}</dimen>
+    <dimen name="customizer_icon_size">{ICON_SIZE_DP}</dimen>
 </MIUI_Theme_Values>
 """
     return xml.encode("utf-8")
@@ -97,12 +101,13 @@ def rewrite_description(source: bytes) -> bytes:
     return text.encode("utf-8")
 
 
-def build_system_component() -> bytes:
+def build_framework_component() -> bytes:
+    """Package theme_values.xml under the framework-miui-res component."""
     stream = io.BytesIO()
     with zipfile.ZipFile(
         stream, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
     ) as module:
-        module.writestr(SYSTEM_VALUES_PATH, make_system_values())
+        module.writestr(FRAMEWORK_VALUES_PATH, make_framework_values())
     return stream.getvalue()
 
 
@@ -125,7 +130,7 @@ def build_probe(output: Path) -> Path:
         ) as mtz:
             mtz.writestr("description.xml", description)
             mtz.writestr("icons", icons_bytes)
-            mtz.writestr(SYSTEM_COMPONENT, build_system_component())
+            mtz.writestr(FRAMEWORK_COMPONENT, build_framework_component())
             mtz.writestr("preview/preview_icons_0.jpg", preview)
 
         validate_probe(output)
@@ -167,19 +172,23 @@ def validate_probe(path: Path) -> None:
                     if image.getchannel("A").getextrema() != (0, 0):
                         raise ValueError(f"Auxiliary layer must remain transparent: {name}")
 
-        with zipfile.ZipFile(io.BytesIO(mtz.read(SYSTEM_COMPONENT)), "r") as module:
-            if set(module.namelist()) != {SYSTEM_VALUES_PATH}:
-                raise ValueError("The com.miui.system module must contain only theme_values.xml")
-            values = ET.fromstring(module.read(SYSTEM_VALUES_PATH))
+        with zipfile.ZipFile(io.BytesIO(mtz.read(FRAMEWORK_COMPONENT)), "r") as module:
+            if set(module.namelist()) != {FRAMEWORK_VALUES_PATH}:
+                raise ValueError("framework-miui-res must contain only theme_values.xml")
+            values = ET.fromstring(module.read(FRAMEWORK_VALUES_PATH))
             if values.tag != "MIUI_Theme_Values":
-                raise ValueError("Unexpected MIUI system theme-values root")
-            dimensions = values.findall("dimen")
-            if len(dimensions) != 1:
-                raise ValueError("Only one dimension override is allowed")
-            if dimensions[0].attrib != {"name": "customizer_irregular_content_size"}:
-                raise ValueError("Unexpected system dimension override")
-            if (dimensions[0].text or "").strip() != IRREGULAR_CONTENT_DP:
-                raise ValueError("Unexpected irregular content target")
+                raise ValueError("Unexpected framework theme-values root")
+            dimensions = {
+                node.attrib.get("name"): (node.text or "").strip()
+                for node in values.findall("dimen")
+            }
+            expected = {
+                "customizer_icon_content_size": ICON_CONTENT_DP,
+                "customizer_irregular_content_size": IRREGULAR_CONTENT_DP,
+                "customizer_icon_size": ICON_SIZE_DP,
+            }
+            if dimensions != expected:
+                raise ValueError(f"Unexpected framework icon dimensions: {dimensions}")
 
 
 def parse_args() -> argparse.Namespace:
@@ -187,7 +196,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.12-miui-system-values.mtz"),
+        default=Path("dist/samsung-squircle-1.0.13-framework-values.mtz"),
     )
     return parser.parse_args()
 

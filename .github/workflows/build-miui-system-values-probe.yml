@@ -1,9 +1,10 @@
-name: Build MIUI system icon-normalization probe
+name: Build MIUI framework icon-normalization probe
 
 on:
   push:
     branches:
       - icon-normalization-framework-values
+      - icon-normalization-framework-values-corrected
   workflow_dispatch:
 
 permissions:
@@ -11,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and validate 1.0.12 system resource probe
+    name: Build and validate corrected 1.0.13 framework resource probe
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,8 +27,8 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Generate 1.0.12
-        run: python tools/build_miui_system_values_probe.py --output dist/samsung-squircle-1.0.12-miui-system-values.mtz
+      - name: Generate corrected 1.0.13
+        run: python tools/build_miui_system_values_probe.py --output dist/samsung-squircle-1.0.13-framework-values.mtz
 
       - name: Run tests
         run: python -m unittest discover -s tests -v
@@ -35,7 +36,7 @@ jobs:
       - name: Upload MTZ
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-squircle-1.0.12-miui-system-values
-          path: dist/samsung-squircle-1.0.12-miui-system-values.mtz
+          name: samsung-squircle-1.0.13-framework-values
+          path: dist/samsung-squircle-1.0.13-framework-values.mtz
           if-no-files-found: error
           retention-days: 30
