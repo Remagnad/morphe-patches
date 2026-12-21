@@ -1,3 +1,4 @@
+import hashlib
 import io
 import tempfile
 import unittest
@@ -60,8 +61,21 @@ class OneUiMaskTests(unittest.TestCase):
             node.attrib for node in root.findall("PointsMapping/Point")
         )
         self.assertEqual(points, EXPECTED_POINTS_MAPPING)
-        self.assertEqual(points[0]["toX"], "-3.6")
-        self.assertEqual(points[2]["toX"], "93.6")
+        self.assertEqual(points[0]["fromX"], "3.333333")
+        self.assertEqual(points[0]["toX"], "0.0")
+        self.assertEqual(points[2]["fromX"], "86.666667")
+        self.assertEqual(points[2]["toX"], "90.0")
+        for point in points:
+            for key in ("fromX", "fromY", "toX", "toY"):
+                self.assertGreaterEqual(float(point[key]), 0.0)
+                self.assertLessEqual(float(point[key]), 90.0)
+
+    def test_png_mask_is_byte_identical_to_the_verified_1_0_6_mask(self):
+        digest = hashlib.sha256(make_mask_png()).hexdigest()
+        self.assertEqual(
+            digest,
+            "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e",
+        )
 
     def test_png_mask_keeps_one_ui_one_percent_inset(self):
         with Image.open(io.BytesIO(make_mask_png())) as mask:
@@ -86,7 +100,7 @@ class OneUiMaskTests(unittest.TestCase):
         description = make_description()
         self.assertIn(b"<theme>", description)
         self.assertIn(b"<uiVersion>17</uiVersion>", description)
-        self.assertIn(b"<version><![CDATA[1.0.7-probe]]></version>", description)
+        self.assertIn(b"<version><![CDATA[1.0.8]]></version>", description)
 
     def test_build_contains_matching_mask_and_empty_auxiliary_layers(self):
         with tempfile.TemporaryDirectory() as temporary:
