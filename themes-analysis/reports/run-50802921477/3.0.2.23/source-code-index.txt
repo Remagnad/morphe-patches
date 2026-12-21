@@ -1,0 +1,300 @@
+sources/a3/e.java:3 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.d1;
+sources/a3/g.java:79 | content:// | public static final String f566y = "content://com.miui.miwallpaper.resource.wallpaper";
+sources/a3/j.java:38 | content:// | public static final String f604zd = "content://com.android.thememanager.appwidget.data_provider";
+sources/a4/a.java:3 | import.{0,64}theme | import com.android.thememanager.basemodule.router.pay.ProductState;
+sources/ac/b.java:8348 | theme.{0,64}local | public static final int[] J1 = {R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, com.android.thememanage...
+sources/ac/b.java:8440 | theme.{0,64}local | public static final int[] es = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fontFamil...
+sources/androidx/appcompat/app/AppCompatDelegateImpl.java:34 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/appcompat/app/c.java:10 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/appcompat/app/z.java:11 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/appcompat/view/menu/e.java:7 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/appcompat/widget/ActionMenuView.java:7 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/appcompat/widget/AppCompatSpinner.java:29 | import.{0,64}theme | import android.widget.ThemedSpinnerAdapter;
+sources/androidx/appcompat/widget/Toolbar.java:13 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/appcompat/widget/a.java:8 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/appcompat/widget/k0.java:246 | ContentResolver | InputStream inputStreamOpenInputStream = this.f4406q.getContentResolver().openInputStream(uri);
+sources/androidx/appcompat/widget/k0.java:337 | ContentResolver | return this.f4406q.getContentResolver().query(builderFragment.build(), null, suggestSelection, strArr2, null);
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:4 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:18 | FileProvider | import androidx.core.content.FileProvider;
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:30 | FileProvider | public final class BrowserServiceFileProvider extends FileProvider {
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:60 | ContentResolver | final /* synthetic */ ContentResolver f4618a;
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:68 | ContentResolver | a(ContentResolver contentResolver, Uri uri, androidx.concurrent.futures.b bVar) {
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:69 | ContentResolver | this.f4618a = contentResolver;
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:125 | FileProvider | return System.currentTimeMillis() > sharedPreferences.getLong(BrowserServiceFileProvider.f4617z, System.currentTimeMillis()) + f4622c;
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:132 | FileProvider | SharedPreferences sharedPreferences = this.f4624a.getSharedPreferences(this.f4624a.getPackageName() + BrowserServiceFileProvider.f4611t, 0);
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:136 | FileProvider | synchronized (BrowserServiceFileProvider.A) {
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:138 | FileProvider | File file = new File(this.f4624a.getFilesDir(), BrowserServiceFileProvider.f4613v);
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:147 | FileProvider | Log.e(BrowserServiceFileProvider.f4610s, "Fail to delete image: " + file2.getAbsoluteFile());
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:153 | FileProvider | editorEdit.putLong(BrowserServiceFileProvider.f4617z, jCurrentTimeMillis2);
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:210 | FileProvider | File file = new File(this.f4625a.getFilesDir(), BrowserServiceFileProvider.f4613v);
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:211 | FileProvider | synchronized (BrowserServiceFileProvider.A) {
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:217 | FileProvider | File file2 = new File(file, this.f4626b + BrowserServiceFileProvider.f4615x);
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:254 | ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:256 | ContentResolver | ClipData clipDataNewUri = ClipData.newUri(contentResolver, f4616y, list.get(0));
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:264 | ContentResolver | public static g1<Bitmap> o(@n0 ContentResolver contentResolver, @n0 Uri uri) {
+sources/androidx/browser/browseractions/BrowserServiceFileProvider.java:266 | ContentResolver | AsyncTask.THREAD_POOL_EXECUTOR.execute(new a(contentResolver, uri, bVarY));
+sources/androidx/browser/browseractions/b.java:133 | ContentResolver, FileProvider | g1<Bitmap> g1VarO = BrowserServiceFileProvider.o(this.f4636b.getContentResolver(), aVar.c());
+sources/androidx/browser/browseractions/e.java:175 | FileProvider | BrowserServiceFileProvider.n(this.f4686a, this.f4692g, this.f4687b);
+sources/androidx/browser/customtabs/s.java:13 | FileProvider | import androidx.core.content.FileProvider;
+sources/androidx/browser/customtabs/s.java:64 | FileProvider | Uri uriH = FileProvider.h(context, str, file);
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:15 | ContentResolver | final /* synthetic */ ContentResolver $resolver;
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:21 | ContentResolver | WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1(ContentResolver contentResolver, Uri uri, WindowRecomposer_androidKt.b bVar, kotlinx.coroutines.channels.g<kotlin.z1> gVar, Context context, kotlin.coroutines.e<? super WindowReco...
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:23 | ContentResolver | this.$resolver = contentResolver;
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:89 | ContentResolver | android.content.ContentResolver r1 = r8.$resolver
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:113 | ContentResolver | android.content.ContentResolver r9 = r9.getContentResolver() // Catch: java.lang.Throwable -> L1b
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:125 | ContentResolver | android.content.ContentResolver r9 = r8.$resolver
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1.java:131 | ContentResolver | android.content.ContentResolver r0 = r8.$resolver
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt.java:198 | ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+sources/androidx/compose/ui/platform/WindowRecomposer_androidKt.java:201 | ContentResolver | uVarN1 = kotlinx.coroutines.flow.g.N1(kotlinx.coroutines.flow.g.I0(new WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1(contentResolver, uriFor, new b(gVarD, androidx.core.os.i.a(Looper.getMainLooper())), gVarD, context, null)),...
+sources/androidx/compose/ui/window/d.java:7 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/constraintlayout/core/dsl/k.java:3 | import.{0,64}theme | import com.android.thememanager.util.r;
+sources/androidx/constraintlayout/motion/widget/o.java:19 | import.{0,64}theme | import com.android.thememanager.widget.WidgetManager;
+sources/androidx/constraintlayout/widget/c.java:5 | import.{0,64}theme | import com.android.thememanager.util.r;
+sources/androidx/constraintlayout/widget/d.java:21 | import.{0,64}theme | import com.android.thememanager.util.r;
+sources/androidx/constraintlayout/widget/f.java:3 | import.{0,64}theme | import com.android.thememanager.R;
+sources/androidx/core/app/b0.java:600 | ContentResolver | String string = Settings.Secure.getString(context.getContentResolver(), f12226k);
+sources/androidx/core/content/FileProvider.java:31 | FileProvider | public class FileProvider extends ContentProvider {
+sources/androidx/core/content/FileProvider.java:122 | FileProvider | String strL = FileProvider.l(str);
+sources/androidx/core/content/FileProvider.java:123 | FileProvider | String strL2 = FileProvider.l(str2);
+sources/androidx/core/content/FileProvider.java:132 | FileProvider | @Override // androidx.core.content.FileProvider.b
+sources/androidx/core/content/FileProvider.java:153 | FileProvider | @Override // androidx.core.content.FileProvider.b
+sources/androidx/core/content/FileProvider.java:187 | FileProvider | public FileProvider() {
+sources/androidx/core/content/FileProvider.java:447 | FileProvider | protected FileProvider(@l1 int i10) {
+sources/androidx/core/content/b.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/core/content/b.java:16 | ContentResolver | public static Cursor a(@androidx.annotation.n0 ContentResolver contentResolver, @androidx.annotation.n0 Uri uri, @p0 String[] strArr, @p0 String str, @p0 String[] strArr2, @p0 String str2, @p0 CancellationSignal cancellationSignal) throw...
+sources/androidx/core/content/b.java:18 | ContentResolver | return contentResolver.query(uri, strArr, str, strArr2, str2, cancellationSignal);
+sources/androidx/core/content/b.java:29 | ContentResolver | public static Cursor b(@androidx.annotation.n0 ContentResolver contentResolver, @androidx.annotation.n0 Uri uri, @p0 String[] strArr, @p0 String str, @p0 String[] strArr2, @p0 String str2, @p0 androidx.core.os.e eVar) {
+sources/androidx/core/content/b.java:30 | ContentResolver | return a(contentResolver, uri, strArr, str, strArr2, str2, eVar != null ? (CancellationSignal) eVar.b() : null);
+sources/androidx/core/graphics/a0.java:157 | ContentResolver | ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor = context.getContentResolver().openFileDescriptor(cVarL.d(), "r", cancellationSignal);
+sources/androidx/core/graphics/c0.java:211 | ContentResolver | ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor = context.getContentResolver().openFileDescriptor(cVarL.d(), "r", cancellationSignal);
+sources/androidx/core/graphics/drawable/IconCompat.java:691 | ContentResolver | return context.getContentResolver().openInputStream(uriD);
+sources/androidx/core/graphics/e0.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/core/graphics/e0.java:71 | ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+sources/androidx/core/graphics/e0.java:76 | ContentResolver | ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor = contentResolver.openFileDescriptor(cVar.d(), "r", cancellationSignal);
+sources/androidx/core/graphics/f0.java:171 | ContentResolver | inputStreamOpenInputStream = context.getContentResolver().openInputStream(l(cVarArr, i10).d());
+sources/androidx/core/graphics/g0.java:145 | ContentResolver | ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", cancellationSignal);
+sources/androidx/core/provider/c.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/core/provider/c.java:54 | ContentResolver | static Uri e(ContentResolver contentResolver, Uri uri, String str, String str2) throws FileNotFoundException {
+sources/androidx/core/provider/c.java:55 | ContentResolver | return DocumentsContract.createDocument(contentResolver, uri, str, str2);
+sources/androidx/core/provider/c.java:64 | ContentResolver | static Uri g(@n0 ContentResolver contentResolver, @n0 Uri uri, @n0 String str) throws FileNotFoundException {
+sources/androidx/core/provider/c.java:65 | ContentResolver | return DocumentsContract.renameDocument(contentResolver, uri, str);
+sources/androidx/core/provider/c.java:81 | ContentResolver | static boolean b(ContentResolver contentResolver, Uri uri, Uri uri2) throws FileNotFoundException {
+sources/androidx/core/provider/c.java:82 | ContentResolver | return DocumentsContract.removeDocument(contentResolver, uri, uri2);
+sources/androidx/core/provider/c.java:115 | ContentResolver | public static Uri f(@n0 ContentResolver contentResolver, @n0 Uri uri, @n0 String str, @n0 String str2) throws FileNotFoundException {
+sources/androidx/core/provider/c.java:116 | ContentResolver | return b.e(contentResolver, uri, str, str2);
+sources/androidx/core/provider/c.java:137 | ContentResolver | public static boolean k(@n0 ContentResolver contentResolver, @n0 Uri uri, @n0 Uri uri2) throws FileNotFoundException {
+sources/androidx/core/provider/c.java:138 | ContentResolver | return C0090c.b(contentResolver, uri, uri2);
+sources/androidx/core/provider/c.java:142 | ContentResolver | public static Uri l(@n0 ContentResolver contentResolver, @n0 Uri uri, @n0 String str) throws FileNotFoundException {
+sources/androidx/core/provider/c.java:143 | ContentResolver | return b.g(contentResolver, uri, str);
+sources/androidx/core/provider/e.java:52 | ContentResolver | this.f13323a = context.getContentResolver().acquireUnstableContentProviderClient(uri);
+sources/androidx/core/provider/e.java:85 | ContentResolver | this.f13324a = context.getContentResolver().acquireUnstableContentProviderClient(uri);
+sources/androidx/databinding/library/baseAdapters/R.java:1742 | theme.{0,64}local | public static final int[] AppCompatTextView = {android.R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, ...
+sources/androidx/databinding/library/baseAdapters/R.java:1769 | theme.{0,64}local | public static final int[] TextAppearance = {android.R.attr.textSize, android.R.attr.typeface, android.R.attr.textStyle, android.R.attr.textColor, android.R.attr.textColorHint, android.R.attr.textColorLink, android.R.attr.shadowColor, and...
+sources/androidx/datastore/core/SingleProcessDataStore$handleUpdate$1.java:3 | import.{0,64}theme | import com.android.thememanager.util.r;
+sources/androidx/datastore/preferences/protobuf/n.java:3 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.constants.ThemeResourceConstants;
+sources/androidx/documentfile/provider/b.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/documentfile/provider/b.java:62 | ContentResolver | cursorQuery = context.getContentResolver().query(uri, new String[]{"document_id"}, null, null, null);
+sources/androidx/documentfile/provider/b.java:121 | ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+sources/androidx/documentfile/provider/b.java:124 | ContentResolver | cursorQuery = contentResolver.query(uri, new String[]{str}, null, null, null);
+sources/androidx/documentfile/provider/b.java:136 | ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+sources/androidx/documentfile/provider/b.java:139 | ContentResolver | cursorQuery = contentResolver.query(uri, new String[]{str}, null, null, null);
+sources/androidx/documentfile/provider/d.java:48 | ContentResolver | return DocumentsContract.deleteDocument(this.f14995c.getContentResolver(), this.f14996d);
+sources/androidx/documentfile/provider/e.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/documentfile/provider/e.java:43 | ContentResolver | return DocumentsContract.createDocument(context.getContentResolver(), uri, str, str2);
+sources/androidx/documentfile/provider/e.java:82 | ContentResolver | return DocumentsContract.deleteDocument(this.f14997c.getContentResolver(), this.f14998d);
+sources/androidx/documentfile/provider/e.java:137 | ContentResolver | ContentResolver contentResolver = this.f14997c.getContentResolver();
+sources/androidx/documentfile/provider/e.java:144 | ContentResolver | cursorQuery = contentResolver.query(uriBuildChildDocumentsUriUsingTree, new String[]{"document_id"}, null, null, null);
+sources/androidx/documentfile/provider/e.java:167 | ContentResolver | Uri uriRenameDocument = DocumentsContract.renameDocument(this.f14997c.getContentResolver(), this.f14998d, str);
+sources/androidx/emoji2/text/m.java:67 | ContentResolver | context.getContentResolver().registerContentObserver(uri, false, contentObserver);
+sources/androidx/emoji2/text/m.java:71 | ContentResolver | context.getContentResolver().unregisterContentObserver(contentObserver);
+sources/androidx/loader/content/b.java:117 | ContentResolver | Cursor cursorB = androidx.core.content.b.b(i().getContentResolver(), this.f16213s, this.f16214t, this.f16215u, this.f16216v, this.f16217w, this.f16219y);
+sources/androidx/localbroadcastmanager/content/a.java:199 | ContentResolver | String strResolveTypeIfNeeded = intent.resolveTypeIfNeeded(this.f16235a.getContentResolver());
+sources/androidx/media/p.java:4 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/media/p.java:34 | ContentResolver | ContentResolver f16469b;
+sources/androidx/media/p.java:86 | ContentResolver | this.f16469b = context.getContentResolver();
+sources/androidx/media3/common/util/l.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.device.ThemeDeviceCustom;
+sources/androidx/media3/datasource/ContentDataSource.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/media3/datasource/ContentDataSource.java:18 | ContentResolver | private final ContentResolver f18573f;
+sources/androidx/media3/datasource/ContentDataSource.java:51 | ContentResolver | this.f18573f = context.getContentResolver();
+sources/androidx/media3/exoplayer/audio/e.java:4 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/media3/exoplayer/audio/e.java:221 | ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+sources/androidx/media3/exoplayer/audio/e.java:222 | ContentResolver | boolean z10 = Settings.Global.getInt(contentResolver, f19589i, 0) == 1;
+sources/androidx/media3/exoplayer/audio/e.java:223 | ContentResolver | if ((z10 || b()) && Settings.Global.getInt(contentResolver, f19588h, 0) == 1) {
+sources/androidx/media3/exoplayer/audio/i.java:4 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/media3/exoplayer/audio/i.java:92 | ContentResolver | private final ContentResolver f19610a;
+sources/androidx/media3/exoplayer/audio/i.java:97 | ContentResolver | public d(Handler handler, ContentResolver contentResolver, Uri uri) {
+sources/androidx/media3/exoplayer/audio/i.java:99 | ContentResolver | this.f19610a = contentResolver;
+sources/androidx/media3/exoplayer/audio/i.java:217 | ContentResolver | this.f19604f = uriL != null ? new d(handlerJ, applicationContext.getContentResolver(), uriL) : null;
+sources/androidx/media3/exoplayer/dash/n.java:3 | import.{0,64}theme | import com.android.thememanager.R;
+sources/androidx/media3/exoplayer/w3.java:596 | ContentResolver | AssetFileDescriptor assetFileDescriptorOpenAssetFileDescriptor = context.getContentResolver().openAssetFileDescriptor(uri, "r");
+sources/androidx/media3/exoplayer/x4.java:3 | import.{0,64}theme | import com.android.thememanager.R;
+sources/androidx/media3/extractor/text/webvtt/e.java:23 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.device.ThemeDeviceCustom;
+sources/androidx/media3/ui/t0.java:3 | import.{0,64}theme | import com.android.thememanager.R;
+sources/androidx/preference/PreferenceFragment.java:15 | import.{0,64}theme | import android.view.ContextThemeWrapper;
+sources/androidx/print/a.java:462 | ContentResolver | InputStream inputStreamOpenInputStream = context.getContentResolver().openInputStream(uri);
+sources/androidx/room/AutoClosingRoomOpenHelper.java:3 | ContentResolver | import android.content.ContentResolver;
+sources/androidx/room/AutoClosingRoomOpenHelper.java:978 | ContentResolver | public void setNotificationUri(ContentResolver contentResolver, Uri uri) {
+sources/androidx/room/AutoClosingRoomOpenHelper.java:979 | ContentResolver | this.f28847a.setNotificationUri(contentResolver, uri);
+sources/androidx/room/AutoClosingRoomOpenHelper.java:984 | ContentResolver | public void setNotificationUris(@he.k ContentResolver cr, @he.k List<? extends Uri> uris) {
+sources/androidx/work/impl/foreground/SystemForegroundService.java:15 | import.{0,64}theme | import com.android.thememanager.basemodule.analysis.f;
+sources/b3/a.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.base.BaseApplication;
+sources/b3/a.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.router.app.ActivityTrimService;
+sources/b4/h.java:4 | import.{0,64}theme | import com.android.thememanager.activity.detail.theme.c0;
+sources/b4/h.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.model.v9.CommonResponse;
+sources/b4/h.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/b4/h.java:7 | import.{0,64}theme | import com.android.thememanager.basemodule.router.pay.ProductState;
+sources/b4/h.java:8 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.k1;
+sources/b4/h.java:9 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.l0;
+sources/b4/h.java:10 | import.{0,64}theme | import com.android.thememanager.pay.bean.PayMethodsResult;
+sources/b4/h.java:11 | import.{0,64}theme | import com.android.thememanager.pay.iap.IapRequestParams;
+sources/b4/h.java:14 | import.{0,64}theme | import com.thememanager.network.RequestUrl;
+sources/b4/h.java:15 | import.{0,64}theme | import com.thememanager.network.exception.HttpStatusException;
+sources/b9/b.java:5 | import.{0,64}theme | import com.android.thememanager.R;
+sources/b9/b.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.i2;
+sources/b9/b.java:7 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.r2;
+sources/b9/e.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.p;
+sources/ba/b.java:3650 | theme.{0,64}local | public static final int[] D1 = {R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, com.android.thememanage...
+sources/ba/b.java:3686 | theme.{0,64}local | public static final int[] f32610j8 = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fon...
+sources/c3/a.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/c3/b.java:3 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+sources/c3/b.java:4 | import.{0,64}theme | import com.android.thememanager.basemodule.model.ResourceContext;
+sources/c3/c.java:3 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+sources/c3/c.java:4 | import.{0,64}theme | import com.android.thememanager.basemodule.model.ResourceContext;
+sources/c3/d.java:4 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+sources/c3/d.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.model.ResourceContext;
+sources/c3/d.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.ResourceHelper;
+sources/c3/d.java:7 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/c3/e.java:3 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+sources/c3/e.java:4 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/c3/f.java:7 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+sources/c3/f.java:8 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.ResourceHelper;
+sources/c3/f.java:9 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.PathEntry;
+sources/c3/f.java:10 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.RelatedResource;
+sources/c3/f.java:11 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/c3/f.java:12 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.j0;
+sources/c3/g.java:3 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+sources/c3/g.java:4 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/c3/h.java:5 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+sources/c3/h.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.ResourceHelper;
+sources/c3/h.java:7 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.constants.ThemeResourceConstants;
+sources/c3/h.java:8 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.RelatedResource;
+sources/c3/h.java:9 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/c3/h.java:10 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.d1;
+sources/c3/h.java:11 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.device.ThemeDeviceCustom;
+sources/c3/h.java:12 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.z1;
+sources/ca/c.java:3 | import.{0,64}theme | import com.android.thememanager.maml.d;
+sources/cc/b.java:3 | import.{0,64}theme | import com.android.thememanager.R;
+sources/com/adobe/xmp/impl/s.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.wallpaper.c0;
+sources/com/airbnb/lottie/utils/h.java:189 | ContentResolver | return Settings.Global.getFloat(context.getContentResolver(), "animator_duration_scale", 1.0f);
+sources/com/airbnb/lottie/x0.java:3765 | theme.{0,64}local | public static final int[] D1 = {R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, com.android.thememanage...
+sources/com/airbnb/lottie/x0.java:3824 | theme.{0,64}local | public static final int[] I8 = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fontFamil...
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$ad.java:6 | import.{0,64}theme | import com.android.thememanager.ad.AdServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$ad.java:7 | import.{0,64}theme | import com.android.thememanager.basemodule.analysis.f;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:6 | import.{0,64}theme | import com.android.thememanager.NavigationServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:7 | import.{0,64}theme | import com.android.thememanager.ResourceServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:8 | import.{0,64}theme | import com.android.thememanager.ThemeAppServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:9 | import.{0,64}theme | import com.android.thememanager.international.hotstart.LaunchSourceAndKeyListenServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:10 | import.{0,64}theme | import com.android.thememanager.trim.ActivityTrimServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:11 | import.{0,64}theme | import com.android.thememanager.wallpaper.subscription.AlbumDetailActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:12 | import.{0,64}theme | import com.android.thememanager.wallpaper.subscription.AlbumListActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$app.java:13 | import.{0,64}theme | import com.android.thememanager.wallpaper.subscription.WallpaperPreviewActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$designer.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.router.mine.designer.b;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$designer.java:7 | import.{0,64}theme | import com.android.thememanager.mine.designer.FollowDesignerServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$designer.java:8 | import.{0,64}theme | import com.android.thememanager.mine.designer.followed.MyFollowActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$designer.java:9 | import.{0,64}theme | import com.android.thememanager.mine.designer.home.DesignerActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$mine.java:6 | import.{0,64}theme | import com.android.thememanager.mine.controller.MineCommonServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$mine.java:7 | import.{0,64}theme | import com.android.thememanager.mine.download.DownloadManagerActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$mine.java:8 | import.{0,64}theme, theme.{0,64}local | import com.android.thememanager.mine.local.customize.ComponentActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$mine.java:9 | import.{0,64}theme, local.{0,64}theme, theme.{0,64}local | import com.android.thememanager.mine.local.settings.ThemePreferenceActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$mine.java:10 | import.{0,64}theme | import com.android.thememanager.mine.superwallpaper.ui.SuperWallpaperListActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$mine.java:11 | import.{0,64}theme | import com.android.thememanager.mine.wallpaper.MySubscriptionActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$pay.java:7 | import.{0,64}theme | import com.android.thememanager.pay.activity.PaymentIapActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$pay.java:8 | import.{0,64}theme | import com.android.thememanager.pay.activity.PaymentMiniActivity;
+sources/com/alibaba/android/arouter/routes/ARouter$$Group$$pay.java:9 | import.{0,64}theme | import com.android.thememanager.pay.service.PayServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$ad.java:6 | import.{0,64}theme | import com.android.thememanager.ad.AdServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$ad.java:7 | import.{0,64}theme | import com.android.thememanager.basemodule.analysis.f;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$app.java:6 | import.{0,64}theme | import com.android.thememanager.NavigationServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$app.java:7 | import.{0,64}theme | import com.android.thememanager.ResourceServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$app.java:8 | import.{0,64}theme | import com.android.thememanager.ThemeAppServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$app.java:9 | import.{0,64}theme | import com.android.thememanager.international.hotstart.LaunchSourceAndKeyListenServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$app.java:10 | import.{0,64}theme | import com.android.thememanager.trim.ActivityTrimServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$mine.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.router.mine.designer.b;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$mine.java:7 | import.{0,64}theme | import com.android.thememanager.mine.controller.MineCommonServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$mine.java:8 | import.{0,64}theme | import com.android.thememanager.mine.designer.FollowDesignerServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Providers$$pay.java:7 | import.{0,64}theme | import com.android.thememanager.pay.service.PayServiceImpl;
+sources/com/alibaba/android/arouter/routes/ARouter$$Root$$ad.java:5 | import.{0,64}theme | import com.android.thememanager.basemodule.analysis.f;
+sources/com/android/thememanager/CotaSolutionOperatorReceiver.java:9 | import.{0,64}theme | import com.android.thememanager.basemodule.model.ThemeFilePath;
+sources/com/android/thememanager/NavigationServiceImpl.java:12 | import.{0,64}theme | import com.android.thememanager.activity.ThemeTabActivity;
+sources/com/android/thememanager/NavigationServiceImpl.java:13 | import.{0,64}theme | import com.android.thememanager.basemodule.model.DataGroup;
+sources/com/android/thememanager/NavigationServiceImpl.java:14 | import.{0,64}theme | import com.android.thememanager.basemodule.model.Page;
+sources/com/android/thememanager/NavigationServiceImpl.java:15 | import.{0,64}theme | import com.android.thememanager.basemodule.model.PageGroup;
+sources/com/android/thememanager/NavigationServiceImpl.java:16 | import.{0,64}theme | import com.android.thememanager.basemodule.model.VideoInfo;
+sources/com/android/thememanager/NavigationServiceImpl.java:17 | import.{0,64}theme | import com.android.thememanager.basemodule.model.v9.TrackInfo;
+sources/com/android/thememanager/NavigationServiceImpl.java:18 | import.{0,64}theme | import com.android.thememanager.basemodule.model.v9.UIElement;
+sources/com/android/thememanager/NavigationServiceImpl.java:19 | import.{0,64}theme | import com.android.thememanager.basemodule.model.v9.UILink;
+sources/com/android/thememanager/NavigationServiceImpl.java:20 | import.{0,64}theme | import com.android.thememanager.basemodule.model.v9.UIPage;
+sources/com/android/thememanager/NavigationServiceImpl.java:21 | import.{0,64}theme | import com.android.thememanager.basemodule.model.v9.UIProduct;
+sources/com/android/thememanager/NavigationServiceImpl.java:22 | import.{0,64}theme | import com.android.thememanager.basemodule.model.v9.WallpaperEndlessListHandler;
+sources/com/android/thememanager/NavigationServiceImpl.java:23 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/com/android/thememanager/NavigationServiceImpl.java:24 | import.{0,64}theme | import com.android.thememanager.basemodule.router.app.NavigationService;
+sources/com/android/thememanager/NavigationServiceImpl.java:25 | import.{0,64}theme | import com.android.thememanager.theme.landing.OnlineLandingPageActivity;
+sources/com/android/thememanager/NavigationServiceImpl.java:26 | import.{0,64}theme | import com.android.thememanager.util.ThemeIntentFlattenUtils;
+sources/com/android/thememanager/NavigationServiceImpl.java:131 | ThemeResourceTabActivity | intent.putExtra(a3.c.f220z0, fragmentActivity instanceof ThemeResourceTabActivity ? 10 : 5);
+sources/com/android/thememanager/R.java:9973 | theme.{0,64}import, theme.{0,64}local | public static final int theme_local_import_btn_text_size = 0x7f071095;
+sources/com/android/thememanager/R.java:19002 | theme.{0,64}local | public static final int theme_settings_local = 0x7f0e03db;
+sources/com/android/thememanager/R.java:19173 | theme.{0,64}local | public static final int theme_update_local_resource_notifaction = 0x7f130041;
+sources/com/android/thememanager/R.java:20915 | local.{0,64}theme | public static final int present_local_themes = 0x7f15067d;
+sources/com/android/thememanager/R.java:20916 | local.{0,64}theme | public static final int present_local_themes_subtitle = 0x7f15067e;
+sources/com/android/thememanager/R.java:21456 | theme.{0,64}import | public static final int theme_import_from_sdcard = 0x7f15088c;
+sources/com/android/thememanager/R.java:23048 | theme.{0,64}local | public static final int ThemeDetailLocal = 0x7f1604f1;
+sources/com/android/thememanager/ResourceDownloadReceiver.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.download.ResourceDownloadService;
+sources/com/android/thememanager/ResourceServiceImpl.java:6 | import.{0,64}theme | import com.android.thememanager.activity.ThemeTabActivity;
+sources/com/android/thememanager/ResourceServiceImpl.java:7 | import.{0,64}theme | import com.android.thememanager.basemodule.model.ResourceContext;
+sources/com/android/thememanager/ResourceServiceImpl.java:8 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/com/android/thememanager/ResourceServiceImpl.java:9 | import.{0,64}theme | import com.android.thememanager.basemodule.ringtone.RingtoneMeta;
+sources/com/android/thememanager/ResourceServiceImpl.java:10 | import.{0,64}theme | import com.android.thememanager.basemodule.router.app.ResourceService;
+sources/com/android/thememanager/ResourceServiceImpl.java:11 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.d3;
+sources/com/android/thememanager/ResourceServiceImpl.java:12 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.r2;
+sources/com/android/thememanager/ResourceServiceImpl.java:13 | import.{0,64}theme | import com.android.thememanager.util.k0;
+sources/com/android/thememanager/ThemeAppServiceImpl.java:8 | import.{0,64}theme | import com.android.thememanager.activity.ThemeTabActivity;
+sources/com/android/thememanager/ThemeAppServiceImpl.java:9 | import.{0,64}theme | import com.android.thememanager.basemodule.resource.model.Resource;
+sources/com/android/thememanager/ThemeAppServiceImpl.java:10 | import.{0,64}theme | import com.android.thememanager.basemodule.router.app.ThemeAppService;
+sources/com/android/thememanager/ThemeAppServiceImpl.java:11 | import.{0,64}theme | import com.android.thememanager.search.ThemeSearchActivity;
+sources/com/android/thememanager/ThemeAppServiceImpl.java:12 | import.{0,64}theme | import com.android.thememanager.service.ThemeSchedulerService;
+sources/com/android/thememanager/ThemeAppServiceImpl.java:13 | import.{0,64}theme | import com.android.thememanager.util.y;
+sources/com/android/thememanager/ThemeAppServiceImpl.java:68 | ThemeResourceTabActivity | return ThemeResourceTabActivity.class;
+sources/com/android/thememanager/ThemeApplication.java:19 | ThemeDetailActivity, import.{0,64}theme | import com.android.thememanager.activity.ThemeDetailActivity;
+sources/com/android/thememanager/ThemeApplication.java:20 | import.{0,64}theme | import com.android.thememanager.activity.ThemeTabActivity;
+sources/com/android/thememanager/ThemeApplication.java:21 | import.{0,64}theme | import com.android.thememanager.activity.WallpaperDetailActivity;
+sources/com/android/thememanager/ThemeApplication.java:22 | ThemeDetailActivity, import.{0,64}theme | import com.android.thememanager.activity.detail.theme.OnlineThemeDetailActivity;
+sources/com/android/thememanager/ThemeApplication.java:23 | import.{0,64}theme | import com.android.thememanager.basemodule.base.BaseApplication;
+sources/com/android/thememanager/ThemeApplication.java:24 | import.{0,64}theme | import com.android.thememanager.basemodule.download.ResourceDownloadService;
+sources/com/android/thememanager/ThemeApplication.java:25 | import.{0,64}theme | import com.android.thememanager.basemodule.router.app.ActivityTrimService;
+sources/com/android/thememanager/ThemeApplication.java:26 | import.{0,64}theme | import com.android.thememanager.basemodule.router.app.LaunchSourceAndKeyListenService;
+sources/com/android/thememanager/ThemeApplication.java:27 | import.{0,64}theme | import com.android.thememanager.basemodule.upgrade.VersionUpgrade;
+sources/com/android/thememanager/ThemeApplication.java:28 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.a0;
+sources/com/android/thememanager/ThemeApplication.java:29 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.a1;
+sources/com/android/thememanager/ThemeApplication.java:30 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.d1;
+sources/com/android/thememanager/ThemeApplication.java:31 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.d3;
+sources/com/android/thememanager/ThemeApplication.java:32 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.device.ThemeDeviceCustom;
+sources/com/android/thememanager/ThemeApplication.java:33 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.j0;
+sources/com/android/thememanager/ThemeApplication.java:34 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.k0;
+sources/com/android/thememanager/ThemeApplication.java:35 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.r2;
+sources/com/android/thememanager/ThemeApplication.java:36 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.z1;
+sources/com/android/thememanager/ThemeApplication.java:37 | import.{0,64}theme | import com.android.thememanager.mine.settings.wallpaper.settingsearch.SettingsSearchRouterActivity;
+sources/com/android/thememanager/ThemeApplication.java:38 | import.{0,64}theme | import com.android.thememanager.service.ThemeSchedulerService;
+sources/com/android/thememanager/ThemeApplication.java:39 | import.{0,64}theme | import com.android.thememanager.settings.WallpaperSettingsPickerActivity;
+sources/com/android/thememanager/ThemeApplication.java:40 | import.{0,64}theme | import com.android.thememanager.util.f1;
+sources/com/android/thememanager/ThemeApplication.java:41 | import.{0,64}theme | import com.android.thememanager.util.y;
+sources/com/android/thememanager/ThemeApplication.java:45 | import.{0,64}theme | import com.thememanager.network.NetworkHelper;
+sources/com/android/thememanager/ThemeApplication.java:197 | ThemeDetailActivity | com.android.thememanager.basemodule.controller.p.f40298b = OnlineThemeDetailActivity.class.getName();
+sources/com/android/thememanager/ThemeApplication.java:199 | ThemeDetailActivity | com.android.thememanager.basemodule.controller.p.f40300d = ThemeDetailActivity.class.getName();
+sources/com/android/thememanager/ThemeApplication.java:280 | ContentResolver | getContentResolver().registerContentObserver(Settings.Secure.getUriFor("upload_log_pref"), false, new d(new Handler()));
+sources/com/android/thememanager/ThemeBugreportDumpReceiver.java:6 | import.{0,64}theme | import com.android.thememanager.basemodule.utils.c2;
+sources/com/android/thememanager/ThemeResourceTabActivity.java:18 | import.{0,64}theme | import com.android.thememanager.basemodule.model.ResourceContext;
+sources/com/android/thememanager/ThemeResourceTabActivity.java:19 | import.{0,64}theme | import com.android.thememanager.basemodule.router.app.LaunchSourceAndKeyListenService;
+sources/com/android/thememanager/ThemeResourceTabActivity.java:20 | import.{0,64}theme | import com.android.thememanager.basemodule.ui.AppCompatBaseActivity;
+sources/com/android/thememanager/ThemeResourceTabActivity.java:21 | import.{0,64}theme | import com.android.thememanager.basemodule.ui.BaseFragment;
+sources/com/android/thememanager/ThemeResourceTabActivity.java:22 | import.{0,64}theme | import com.android.thememanager.basemodule.upgrade.VersionUpgrade;
