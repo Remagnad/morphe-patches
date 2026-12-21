@@ -189,6 +189,7 @@ jobs:
             echo
             cat work/jadx-status/3.0.2.34.txt
           } > "$REPORT_DIR/jadx-status.md"
+          cp work/jadx-logs/*.log "$REPORT_DIR/"
 
       - name: Compare both versions
         run: |
@@ -209,7 +210,6 @@ jobs:
           fi
 
       - name: Archive reports in pastel-de-flango
-        if: always()
         env:
           REPORT_DIR: themes-analysis/reports/run-${{ github.run_id }}
         run: |
@@ -228,13 +228,10 @@ jobs:
           fi
 
       - name: Upload report bundle
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: themes-apk-comparison-${{ github.run_id }}
-          path: |
-            themes-analysis/reports/run-${{ github.run_id }}/
-            work/jadx-logs/
+          path: themes-analysis/reports/run-${{ github.run_id }}/
           if-no-files-found: warn
           retention-days: 30
  || true)"
