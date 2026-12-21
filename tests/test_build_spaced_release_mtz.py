@@ -72,9 +72,9 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
             node.attrib["name"]: (node.text or "").strip()
             for node in root.findall("string")
         }
-        self.assertEqual(layouts, expected_layouts(".18W"))
+        self.assertEqual(layouts, expected_layouts(".175W"))
         self.assertEqual(source.count(b".2W"), 12)
-        self.assertEqual(output.count(b".18W"), 12)
+        self.assertEqual(output.count(b".175W"), 12)
 
     def test_rejects_an_unrecognized_source_weight(self):
         with self.assertRaises(ValueError):
