@@ -96,7 +96,7 @@ jobs:
             exit 1
           fi
 
-          SOURCE_COUNT="$(find "$OUT/sources" -type f \\( -name '*.java' -o -name '*.kt' -o -name '*.smali' \\) | wc -l)"
+          SOURCE_COUNT="$(find "$OUT/sources" -type f | grep -Ec '\.(java|kt|smali))"
           if [ "$SOURCE_COUNT" -eq 0 ]; then
             echo "JADX produced no Java/Kotlin/Smali source files." >&2
             exit 1
@@ -145,6 +145,236 @@ jobs:
           fi
 
           SOURCE_COUNT="$(find "$OUT/sources" -type f \\( -name '*.java' -o -name '*.kt' -o -name '*.smali' \\) | wc -l)"
+          if [ "$SOURCE_COUNT" -eq 0 ]; then
+            echo "JADX produced no Java/Kotlin/Smali source files." >&2
+            exit 1
+          fi
+
+          {
+            echo "Version: 3.0.2.34"
+            echo "JADX exit code: $STATUS"
+            echo "Decoded manifest: yes"
+            echo "Source files: $SOURCE_COUNT"
+            if [ "$STATUS" -eq 3 ]; then
+              echo "Note: JADX wrote output but reported recoverable class decompilation errors; inspect the attached log."
+            else
+              echo "Note: JADX completed without reported decompilation errors."
+            fi
+          } > work/jadx-status/3.0.2.34.txt
+
+      - name: Index Themes 3.0.2.23
+        run: |
+          python tools/analyze_themes_apk.py \
+            --apk work/themes-3.0.2.23.apk \
+            --jadx-dir work/jadx-3.0.2.23 \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.23"
+
+      - name: Index Themes 3.0.2.34
+        run: |
+          python tools/analyze_themes_apk.py \
+            --apk work/themes-3.0.2.34.apk \
+            --jadx-dir work/jadx-3.0.2.34 \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.34"
+
+      - name: Record JADX diagnostics
+        run: |
+          REPORT_DIR="themes-analysis/reports/run-$GITHUB_RUN_ID"
+          mkdir -p "$REPORT_DIR"
+          {
+            echo "# JADX diagnostics"
+            echo
+            cat work/jadx-status/3.0.2.23.txt
+            echo
+            cat work/jadx-status/3.0.2.34.txt
+          } > "$REPORT_DIR/jadx-status.md"
+
+      - name: Compare both versions
+        run: |
+          python tools/compare_themes_apk_reports.py \
+            --older "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.23" \
+            --newer "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.34" \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/comparison.md"
+
+      - name: Add comparison to Actions summary
+        if: always()
+        run: |
+          REPORT_DIR="themes-analysis/reports/run-$GITHUB_RUN_ID"
+          if [ -f "$REPORT_DIR/jadx-status.md" ]; then
+            cat "$REPORT_DIR/jadx-status.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f "$REPORT_DIR/comparison.md" ]; then
+            cat "$REPORT_DIR/comparison.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Archive reports in pastel-de-flango
+        if: always()
+        env:
+          REPORT_DIR: themes-analysis/reports/run-${{ github.run_id }}
+        run: |
+          if [ ! -d "$REPORT_DIR" ]; then
+            echo "No completed reports to archive."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$REPORT_DIR"
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "Archive Xiaomi Themes APK comparison $GITHUB_RUN_ID"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+      - name: Upload report bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: themes-apk-comparison-${{ github.run_id }}
+          path: |
+            themes-analysis/reports/run-${{ github.run_id }}/
+            work/jadx-logs/
+          if-no-files-found: warn
+          retention-days: 30
+ || true)"
+          if [ "$SOURCE_COUNT" -eq 0 ]; then
+            echo "JADX produced no Java/Kotlin/Smali source files." >&2
+            exit 1
+          fi
+
+          {
+            echo "Version: 3.0.2.23"
+            echo "JADX exit code: $STATUS"
+            echo "Decoded manifest: yes"
+            echo "Source files: $SOURCE_COUNT"
+            if [ "$STATUS" -eq 3 ]; then
+              echo "Note: JADX wrote output but reported recoverable class decompilation errors; inspect the attached log."
+            else
+              echo "Note: JADX completed without reported decompilation errors."
+            fi
+          } > work/jadx-status/3.0.2.23.txt
+
+      - name: Decompile Themes 3.0.2.34
+        run: |
+          OUT="work/jadx-3.0.2.34"
+          LOG="work/jadx-logs/3.0.2.34.log"
+          mkdir -p "$OUT"
+
+          set +e
+          "$JADX" --threads-count 2 --log-level ERROR \
+            --output-dir "$OUT" \
+            work/themes-3.0.2.34.apk > "$LOG" 2>&1
+          STATUS=$?
+          set -e
+
+          echo "JADX exit code: $STATUS"
+          tail -n 15 "$LOG" || true
+
+          if [ "$STATUS" -ne 0 ] && [ "$STATUS" -ne 3 ]; then
+            echo "JADX could not load or process the APK (exit $STATUS)." >&2
+            exit "$STATUS"
+          fi
+
+          MANIFEST="$OUT/resources/AndroidManifest.xml"
+          if [ ! -s "$MANIFEST" ] && [ -s "$OUT/AndroidManifest.xml" ]; then
+            MANIFEST="$OUT/AndroidManifest.xml"
+          fi
+          if [ ! -s "$MANIFEST" ] || [ ! -d "$OUT/sources" ]; then
+            echo "JADX did not produce the decoded manifest and source directory." >&2
+            exit 1
+          fi
+
+          SOURCE_COUNT="$(find "$OUT/sources" -type f | grep -Ec '\.(java|kt|smali))"
+          if [ "$SOURCE_COUNT" -eq 0 ]; then
+            echo "JADX produced no Java/Kotlin/Smali source files." >&2
+            exit 1
+          fi
+
+          {
+            echo "Version: 3.0.2.34"
+            echo "JADX exit code: $STATUS"
+            echo "Decoded manifest: yes"
+            echo "Source files: $SOURCE_COUNT"
+            if [ "$STATUS" -eq 3 ]; then
+              echo "Note: JADX wrote output but reported recoverable class decompilation errors; inspect the attached log."
+            else
+              echo "Note: JADX completed without reported decompilation errors."
+            fi
+          } > work/jadx-status/3.0.2.34.txt
+
+      - name: Index Themes 3.0.2.23
+        run: |
+          python tools/analyze_themes_apk.py \
+            --apk work/themes-3.0.2.23.apk \
+            --jadx-dir work/jadx-3.0.2.23 \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.23"
+
+      - name: Index Themes 3.0.2.34
+        run: |
+          python tools/analyze_themes_apk.py \
+            --apk work/themes-3.0.2.34.apk \
+            --jadx-dir work/jadx-3.0.2.34 \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.34"
+
+      - name: Record JADX diagnostics
+        run: |
+          REPORT_DIR="themes-analysis/reports/run-$GITHUB_RUN_ID"
+          mkdir -p "$REPORT_DIR"
+          {
+            echo "# JADX diagnostics"
+            echo
+            cat work/jadx-status/3.0.2.23.txt
+            echo
+            cat work/jadx-status/3.0.2.34.txt
+          } > "$REPORT_DIR/jadx-status.md"
+
+      - name: Compare both versions
+        run: |
+          python tools/compare_themes_apk_reports.py \
+            --older "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.23" \
+            --newer "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.34" \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/comparison.md"
+
+      - name: Add comparison to Actions summary
+        if: always()
+        run: |
+          REPORT_DIR="themes-analysis/reports/run-$GITHUB_RUN_ID"
+          if [ -f "$REPORT_DIR/jadx-status.md" ]; then
+            cat "$REPORT_DIR/jadx-status.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f "$REPORT_DIR/comparison.md" ]; then
+            cat "$REPORT_DIR/comparison.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Archive reports in pastel-de-flango
+        if: always()
+        env:
+          REPORT_DIR: themes-analysis/reports/run-${{ github.run_id }}
+        run: |
+          if [ ! -d "$REPORT_DIR" ]; then
+            echo "No completed reports to archive."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$REPORT_DIR"
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "Archive Xiaomi Themes APK comparison $GITHUB_RUN_ID"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+      - name: Upload report bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: themes-apk-comparison-${{ github.run_id }}
+          path: |
+            themes-analysis/reports/run-${{ github.run_id }}/
+            work/jadx-logs/
+          if-no-files-found: warn
+          retention-days: 30
+ || true)"
           if [ "$SOURCE_COUNT" -eq 0 ]; then
             echo "JADX produced no Java/Kotlin/Smali source files." >&2
             exit 1
