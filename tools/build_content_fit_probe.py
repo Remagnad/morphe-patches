@@ -10,6 +10,8 @@ import zipfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from PIL import Image
+
 try:
     from .build_mtz import (
         BACKGROUND_ENTRY,
@@ -224,5 +226,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    from PIL import Image
     main()
