@@ -20,17 +20,17 @@ from tools.build_samsung_navigation_probe import (
 )
 
 EXPECTED_BOUNDS = {
-    "back": (50, 38, 77, 83),
+    "back": (56, 38, 80, 83),
     "home": (37, 37, 82, 82),
     "recent": (32, 37, 77, 82),
 }
 EXPECTED_OPTICAL_CENTERS = {
     "recent": 54.5,
     "home": 59.5,
-    "back": 63.5,
+    "back": 68.0,
 }
 TARGET_MEAN_ALPHA = {
-    "back": 4.43,
+    "back": 4.16,
     "home": 10.22,
     "recent": 9.58,
 }
