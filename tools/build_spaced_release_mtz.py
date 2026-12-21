@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 RELEASE_SHA256 = "cbbbc77de3b2fb62c4ddd2a3c8fec4feb578db36e4319469c93de2a941a9633c"
 SOURCE_VERSION = "1.0.29"
-TARGET_VERSION = "1.0.30"
+TARGET_VERSION = "1.0.31"
 COMPONENT_NAME = "com.android.systemui"
 THEME_VALUE_PATHS = ("theme_values.xml", "nightmode/theme_values.xml")
 
@@ -80,10 +80,10 @@ def patch_theme_values(data: bytes) -> bytes:
     if occurrences != 12:
         raise ValueError(f"Expected 12 .2W occurrences, found {occurrences}")
 
-    patched = data.replace(b".2W", b".18W")
-    if data.count(b".18W"):
-        raise ValueError("Source already contains .18W; refusing an ambiguous patch")
-    if read_layouts(patched) != expected_layouts(".18W"):
+    patched = data.replace(b".2W", b".175W")
+    if data.count(b".175W"):
+        raise ValueError("Source already contains .175W; refusing an ambiguous patch")
+    if read_layouts(patched) != expected_layouts(".175W"):
         raise ValueError("Patched navigation layout values did not validate")
     return patched
 
@@ -190,7 +190,7 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
     for path in THEME_VALUE_PATHS:
         if read_layouts(source_component[path]) != expected_layouts(".2W"):
             raise ValueError(f"Unexpected source layout in {path}")
-        if read_layouts(output_component[path]) != expected_layouts(".18W"):
+        if read_layouts(output_component[path]) != expected_layouts(".175W"):
             raise ValueError(f"Unexpected output layout in {path}")
 
     for path in EXPECTED_COMPONENT_ENTRIES - set(THEME_VALUE_PATHS):
@@ -212,7 +212,7 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
                 "source_sha256": hashlib.sha256(source_component[path]).hexdigest(),
                 "output_sha256": hashlib.sha256(output_component[path]).hexdigest(),
                 "source_weight": ".2W",
-                "output_weight": ".18W",
+                "output_weight": ".175W",
                 "layout_resource_count": len(read_layouts(output_component[path])),
             }
             for path in THEME_VALUE_PATHS
