@@ -116,32 +116,30 @@ def make_preview() -> bytes:
 
 def rewrite_description(source: bytes) -> bytes:
     """Bump the theme version while leaving the rest of its metadata intact."""
-    text = source.decode("utf-8")
-    old_version = "<version><![CDATA[1.0.20]]></version>"
-    if text.count(old_version) != 1:
-        raise ValueError("Expected exactly one 1.0.20 version field")
-    text = text.replace(old_version, f"<version><![CDATA[{VERSION}]]></version>")
+    root = ET.fromstring(source)
+    version = root.find("version")
+    if version is None or version.text != "1.0.20":
+        raise ValueError("Expected a 1.0.20 baseline theme")
+    version.text = VERSION
 
-    replacements = (
-        (
-            "One UI squircle; rounded three-pixel alpha padding before content fit.",
-            "One UI squircle with Samsung-style navigation buttons.",
-        ),
-        (
-            "Squircle One UI; folga alfa arredondada de três pixels antes do ajuste.",
-            "Squircle One UI com botões de navegação no estilo Samsung.",
-        ),
-        (
-            "One UI squircle with rounded three-pixel alpha-bound padding before per-icon fitting.",
-            "One UI squircle with Samsung-style Back, Home and Recents buttons.",
-        ),
-    )
-    for old, new in replacements:
-        if text.count(old) != 1:
-            raise ValueError(f"Unexpected baseline description text: {old}")
-        text = text.replace(old, new)
+    description = root.find("description")
+    if description is None:
+        raise ValueError("Missing main theme description")
+    description.text = "One UI squircle with Samsung-style navigation buttons."
 
-    return text.encode("utf-8")
+    descriptions = root.find("descriptions")
+    if descriptions is None:
+        raise ValueError("Missing localized theme descriptions")
+    localized = {
+        "en_US": "One UI squircle with Samsung-style Back, Home and Recents buttons.",
+        "pt_BR": "Squircle One UI com botões de navegação no estilo Samsung.",
+    }
+    for item in descriptions.findall("description"):
+        locale = item.attrib.get("locale")
+        if locale in localized:
+            item.text = localized[locale]
+
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
 def build_theme(output: Path, preview_output: Path | None = None) -> Path:
