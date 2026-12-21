@@ -12,13 +12,22 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image
 
-from tools.build_mtz import (
-    BACKGROUND_ENTRY,
-    BORDER_ENTRY,
-    MASK_ENTRY,
-    PATTERN_ENTRY,
-    build_mtz,
-)
+try:
+    from .build_mtz import (
+        BACKGROUND_ENTRY,
+        BORDER_ENTRY,
+        MASK_ENTRY,
+        PATTERN_ENTRY,
+        build_mtz,
+    )
+except ImportError:
+    from build_mtz import (
+        BACKGROUND_ENTRY,
+        BORDER_ENTRY,
+        MASK_ENTRY,
+        PATTERN_ENTRY,
+        build_mtz,
+    )
 
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
 ROOT_ENTRIES = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
