@@ -1,0 +1,12 @@
+META-INF/androidx.appcompat_appcompat-resources.version
+META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version
+META-INF/miuix.theme_theme.version
+resources.arsc
+res/color/action_bar_theme_tab_text_color.xml
+res/color/resource_detail_button_text_color.xml
+res/color/resource_detail_tag_text_color.xml
+res/color/resource_search_hotword_text_color.xml
+res/color/resource_secondary_tab.xml
+res/color/theme_choice_dialog_item_text_color_selector.xml
+res/color/theme_select_text_color.xml
+res/color/vector_tint_theme_color.xml

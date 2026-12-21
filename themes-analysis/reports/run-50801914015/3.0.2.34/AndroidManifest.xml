@@ -1,0 +1,1993 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.theme"
+    android:versionCode="3000234"
+    android:versionName="3.0.2.34-global"
+    android:compileSdkVersion="35"
+    android:compileSdkVersionCodename="15"
+    package="com.android.thememanager"
+    platformBuildVersionCode="35"
+    platformBuildVersionName="15">
+    <uses-sdk
+        android:minSdkVersion="27"
+        android:targetSdkVersion="35"/>
+    <queries>
+        <package android:name="com.miui.android.fashiongallery"/>
+        <package android:name="com.miui.fliphome"/>
+        <package android:name="com.xiaomi.mipicks"/>
+        <package android:name="com.xiaomi.discover"/>
+        <package android:name="com.facebook.katana"/>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+        <package android:name="com.xiaomi.aicr"/>
+    </queries>
+    <uses-permission android:name="android.permission.ACCESS_CACHE_FILESYSTEM"/>
+    <uses-permission android:name="android.permission.ACCESS_DOWNLOAD_MANAGER"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.AUTHENTICATE_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.BROADCAST_STICKY"/>
+    <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+    <uses-permission android:name="android.permission.MANAGE_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.REBOOT"/>
+    <uses-permission android:name="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS"/>
+    <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+    <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT"/>
+    <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS"/>
+    <uses-permission android:name="android.permission.USE_CREDENTIALS"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission
+        android:name="android.permission.WRITE_MEDIA_STORAGE"
+        android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.miui.permission.SHELL"/>
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+    <uses-permission android:name="com.miui.powercenter.permission.POWER_COMMAND"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="miui.permission.USE_INTERNAL_GENERAL_API"/>
+    <uses-permission android:name="com.android.launcher.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.mi.android.globallauncher.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.xiaomi.gallery.permission.CLOUD"/>
+    <uses-permission android:name="miui.permission.ALARM_RINGTONE_PICKER"/>
+    <uses-permission android:name="miui.permission.ACCESS_ALARM_PROVIDER"/>
+    <uses-permission android:name="com.android.thememanager.permission.get_wallpaper"/>
+    <uses-permission android:name="android.permission.AMBIENT_WALLPAPER"/>
+    <uses-permission android:name="android.permission.BIND_WALLPAPER"/>
+    <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL"/>
+    <uses-permission android:name="com.xiaomi.permission.CLOUD_MANAGER"/>
+    <uses-permission android:name="com.xiaomi.xmsf.permission.USE_XMSF_TRAFFIC"/>
+    <uses-permission android:name="com.anroid.settings.permission.PRIVACY_AUTHORIZATION_DIALOG"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <uses-feature android:name="android.software.live_wallpaper"/>
+    <uses-permission android:name="com.miui.systemAdSolution.adSwitch.PROVIDER"/>
+    <uses-permission android:name="com.zeus.gmc.sdk.mobileads.msa.odi.permission.ONDEVICE_INTELLIGENCE_PROVIDER"/>
+    <uses-permission android:name="android.permission.BODY_SENSORS"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.MANAGE_USERS"/>
+    <uses-permission
+        android:name="android.permission.ACCESS_MTP"
+        android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="miui.keyguard.editor.WRITE_EDITOR_FILE"/>
+    <uses-permission android:name="com.android.updater.permission.RECEIVE_BROADCAST"/>
+    <uses-permission android:name="com.miui.systemAdSolution.LOCAL_AD_PROVIDER"/>
+    <uses-permission
+        android:name="com.android.settings.permission.CLOUD_SETTINGS_PROVIDER"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <permission
+        android:name="com.android.thememanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="com.android.thememanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <protected-broadcast android:name="miui.keyguard.editor.action.LINKAGE_STYLE_APPLY_STATE_CHANGED"/>
+    <permission
+        android:name="miui.keyguard.editor.WRITE_EDITOR_FILE"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+    <uses-permission android:name="com.miui.weather2.permission.WRITE_DB"/>
+    <uses-permission android:name="com.mi.health.permission.DEFAULT_READ_DATA"/>
+    <uses-permission android:name="com.mi.health.permission.DEFAULT_WRITE_DATA"/>
+    <meta-data
+        android:name="miui.supportFlipFullScreen"
+        android:value="0"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <permission
+        android:name="com.miui.miwallpaper.permission.BROADCAST"
+        android:protectionLevel="signature"/>
+    <application
+        android:theme="@style/TmTheme.ResourceBrowser"
+        android:label="@string/app_name"
+        android:icon="@drawable/icon"
+        android:name="com.android.thememanager.ThemeApplication"
+        android:backupAgent="com.android.thememanager.util.ThemeBackupAgent"
+        android:allowBackup="true"
+        android:largeHeap="true"
+        android:supportsRtl="true"
+        android:extractNativeLibs="false"
+        android:resizeableActivity="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:preserveLegacyExternalStorage="true">
+        <property
+            android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED"
+            android:value="true"/>
+        <uses-library
+            android:name="com.miui.system"
+            android:required="false"/>
+        <meta-data
+            android:name="android.supports_size_changes"
+            android:value="true"/>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/notification_small_icon"/>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_icon_color"/>
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false"/>
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false"/>
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="false"/>
+        <meta-data
+            android:name="firebase_performance_collection_enabled"
+            android:value="false"/>
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false"/>
+        <meta-data
+            android:name="notch.config"
+            android:value="portrait"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/key_admob_appid"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+            android:value="true"/>
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false"/>
+        <meta-data
+            android:name="com.sensorsdata.analytics.android.DisableTrackDeviceId"
+            android:value="true"/>
+        <meta-data
+            android:name="com.xiaomi.mobileads.unity.APP_ID"
+            android:value="@string/key_unity_appid"/>
+        <meta-data
+            android:name="applovin.sdk.key"
+            android:value="@string/key_applovin_appid"/>
+        <meta-data
+            android:name="com.xiaomi.mobileads.columbus.APP_KEY"
+            android:value="@string/key_columbus_app_key"/>
+        <meta-data
+            android:name="com.xiaomi.mobileads.columbus.APP_SECRET"
+            android:value="@string/key_columbus_app_secret"/>
+        <meta-data
+            android:name="global_app_hide_enable"
+            android:value="true"/>
+        <meta-data
+            android:name="app_remove_icon_description_title"
+            android:resource="@string/app_description_title"/>
+        <meta-data
+            android:name="app_remove_icon_description_content"
+            android:resource="@string/app_description_content"/>
+        <meta-data
+            android:name="app_hide_enable"
+            android:value="true"/>
+        <meta-data
+            android:name="app_description_title"
+            android:resource="@string/app_description_title"/>
+        <meta-data
+            android:name="app_description_content"
+            android:resource="@string/app_description_content"/>
+        <meta-data
+            android:name="com.android.thememanager.SET_SYSTEM_WALLPAPER_WITH_FLAG"
+            android:value="true"/>
+        <meta-data
+            android:name="required_permissions"
+            android:value=";"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true"/>
+        <meta-data
+            android:name="theme_carousel_version"
+            android:value="1"/>
+        <meta-data
+            android:name="com.xiaomi.mobileads.pangle.APP_KEY"
+            android:value="8259063"/>
+        <meta-data
+            android:name="com_android_thememanager_support_screen_on"
+            android:value="false"/>
+        <meta-data
+            android:name="miui.supportFlipFullScreen"
+            android:value="0"/>
+        <meta-data
+            android:name="ignore_rro_relaunch"
+            android:value="true"/>
+        <meta-data
+            android:name="supportHomeEffect"
+            android:value="true"/>
+        <meta-data
+            android:name="theme_disable_custom_region"
+            android:value="mx_telcel,lm_cr"/>
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/gma_ad_services_config"/>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.tabs.ThemeTabListActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/tabs/"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/tabs/"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.ThemeResourceTabActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/mainpage"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/mainpage"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.app.default_searchable"
+                android:value=".search.ThemeSearchActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/ThemeTabList.Edit"
+            android:name="com.android.thememanager.theme.landing.OnlineLandingPageActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/ThemeTabList.Edit"
+            android:name="com.android.thememanager.v9.PurchasedOrFavoritedTabActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:name="com.android.thememanager.activity.ThemeGlobalSearchActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.app.searchable"
+                android:resource="@xml/searchable"/>
+        </activity>
+        <activity
+            android:theme="@style/SearchActivity"
+            android:name="com.android.thememanager.search.ThemeSearchActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustPan"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/search"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.app.default_searchable"
+                android:value=".search.ThemeSearchActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/ThemeDetail"
+            android:name="com.android.thememanager.activity.detail.theme.OnlineThemeDetailActivity"
+            android:screenOrientation="portrait"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/ThemeDetailLocal"
+            android:name="com.android.thememanager.activity.ThemeDetailActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/detail/"/>
+                <data
+                    android:scheme="http"
+                    android:host="m.zhuti.xiaomi.com"
+                    android:pathPrefix="/detail/"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/detail/"/>
+                <data
+                    android:scheme="theme"
+                    android:host="m.zhuti.xiaomi.com"
+                    android:pathPrefix="/detail/"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data
+                    android:scheme="ViewLocalResource"
+                    android:host="view.local.resource"
+                    android:pathPattern=".*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/redeem"/>
+                <data
+                    android:scheme="http"
+                    android:host="m.zhuti.xiaomi.com"
+                    android:pathPattern="/redeem"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPattern="/redeem"/>
+                <data
+                    android:scheme="theme"
+                    android:host="m.zhuti.xiaomi.com"
+                    android:pathPattern="/redeem"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Wallpaper"
+            android:name="com.android.thememanager.wallpaper.VideoDetailActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.intent.action.START_VIDEO_DETAIL"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.ThemeManager.EffectDialog"
+            android:name="com.android.thememanager.wallpaper.WallpaperRecommendActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.intent.action.WALLPAPER_RECOMMEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Wallpaper"
+            android:name="com.android.thememanager.activity.WallpaperDetailActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="layoutDirection|screenSize|uiMode|orientation|keyboard"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.intent.action.START_WALLPAPER_DETAIL"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+                <data android:mimeType="video/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/wallpaper/"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/wallpaper"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.v9.WallpaperSubjectActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/wallpaperSubject"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/wallpaperSubject"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Settings"
+            android:label="@string/ringtone_preset"
+            android:name="com.android.thememanager.ringtone.presetActivity.PresetRingtoneSettingsActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/ThemeTabList.Edit"
+            android:label="@string/app_name"
+            android:name="com.android.thememanager.activity.ThemeTabActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.intent.action.PICK_GADGET"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="miui.intent.action.RINGTONE_PICKER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.RINGTONE_PICKER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/list"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/list"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/settingsringtone"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/page"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/page"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/uipages/"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/uipages/"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/uipages/subjects/"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/uipages/subjects/"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.app.default_searchable"
+                android:value=".search.ThemeSearchActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/Theme.Light.NoTitle.BackgroundWhite"
+            android:name="com.android.thememanager.activity.ThemeGateActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/transfer"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/TmTheme.Preference"
+            android:name="com.android.thememanager.mine.others.ThirdPartyPickersActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/Preference.Theme"
+            android:name="com.miui.maml.MamlConfigSettings"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:name="com.miui.maml.ThirdAppPicker"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:name="com.android.thememanager.activity.ApplyThemeForScreenshot"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="com.android.thememanager.support3.0"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:name="com.android.thememanager.ApplyThemeForScreenshot"
+            android:exported="true"
+            android:targetActivity="com.android.thememanager.activity.ApplyThemeForScreenshot">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity-alias>
+        <activity
+            android:theme="@style/Theme.DayNight.Settings"
+            android:name="com.android.thememanager.activity.DebugModeActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.android.thememanager.debugmode"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.Translucent.NoTitleBar"
+            android:name="com.android.thememanager.activity.StorageMigrationTipActivity"
+            android:launchMode="singleTop"/>
+        <activity
+            android:theme="@style/ThemeDetail"
+            android:name="com.android.thememanager.theme.card.ImmersiveCardActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:configChanges="uiMode"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.wallpaper.subscription.AlbumListActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.wallpaper.subscription.WallpaperPreviewActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="uiMode"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.wallpaper.subscription.AlbumDetailActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/subscripWallpaperAlbumDetail/"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AiSettingTheme"
+            android:label="@string/ai_wallpaper"
+            android:name="com.android.thememanager.util.ai.AIFromSettingsActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <meta-data
+                android:name="com.android.settings.ai.enhanced.category"
+                android:value="com.android.settings.category.ai.image"/>
+            <meta-data
+                android:name="com.android.settings.ai.enhanced.key"
+                android:resource="@string/ai_wallpaper"/>
+            <meta-data
+                android:name="com.android.settings.ai.enhanced.title"
+                android:resource="@string/ai_wallpaper"/>
+            <meta-data
+                android:name="com.android.settings.ai.enhanced.summary"
+                android:resource="@string/ai_moving_your_wallpaper"/>
+            <meta-data
+                android:name="com.android.settings.ai.authority"
+                android:value="com.android.thememanager.check_ai_support"/>
+            <intent-filter>
+                <action android:name="com.android.settings.action.AI_ENHANCED_SETTINGS"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/ThemeTabList.Menu"
+            android:label="@string/ai_wallpaper"
+            android:name="com.android.thememanager.wallpaper.ai.AiWallpaperListActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.intent.action.AI_WALLPAPER_LIST"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/theme_bottom_sheet"
+            android:label="@string/ai_wallpaper"
+            android:name="com.android.thememanager.wallpaper.ai.AiWallpaperListPickerActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.intent.action.AI_WALLPAPER_PICKER_LIST"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Wallpaper"
+            android:name="com.android.thememanager.wallpaper.ai.AIWallpaperResumeActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="layoutDirection|screenSize|orientation|keyboard"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <service android:name="com.android.thememanager.wallpaper.ai.core.AIWallpaperService"/>
+        <activity
+            android:theme="@style/ThemeTabList.Edit"
+            android:name="com.android.thememanager.theme.landing.ResourcePageActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.widget.detail.WidgetDetailActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <service
+            android:name="com.miui.zeus.monitor.crash.CrashMonitorService"
+            android:enabled="true"
+            android:exported="false"
+            android:process=":crash"/>
+        <service
+            android:name="com.android.thememanager.service.ThemeService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.miui.service.THEMESERVICE"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.android.thememanager.service.ThemeSchedulerService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service
+            android:name="com.android.thememanager.cloudbackup.ThemeCloudBackupService"
+            android:permission="com.xiaomi.permission.CLOUD_MANAGER"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="miui.action.CLOUD_BACKUP_SETTINGS"/>
+                <action android:name="miui.action.CLOUD_RESTORE_SETTINGS"/>
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.android.thememanager.service.ThemeTaskReceiver"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.provision.action.PROVISION_START"/>
+                <action android:name="miui.intent.action.CLEAR_THEME_RUNTIME_DATA"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.android.thememanager.ThemeBugreportDumpReceiver"
+            android:permission="miui.permission.DUMP_CACHED_LOG"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.miui.core.intent.ACTION_DUMP_CACHED_LOG"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.android.thememanager.ResourceDownloadReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.android.thememanager.basemodule.miuixcompat.AppReplacedReceiver"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.miui.action.APP_REPLACED_ACTION_FOR_THEME"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.android.thememanager.service.ThemeRuntimeDataProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.provider"/>
+        <provider
+            android:name="com.android.thememanager.maml.MamlDataProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:process=":mamldataprovider"
+            android:authorities="com.miui.maml.provider"/>
+        <provider
+            android:name="com.android.thememanager.service.ThemeProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.theme_provider"/>
+        <provider
+            android:name="com.android.thememanager.controller.RemoteIconProvider"
+            android:exported="true"
+            android:authorities="com.android.thememanager.icon"/>
+        <provider
+            android:name="com.android.thememanager.service.ThemeGlimProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.theme_provider_glim"/>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.android.thememanager.fileprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
+        <provider
+            android:name="com.android.thememanager.service.ThemeOtaUpdateProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.otaupdate.provider"/>
+        <provider
+            android:name="com.android.thememanager.service.provider.SystemAdContentProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.splashAd"/>
+        <provider
+            android:name="com.android.thememanager.wallpaper.subscription.provider.AutoChangeWallpaperProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.theme_auto_change_wallpaper"/>
+        <provider
+            android:name="com.android.thememanager.wallpaper.WallpaperServiceProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.notify_theme_superwallpaper_restore_default"/>
+        <provider
+            android:name="com.android.thememanager.service.ThemeGlobalSearchProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.service.ThemeGlobalSearchProvider"/>
+        <service
+            android:name="com.android.thememanager.push.firebase.ThemeFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.android.thememanager.basemodule.miuixcompat.ThemeReplacedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.google.android.gms.ads.AdActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name="com.android.thememanager.appwidget.WidgetRouterActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"/>
+        <provider
+            android:name="com.android.thememanager.appwidget.WidgetContentProvider"
+            android:exported="false"
+            android:process=":widgetProvider"
+            android:authorities="com.android.thememanager.appwidget.data_provider"/>
+        <receiver
+            android:label="@string/app_name"
+            android:name="com.android.thememanager.appwidget.provider.ThemeRecommendProvider_4x2"
+            android:enabled="false"
+            android:exported="true"
+            android:process=":widgetProvider">
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_provider_theme_recommend_4x2"/>
+            <meta-data
+                android:name="miuiWidget"
+                android:value="true"/>
+            <meta-data
+                android:name="miuiWidgetRefresh"
+                android:value="exposure"/>
+            <meta-data
+                android:name="miuiWidgetRefreshMinInterval"
+                android:value="10000"/>
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="miui.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.android.thememanager.action.APPWIDGET_CHANGE_DATA"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:label="@string/resource_title_hot_subject"
+            android:name="com.android.thememanager.appwidget.provider.ThemePopularProvider_2x2"
+            android:enabled="false"
+            android:exported="true"
+            android:process=":widgetProvider">
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_provider_theme_popular_2x2"/>
+            <meta-data
+                android:name="miuiWidget"
+                android:value="true"/>
+            <meta-data
+                android:name="miuiWidgetRefresh"
+                android:value="exposure"/>
+            <meta-data
+                android:name="miuiWidgetRefreshMinInterval"
+                android:value="10000"/>
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="miui.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.android.thememanager.action.APPWIDGET_CHANGE_DATA"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:label="@string/special_topic"
+            android:name="com.android.thememanager.appwidget.provider.ThemeMoreProvider_4x2"
+            android:enabled="false"
+            android:exported="true"
+            android:process=":widgetProvider">
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_provider_theme_more_4x2"/>
+            <meta-data
+                android:name="miuiWidget"
+                android:value="true"/>
+            <meta-data
+                android:name="miuiWidgetRefresh"
+                android:value="exposure"/>
+            <meta-data
+                android:name="miuiWidgetRefreshMinInterval"
+                android:value="10000"/>
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="miui.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.android.thememanager.action.APPWIDGET_CHANGE_DATA"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:label="@string/new_ringtone"
+            android:name="com.android.thememanager.appwidget.provider.RingtoneNewProvider_2x2"
+            android:enabled="false"
+            android:exported="true"
+            android:process=":widgetProvider">
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_provider_ringtone_new_2x2"/>
+            <meta-data
+                android:name="miuiWidget"
+                android:value="true"/>
+            <meta-data
+                android:name="miuiWidgetRefresh"
+                android:value="exposure"/>
+            <meta-data
+                android:name="miuiWidgetRefreshMinInterval"
+                android:value="10000"/>
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="miui.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.android.thememanager.action.APPWIDGET_CHANGE_DATA"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:label="@string/add_ringtone"
+            android:name="com.android.thememanager.appwidget.provider.RingtoneAddProvider_2x2"
+            android:enabled="false"
+            android:exported="true"
+            android:process=":widgetProvider">
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_provider_ringtone_add_2x2"/>
+            <meta-data
+                android:name="miuiWidget"
+                android:value="true"/>
+            <meta-data
+                android:name="miuiWidgetRefresh"
+                android:value="exposure"/>
+            <meta-data
+                android:name="miuiWidgetRefreshMinInterval"
+                android:value="10000"/>
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="miui.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.android.thememanager.action.APPWIDGET_CHANGE_DATA"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@style/Theme.ThemeManager.EffectDialog"
+            android:name="com.personalizedEditor.activity.WallpaperEffectDialogActivity"
+            android:exported="true"
+            android:taskAffinity="activity.WallpaperEffectDialogActivity"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="miui.intent.action.THEME_WALLPAPER_EDITOR_PREVIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/SuperWallpaperPreview"
+            android:name="com.android.thememanager.mine.settings.wallpaper.linkedpaper.LinkedWallPaperActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="uiMode"/>
+        <service
+            android:name="com.android.thememanager.basemodule.externalresourcedownload.service.ExternalResourceDownloadService"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="miui.intent.action.EXTERNAL_RESOURCE_DOWNLOAD"/>
+            </intent-filter>
+        </service>
+        <provider
+            android:name="com.android.thememanager.service.OnlineProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.settings_onlinewallpaper_provider"/>
+        <receiver
+            android:name="com.android.thememanager.CotaSolutionOperatorReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.updater.action.COTA_CARRIER"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="supportRestoreTheme"
+            android:value="true"/>
+        <activity
+            android:theme="@style/Theme.Light.NoTitle.Dialog"
+            android:name="com.android.thememanager.pay.activity.PaymentMiniActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize|stateVisible"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/transparentDialogActivity"
+            android:name="com.android.thememanager.pay.activity.PaymentIapActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Settings"
+            android:name="com.android.thememanager.activity.ThemeSettingsActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/settingstheme"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/settingstheme"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/TmTheme.Preference"
+            android:label="@string/theme_setting"
+            android:name="com.android.thememanager.mine.local.settings.ThemePreferenceActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/Wallpaper.Subject.Activity"
+            android:name="com.android.thememanager.mine.designer.home.DesignerActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/designer"/>
+                <data
+                    android:scheme="http"
+                    android:host="m.zhuti.xiaomi.com"
+                    android:pathPrefix="/designer"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPrefix="/designer"/>
+                <data
+                    android:scheme="theme"
+                    android:host="m.zhuti.xiaomi.com"
+                    android:pathPrefix="/designer"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:label="@string/my_attention_head"
+            android:name="com.android.thememanager.mine.designer.followed.MyFollowActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/TmTheme.ResourceBrowser"
+            android:label="@string/resource_exchange_window_title"
+            android:name="com.android.thememanager.mine.others.ResourceExchangeActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/ThemeTabList"
+            android:label="@string/title_component"
+            android:name="com.android.thememanager.mine.local.customize.ComponentActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/customize"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/TmTheme.ResourceBrowser.Immersion"
+            android:label="@string/download_management"
+            android:name="com.android.thememanager.mine.download.DownloadManagerActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/super_wallpaper_list_label"
+            android:name="com.android.thememanager.mine.superwallpaper.ui.SuperWallpaperListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/theme_bottom_sheet"
+            android:label="@string/super_wallpaper_list_label"
+            android:name="com.android.thememanager.mine.superwallpaper.ui.SuperWallpaperListPickerActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:pathPattern="/superwallpaperlist"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/SuperWallpaperPreview"
+            android:name="com.android.thememanager.mine.superwallpaper.ui.UnitySuperWallpaperDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Settings"
+            android:label="@string/theme_component_title_font"
+            android:name="com.android.thememanager.mine.settings.FontSettingsActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/settingsfont"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/theme_setting_wallpaper_bottom_sheet"
+            android:label="@string/wallpaper_settings_page_title"
+            android:name="com.android.thememanager.settings.WallpaperSettingsPickerActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.intent.action.THEME_WALLPAPER_PICKER_PAGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Settings"
+            android:label="@string/system_personalize_title"
+            android:name="com.android.thememanager.settings.WallpaperSettingsActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/settingswallpaper"/>
+                <data
+                    android:scheme="http"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/settingswallpaper"/>
+                <data
+                    android:scheme="theme"
+                    android:host="zhuti.xiaomi.com"
+                    android:path="/provisionwallpaper"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="miui.intent.action.THEME_WALLPAPER_PICKER_OUT_PAGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="miui.intent.action.OUT_WALLPAPER_PREVIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Settings"
+            android:label="@string/wallpaper_settings_page_title"
+            android:name="com.android.thememanager.mine.settings.wallpaper.WallpaperSystemActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"/>
+        <provider
+            android:name="com.android.thememanager.mine.settings.wallpaper.settingsearch.SettingsSearchProvider"
+            android:exported="true"
+            android:authorities="com.android.thememanager.thememanager_settings_search_provider"
+            android:grantUriPermissions="true">
+            <intent-filter>
+                <action android:name="miui.intent.action.SETTINGS_SEARCH_PROVIDER"/>
+            </intent-filter>
+        </provider>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Settings"
+            android:label="@string/wallpaper_settings_page_title"
+            android:name="com.android.thememanager.mine.settings.wallpaper.settingsearch.SettingsSearchRouterActivity"
+            android:exported="true"/>
+        <activity
+            android:label="@string/wallpaper_settings_page_title"
+            android:name="com.android.thememanager.mine.wallpaper.MySubscriptionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <provider
+            android:name="com.android.thememanager.mine.settings.wallpaper.external.AodPreviewProvider"
+            android:exported="true"
+            android:authorities="com.android.thememanager.aod_preview_provider"/>
+        <activity
+            android:theme="@style/Wallpaper.Preview.Flip"
+            android:name="com.android.thememanager.mine.settings.wallpaper.external.WallpaperExternalPreviewActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:uiOptions="splitActionBarWhenNarrow"/>
+        <activity
+            android:theme="@style/Theme.Translucent.NoTitleBar"
+            android:name="com.android.thememanager.ad.appliedad.AppliedAdActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/Theme.DayNight"
+            android:name="com.android.thememanager.ad.rewarded.GuaranteedAdActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/Theme.ThemeManager.Wallpaper"
+            android:name="com.android.thememanager.videoedit.VideoEditActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="uiMode|orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/TranslucentStyle"
+            android:name="com.android.thememanager.activity.NotificationMiddleActivity"
+            android:enabled="true"
+            android:exported="false"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:theme="@style/Theme.Light.NoTitle.Dialog"
+            android:name="com.android.thememanager.basemodule.ui.CtaDialogActivity"
+            android:exported="true"
+            android:launchMode="singleInstance"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <intent-filter>
+                <action android:name="miui.thememanager.ALL_CTA_AND_NETWORK"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name="com.android.thememanager.basemodule.resource.PriorityStorageBroadcastReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="miui.intent.action.PRIORITY_STORAGE"/>
+            </intent-filter>
+            <meta-data
+                android:name="miui.intent.extra.PRIORITY_STORAGE_KILL_APP"
+                android:value="0"/>
+        </receiver>
+        <service
+            android:name="com.android.thememanager.basemodule.service.VideoWallpaperService"
+            android:permission="android.permission.BIND_WALLPAPER"
+            android:exported="true"
+            android:process=":videowallpaper"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/video_wallpaper"/>
+        </service>
+        <service
+            android:name="com.android.thememanager.basemodule.depthvideo.service.DepthVideoDownloadService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="miui.intent.action.DEPTH_VIDEO_DOWNLOAD"/>
+            </intent-filter>
+        </service>
+        <provider
+            android:name="com.android.thememanager.basemodule.miuixcompat.MiuixCheckProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.check_miui_version"/>
+        <provider
+            android:name="com.android.thememanager.basemodule.ai.AiSupportProvider"
+            android:permission="miui.permission.USE_INTERNAL_GENERAL_API"
+            android:exported="true"
+            android:authorities="com.android.thememanager.check_ai_support"/>
+        <meta-data
+            android:name="miuixpreference"
+            android:value="3.1"/>
+        <meta-data
+            android:name="os_private_label"
+            android:value="PRIVATE_OS030"/>
+        <meta-data
+            android:name="appcompat"
+            android:value="3.1"/>
+        <meta-data
+            android:name="flexible"
+            android:value="1"/>
+        <meta-data
+            android:name="miuixbasewidget"
+            android:value="1"/>
+        <meta-data
+            android:name="bottomsheet"
+            android:value="3"/>
+        <meta-data
+            android:name="visualcheck"
+            android:value="1"/>
+        <meta-data
+            android:name="com.miui.maml.sdk"
+            android:value="true"/>
+        <meta-data
+            android:name="miuixstretchablewidget"
+            android:value="1"/>
+        <meta-data
+            android:name="slidingwidget"
+            android:value="1"/>
+        <meta-data
+            android:name="popupwidget"
+            android:value="1"/>
+        <meta-data
+            android:name="pickerwidget"
+            android:value="1"/>
+        <activity
+            android:theme="@style/columbus_dark_theme"
+            android:name="com.zeus.gmc.sdk.mobileads.columbus.ad.videoads.player.GMCAdActivity"
+            android:exported="false"
+            android:screenOrientation="behind"
+            android:configChanges="fontScale|layoutDirection|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:name="com.zeus.gmc.sdk.mobileads.columbus.ad.interstitialad.ColumbusActivity"
+            android:exported="false"
+            android:configChanges="fontScale|layoutDirection|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/columbus_dark_theme"
+            android:name="com.zeus.gmc.sdk.mobileads.columbus.ad.interstitialad.local.ColumbusLocalAdActivity"
+            android:exported="false"
+            android:screenOrientation="behind"
+            android:configChanges="fontScale|layoutDirection|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="true"/>
+        <meta-data
+            android:name="androidbasewidget"
+            android:value="1"/>
+        <meta-data
+            android:name="recyclerview_card"
+            android:value="1"/>
+        <meta-data
+            android:name="viewpager2"
+            android:value="2"/>
+        <meta-data
+            android:name="recyclerview"
+            android:value="2"/>
+        <meta-data
+            android:name="recyclerview_animator"
+            android:value="2"/>
+        <meta-data
+            android:name="transition"
+            android:value="1"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.xiaomi.billingclient.ui.ProxyBillingActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.xiaomi.billingclient.ui.ClientPaymentWebActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.xiaomi.billingclient.ui.ClientExtraWebActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.xiaomi.billingclient.floating.WebActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <meta-data
+            android:name="viewpager"
+            android:value="2"/>
+        <receiver
+            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+            android:permission="com.google.android.c2dm.permission.SEND"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+                android:value="true"/>
+        </receiver>
+        <service
+            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+            android:exported="false"
+            android:directBootAware="true">
+            <intent-filter android:priority="-500">
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.google.firebase.components.ComponentDiscoveryService"
+            android:exported="false"
+            android:directBootAware="true">
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.remoteconfig.FirebaseRemoteConfigKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.remoteconfig.RemoteConfigRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.abt.component.AbtRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.facebook.ads.AudienceNetworkActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"/>
+        <provider
+            android:name="com.facebook.ads.AudienceNetworkContentProvider"
+            android:exported="false"
+            android:authorities="com.android.thememanager.AudienceNetworkContentProvider"/>
+        <receiver
+            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementService"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.firebase.sessions.SessionLifecycleService"
+            android:enabled="true"
+            android:exported="false"/>
+        <meta-data
+            android:name="cardview"
+            android:value="1"/>
+        <meta-data
+            android:name="graphics"
+            android:value="2"/>
+        <meta-data
+            android:name="smooth"
+            android:value="1"/>
+        <meta-data
+            android:name="nestedheader"
+            android:value="3.1"/>
+        <meta-data
+            android:name="springback"
+            android:value="3.1"/>
+        <meta-data
+            android:name="nest"
+            android:value="2"/>
+        <meta-data
+            android:name="haptic"
+            android:value="1"/>
+        <meta-data
+            android:name="core"
+            android:value="2"/>
+        <meta-data
+            android:name="dynamicoverscroller"
+            android:value="2"/>
+        <meta-data
+            android:name="folme"
+            android:value="2"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="com.android.thememanager.androidx-startup">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <provider
+            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
+            android:exported="false"
+            android:authorities="com.android.thememanager.mobileadsinitprovider"
+            android:initOrder="100"/>
+        <service
+            android:name="com.google.android.gms.ads.AdService"
+            android:enabled="true"
+            android:exported="false"/>
+        <activity
+            android:name="com.google.android.gms.ads.OutOfContextTestingActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.ads.NotificationHandlerActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"/>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_job_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable.BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@style/tt_landing_page"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_landing_page"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTPlayableLandingPageActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_landing_page"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTVideoLandingPageLink2Activity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTDelegateActivity"
+            android:launchMode="standard"/>
+        <activity
+            android:theme="@style/tt_privacy_landing_page"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTWebsiteActivity"
+            android:launchMode="standard"
+            android:screenOrientation="portrait"/>
+        <service android:name="com.bytedance.sdk.openadsdk.multipro.aidl.BinderPoolService"/>
+        <activity
+            android:theme="@style/tt_app_open_ad_no_animation"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTAppOpenAdActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_full_screen_new"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_full_screen_new"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTRewardExpressVideoActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_full_screen_new"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTFullScreenVideoActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_full_screen_new"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTFullScreenExpressVideoActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_full_screen_interaction"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTInterstitialActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_full_screen_interaction"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTInterstitialExpressActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/tt_full_screen_new"
+            android:name="com.bytedance.sdk.openadsdk.activity.TTAdActivity"
+            android:launchMode="standard"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <uses-library
+            android:name="androidx.window.extensions"
+            android:required="false"/>
+        <uses-library
+            android:name="androidx.window.sidecar"
+            android:required="false"/>
+        <uses-library
+            android:name="android.ext.adservices"
+            android:required="false"/>
+        <meta-data
+            android:name="theme"
+            android:value="1"/>
+        <meta-data
+            android:name="spring"
+            android:value="1"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false">
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                android:value="cct"/>
+        </service>
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="animation"
+            android:value="1"/>
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.miui.keyguardtemplate.version_name"
+            android:value="1.2.0.0"/>
+        <meta-data
+            android:name="com.miui.keyguardtemplate.version_code"
+            android:value="1200"/>
+        <activity
+            android:theme="@style/KgEditorActivityForSettingsThemeLight"
+            android:label="@string/kg_activity_label"
+            android:name="com.miui.keyguard.editor.CommonEditorActivity"
+            android:exported="true"
+            android:process=":keyguardeditor"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="locked"
+            android:configChanges="density|smallestScreenSize|screenSize|uiMode|screenLayout|orientation"
+            android:windowSoftInputMode="adjustResize"
+            android:resizeableActivity="false"
+            android:showWhenLocked="true">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:host="com.android.thememanager.fileprovider"/>
+                <data android:host="com.miui.gallery.open"/>
+            </intent-filter>
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/KgDialogActivityTheme"
+            android:label="@string/kg_activity_label"
+            android:name="com.miui.keyguard.editor.CommonDialogActivity"
+            android:exported="true"
+            android:process=":keyguardeditor"
+            android:configChanges="density|smallestScreenSize|screenSize|uiMode|screenLayout|orientation"
+            android:windowSoftInputMode="adjustResize"
+            android:resizeableActivity="false">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="support_wallpaper_stream"
+            android:value="true"/>
+        <meta-data
+            android:name="editor_os_version"
+            android:value="0x33"/>
+        <activity
+            android:theme="@style/Theme.Light.NoTitle"
+            android:label="@string/kg_activity_label"
+            android:name="com.miui.keyguard.editor.settings.HistoryActivity"
+            android:exported="true"
+            android:process=":keyguardeditor"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="miui.keyguard.editor.history"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <uses-native-library
+            android:name="libSEGModel.so"
+            android:required="false"/>
+        <meta-data
+            android:name="com.miui.clock.version_name"
+            android:value="1.3.4.6"/>
+        <meta-data
+            android:name="com.miui.clock.version_code"
+            android:value="1346"/>
+        <service
+            android:name="com.miui.global.module_push.FirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.miui.global.module_push.service.RetryJobSchedulerService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <provider
+            android:name="com.miui.global.module_push.provider.LifecycleProvider"
+            android:exported="false"
+            android:authorities="com.android.thememanager.lifecycle"/>
+        <service
+            android:name="com.xiaomi.downloader.service.DownloadService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"/>
+        <meta-data
+            android:name="devicebaseinfo"
+            android:value="1"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:name="com.xiaomi.miglobaladsdk.interstitialad.InterstitialNativeAdActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="fontScale|layoutDirection|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="true"/>
+        <provider
+            android:name="com.xiaomi.miglobaladsdk.SdkInitProvider"
+            android:enabled="true"
+            android:exported="false"
+            android:authorities="com.android.thememanager.miglobaladsdk.SdkInitProvider"/>
+        <activity
+            android:name="com.xiaomi.miglobaladsdk.appopenad.OpenNativeAdActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:name="com.zeus.gmc.sdk.mobileads.msa.adjump.AdJumperLoadingActivity"
+            android:hardwareAccelerated="true"/>
+        <meta-data
+            android:name="effectSupportContent"
+            android:value="0,10000,10001,10002,10003,10004,20000,30000,60000"/>
+        <receiver
+            android:name="com.market.sdk.DownloadCompleteReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.market.sdk.LazyFileProvider"
+            android:exported="false"
+            android:authorities="com.android.thememanager.selfupdate.fileprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/xiaomi_update_sdk_file_paths"/>
+        </provider>
+        <activity
+            android:theme="@style/TranslucentActivity"
+            android:name="com.xiaomi.xout.XTranspantActivity"
+            android:configChanges="fontScale|layoutDirection|smallestScreenSize|screenSize|uiMode|screenLayout|navigation|locale"/>
+    </application>
+</manifest>
