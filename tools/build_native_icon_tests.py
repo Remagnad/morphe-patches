@@ -10,6 +10,8 @@ import zipfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from PIL import Image
+
 from tools.build_mtz import (
     BACKGROUND_ENTRY,
     BORDER_ENTRY,
@@ -222,15 +224,11 @@ def validate_probe(
                 raise ValueError("This probe must omit PointsMapping entirely")
 
             for name in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
-                if icons.read(name) != _transparent_png_from_baseline(path, name):
-                    raise ValueError(f"Unexpected auxiliary layer: {name}")
-
-
-def _transparent_png_from_baseline(path: Path, entry: str) -> bytes:
-    """Return the probe's layer bytes; alpha validation is performed below."""
-    with zipfile.ZipFile(path, "r") as mtz:
-        with zipfile.ZipFile(io.BytesIO(mtz.read("icons")), "r") as icons:
-            return icons.read(entry)
+                with Image.open(io.BytesIO(icons.read(name))) as image:
+                    if image.size != (432, 432):
+                        raise ValueError(f"Unexpected auxiliary layer size: {name}")
+                    if image.getchannel("A").getextrema() != (0, 0):
+                        raise ValueError(f"Auxiliary layer must remain transparent: {name}")
 
 
 def build_probes(output_dir: Path) -> tuple[Path, Path]:
