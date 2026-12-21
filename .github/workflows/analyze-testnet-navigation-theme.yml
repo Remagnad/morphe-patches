@@ -68,6 +68,7 @@ jobs:
             analysis/report.md
             analysis/analysis.json
             analysis/navigation-assets.zip
+            input/Testnet-HOS3.mtz
             dist/samsung-squircle-navigation-current.mtz
             dist/samsung-navigation-current.png
           if-no-files-found: error
