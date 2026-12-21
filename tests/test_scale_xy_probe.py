@@ -63,8 +63,9 @@ class NativeScaleXYProbeTests(unittest.TestCase):
         with zipfile.ZipFile(self.output, "r") as mtz:
             self.assertEqual(set(mtz.namelist()), ROOT_ENTRIES)
             description = mtz.read("description.xml")
-        self.assertIn(b"<version><![CDATA[1.0.14]]></version>", description)
-        self.assertIn(b"<uiVersion>17</uiVersion>", description)
+        metadata = ET.fromstring(description)
+        self.assertEqual(metadata.findtext("version"), "1.0.14")
+        self.assertEqual(metadata.findtext("uiVersion"), "17")
         self.assertIn(b"ScaleX/ScaleY", description)
 
 
