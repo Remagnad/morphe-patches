@@ -21,12 +21,12 @@ from tools.build_samsung_navigation_probe import (
 
 EXPECTED_BOUNDS = {
     "home": (34, 34, 86, 86),
-    "recent": (24, 34, 76, 86),
+    "recent": (11, 34, 63, 86),
 }
 EXPECTED_OPTICAL_CENTERS = {
-    "recent": 50.0,
+    "recent": 37.0,
     "home": 60.0,
-    "back": 72.5,
+    "back": 85.5,
 }
 TARGET_MEAN_ALPHA = {
     "back": 5.58,
@@ -69,7 +69,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
         with zipfile.ZipFile(self.output) as package:
             self.assertIn(COMPONENT, package.namelist())
             metadata = ET.fromstring(package.read("description.xml"))
-            self.assertEqual(metadata.findtext("version"), "1.0.25")
+            self.assertEqual(metadata.findtext("version"), "1.0.26")
             self.assertEqual(metadata.findtext("uiVersion"), "17")
 
     def test_original_oneui_icon_mask_is_preserved(self):
@@ -122,8 +122,8 @@ class SamsungNavigationThemeTests(unittest.TestCase):
         self.assertAlmostEqual(centers["recent"], EXPECTED_OPTICAL_CENTERS["recent"], delta=0.6)
         self.assertAlmostEqual(centers["home"], EXPECTED_OPTICAL_CENTERS["home"], delta=0.6)
         self.assertAlmostEqual(centers["back"], EXPECTED_OPTICAL_CENTERS["back"], delta=0.6)
-        self.assertLess(centers["recent"], centers["home"])
-        self.assertGreater(centers["back"], centers["home"])
+        self.assertLess(centers["recent"], centers["home"] - 20)
+        self.assertGreater(centers["back"], centers["home"] + 20)
 
     def test_symbol_area_matches_the_larger_target(self):
         with self._component() as component:
@@ -162,7 +162,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 active = False
         if active:
             runs.append((start, alpha.width))
-        self.assertEqual(runs, [(24, 30), (47, 53), (70, 76)])
+        self.assertEqual(runs, [(11, 17), (34, 40), (57, 63)])
 
     def test_normal_and_night_mode_assets_are_identical(self):
         with self._component() as component:

@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.25"
+VERSION = "1.0.26"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -36,7 +36,7 @@ SIZE = 120
 SUPERSAMPLE = 4
 LIGHT_COLOR = (255, 255, 255, 204)
 DARK_COLOR = (0, 0, 0, 229)
-OUTWARD_SHIFT = 13
+OUTWARD_SHIFT = 18
 
 
 def _draw_line(
@@ -62,7 +62,7 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
 
     if kind == "back":
         # Scale the chevron by ~15%, then increase its outward offset by 5 px.
-        shift = OUTWARD_SHIFT - 8
+        shift = OUTWARD_SHIFT
         _draw_line(
             draw,
             [(78 + shift, 37), (57 + shift, 60), (78 + shift, 83)],
@@ -79,7 +79,7 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
         )
     elif kind == "recent":
         # Scale stroke spacing by ~15%, then move the group 5 px farther left.
-        shift = OUTWARD_SHIFT - 8
+        shift = OUTWARD_SHIFT
         for x in (29 - shift, 52 - shift, 75 - shift):
             draw.rectangle(
                 (
@@ -254,7 +254,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.25-samsung-navigation.mtz"),
+        default=Path("dist/samsung-squircle-1.0.26-samsung-navigation.mtz"),
     )
     parser.add_argument(
         "--preview-output",
