@@ -1,30 +1,36 @@
-# Samsung Squircle — ScaleX/ScaleY probe 1.0.14
+# Samsung Squircle — icon transform experiments
 
-This isolated branch tests the native MIUI `IconCustomizer` matrix properties:
+## 1.0.14 — ScaleX/ScaleY result
 
-- `ScaleX value="1.25"`
-- `ScaleY value="1.25"`
+The HyperOS test confirmed that `ScaleX=1.25` and `ScaleY=1.25` are recognized. However, all icon artwork enlarged from the top-left origin, shifting down/right and clipping against the fixed bitmap.
 
-The test deliberately removes `PointsMapping`. In the recovered MIUI implementation, `makeIconMatrix()` chooses the point-mapping branch when one is present; the scale values are applied in the alternative matrix branch. Leaving the old identity mapping would therefore make this experiment inconclusive.
+The recovered legacy MIUI `IconCustomizer` implementation builds the ScaleX/ScaleY matrix in a way that scales from the origin. Its `TransX`/`TransY` values are parsed but are not consumed in that implementation's matrix builder, so they are not used as a speculative offset fix.
 
-Only `transform_config.xml` changes. The One UI Home squircle mask, transparent auxiliary PNG layers, dynamic-icon flag, theme package structure and preview are retained from the verified 1.0.6 baseline.
+## 1.0.15 — centered 1.25x mapping
 
-## What this proves
+The next test replaces the identity `PointsMapping` with a symmetric crop-to-frame mapping:
 
-A visible 25% enlargement would show that this HyperOS theme path honors the ScaleX/ScaleY transform. It does **not** prove per-icon automatic normalization: the transform is global, so already-correct icons may grow too.
+- Source rectangle: (9, 9) to (81, 81)
+- Destination rectangle: (0, 0) to (90, 90)
+- Scale: 90 / 72 = 1.25x
+- Both source and destination centers remain at (45, 45)
 
-No change would mean this path is ignored or unavailable in this HyperOS build; it would not invalidate the idea of constructing a different normalizer.
+This should enlarge the artwork while keeping it centered. The ScaleX and ScaleY elements are absent because the legacy parser selects PointsMapping instead of the scale-matrix branch.
 
-## Install and compare
+The One UI Home mask PNG, vector mask, transparent auxiliary layers, dynamic-icon setting and V17 package layout are retained.
 
-Import `samsung-squircle-1.0.14-scale-xy.mtz` in Themes. Compare the same small-artwork icons and icons that already had the right size. Reapply the previous verified 1.0.6 theme to roll back.
+## Test instructions
+
+Import `samsung-squircle-1.0.15-centered-zoom.mtz` in Xiaomi Themes. Compare icons that were too small and icons that were already correctly sized. The transform is still global; this test does not yet implement per-icon auto-fit.
+
+Reapply the known-good 1.0.6 theme to roll back.
 
 ## Build
 
 ```bash
 python -m pip install -r requirements.txt
-python tools/build_scale_xy_probe.py
+python tools/build_centered_mapping_probe.py
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions uploads the MTZ as `samsung-squircle-1.0.14-scale-xy` after a successful push build.
+GitHub Actions uploads `samsung-squircle-1.0.15-centered-zoom`.
