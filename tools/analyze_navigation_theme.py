@@ -183,13 +183,13 @@ def write_report(reference_path: Path, candidate_path: Path, output_dir: Path) -
     )
 
     lines = [
-        "# Testnet HOS3 navigation resource analysis",
+        "# Navigation MTZ resource analysis",
         "",
-        "This report inspects the exact Testnet MTZ uploaded to the template release and compares it with our current Samsung-style probe.",
+        "This report inspects navigation resources from the supplied MTZ files, including XML resources inside nested theme components.",
         "",
     ]
 
-    for title, summary in (("Testnet reference", reference), ("Our current theme", candidate)):
+    for title, summary in (("Reference MTZ", reference), ("Candidate MTZ", candidate)):
         lines += [
             f"## {title}",
             "",
