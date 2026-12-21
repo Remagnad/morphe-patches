@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build slightly larger, more widely spaced Samsung-style navigation buttons."""
+"""Build Samsung-style navigation buttons with native SystemUI spacing."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.27"
+VERSION = "1.0.31"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -36,7 +36,9 @@ SIZE = 120
 SUPERSAMPLE = 4
 LIGHT_COLOR = (255, 255, 255, 204)
 DARK_COLOR = (0, 0, 0, 229)
-OUTWARD_SHIFT = 18
+NAVIGATION_KEY_WIDTH_DP = "48.0dp"
+SYSTEMUI_VALUES_PATH = "theme_values.xml"
+NIGHT_MODE_VALUES_PATH = "nightmode/theme_values.xml"
 
 
 def _draw_line(
@@ -55,7 +57,7 @@ def _draw_line(
 
 
 def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
-    """Create a 52 px-high glyph and move side buttons farther from Home."""
+    """Create a 52 px-high glyph on the unchanged 120 px canvas."""
     canvas_size = SIZE * SUPERSAMPLE
     image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
@@ -92,6 +94,18 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
     return stream.getvalue()
 
 
+def make_theme_values(template: str) -> bytes:
+    """Set a safe, wider-spacing navigation hitbox in the selected theme mode."""
+    if template not in {"LightTemplate", "DarkTemplate"}:
+        raise ValueError(f"Unknown SystemUI theme template: {template}")
+    xml = f"""<?xml version="1.0" encoding="utf-8"?>
+<MIUI_Theme_Values template="{template}">
+    <dimen name="navigation_key_width">{NAVIGATION_KEY_WIDTH_DP}</dimen>
+</MIUI_Theme_Values>
+"""
+    return xml.encode("utf-8")
+
+
 def make_component() -> bytes:
     """Write all six button resources in both normal and night-mode directories."""
     assets = {
@@ -108,11 +122,13 @@ def make_component() -> bytes:
         for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
             for name in sorted(assets):
                 component.writestr(f"{directory}/{name}", assets[name])
+        component.writestr(SYSTEMUI_VALUES_PATH, make_theme_values("LightTemplate"))
+        component.writestr(NIGHT_MODE_VALUES_PATH, make_theme_values("DarkTemplate"))
     return stream.getvalue()
 
 
 def make_preview() -> bytes:
-    """Render the enlarged, outward-spaced icons in Samsung's Recents/Home/Back order."""
+    """Render the unchanged glyphs in the widened navigation-key positions."""
     width, height = 540, 160
     image = Image.new("RGBA", (width, height), (24, 25, 27, 255))
     order = ("recent", "home", "back")
@@ -137,14 +153,14 @@ def rewrite_description(source: bytes) -> bytes:
     description = root.find("description")
     if description is None:
         raise ValueError("Missing main theme description")
-    description.text = "One UI squircle with centered Samsung-style navigation button artwork."
+    description.text = "One UI squircle with wider native spacing between Samsung-style navigation buttons."
 
     descriptions = root.find("descriptions")
     if descriptions is None:
         raise ValueError("Missing localized theme descriptions")
     localized = {
-        "en_US": "One UI squircle with centered Back, Home and Recents artwork.",
-        "pt_BR": "Squircle One UI com os desenhos dos botões de navegação centralizados.",
+        "en_US": "One UI squircle with wider native spacing between Back, Home and Recents.",
+        "pt_BR": "Squircle One UI com maior espaçamento nativo entre os botões de navegação.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -155,7 +171,7 @@ def rewrite_description(source: bytes) -> bytes:
 
 
 def build_theme(output: Path, preview_output: Path | None = None) -> Path:
-    """Extend the tested 1.0.20 package with the refined HyperOS 3 SystemUI layout."""
+    """Extend the tested icon package with a SystemUI key-width override."""
     output.parent.mkdir(parents=True, exist_ok=True)
     baseline = output.parent / ".samsung-squircle-1.0.20-baseline.mtz"
     build_icon_fit(baseline)
@@ -220,8 +236,9 @@ def validate_theme(path: Path) -> None:
                 for directory in (RESOURCE_DIR, NIGHT_MODE_DIR)
                 for name in ICON_NAMES
             }
+            expected_assets.update({SYSTEMUI_VALUES_PATH, NIGHT_MODE_VALUES_PATH})
             if set(component.namelist()) != expected_assets:
-                raise ValueError("SystemUI must contain six buttons in normal and night-mode paths")
+                raise ValueError("SystemUI must contain six buttons, both theme-values files, and no extra resources")
 
             for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
                 for asset in ICON_NAMES:
@@ -241,13 +258,27 @@ def validate_theme(path: Path) -> None:
                 if normal != night:
                     raise ValueError(f"Normal and night-mode resources differ: {asset}")
 
+            for path, template in (
+                (SYSTEMUI_VALUES_PATH, "LightTemplate"),
+                (NIGHT_MODE_VALUES_PATH, "DarkTemplate"),
+            ):
+                values = ET.fromstring(component.read(path))
+                if values.tag != "MIUI_Theme_Values" or values.attrib.get("template") != template:
+                    raise ValueError(f"Unexpected SystemUI theme-values template: {path}")
+                dimensions = {
+                    item.attrib.get("name"): (item.text or "").strip()
+                    for item in values.findall("dimen")
+                }
+                if dimensions != {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP}:
+                    raise ValueError(f"Unexpected navigation spacing dimension: {path}")
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.27-centered-navigation.mtz"),
+        default=Path("dist/samsung-squircle-1.0.31-navigation-spacing.mtz"),
     )
     parser.add_argument(
         "--preview-output",

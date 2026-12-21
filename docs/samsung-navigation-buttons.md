@@ -1,17 +1,20 @@
-# Samsung-style navigation buttons — 1.0.27
+# Samsung-style navigation buttons — 1.0.31
 
-This iteration is based directly on the tested 1.0.26 theme. It only recenters the navigation glyph artwork inside the existing 120 × 120 px PNG canvases.
+This iteration starts from the tested 1.0.27 package. All 12 navigation PNG files remain byte-identical to 1.0.27, and the nested app-icon archive keeps its original contents.
 
-## PNG positioning
+## Native spacing adjustment
 
-- Recents: the three vertical strokes are centered together on x=60.
-- Home: unchanged; it was already centered.
-- Back: the chevron is centered on x=60.
+The SystemUI theme values now set `navigation_key_width` to `48.0dp` in both LightTemplate and DarkTemplate.
 
-The artwork keeps the 1.0.26 size, stroke widths, vertical placement, colours, opacity, resource paths, and normal/night-mode copies.
+In Android's three-button navigation layout, the Back and Recents views sit outside flexible weighted spaces around Home. Narrower key slots leave more room for those flexible spaces, moving the side-button centers farther from Home. The 48dp width preserves the Android recommended minimum size for a clickable target.
 
-## Explicitly unchanged
+This is a dimension-only change. It does not resize, redraw, recenter, recolor, or recompress any navigation PNG.
 
-The nested app `icons` archive keeps the same five files and their exact contents as 1.0.26. Tests verify their SHA-256 hashes.
+## Preserved
 
-No SystemUI layout dimensions, `theme_values.xml`, button-slot widths, touch targets, navigation-bar dimensions, masks, filters, or additional resources are changed.
+- All 12 SystemUI PNGs match the 1.0.27 SHA-256 hashes.
+- The nested app `icons` archive and its five file contents are unchanged.
+- The icon mask, alpha convolution pipeline, navigation resource paths, and navigation-bar height remain unchanged.
+- Only `com.android.systemui/theme_values.xml` and its night-mode counterpart are added.
+ 
+The dimension override still needs on-device confirmation because Xiaomi may customize the underlying SystemUI navigation layout.

@@ -15,6 +15,9 @@ from tools.build_samsung_navigation_probe import (
     NIGHT_MODE_DIR,
     RESOURCE_DIR,
     SIZE,
+    NAVIGATION_KEY_WIDTH_DP,
+    SYSTEMUI_VALUES_PATH,
+    NIGHT_MODE_VALUES_PATH,
     build_theme,
     validate_theme,
 )
@@ -69,7 +72,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
         with zipfile.ZipFile(self.output) as package:
             self.assertIn(COMPONENT, package.namelist())
             metadata = ET.fromstring(package.read("description.xml"))
-            self.assertEqual(metadata.findtext("version"), "1.0.27")
+            self.assertEqual(metadata.findtext("version"), "1.0.31")
             self.assertEqual(metadata.findtext("uiVersion"), "17")
 
     def test_original_oneui_icon_mask_is_preserved(self):
@@ -101,6 +104,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 for directory in (RESOURCE_DIR, NIGHT_MODE_DIR)
                 for name in ICON_NAMES
             }
+            expected.update({SYSTEMUI_VALUES_PATH, NIGHT_MODE_VALUES_PATH})
             self.assertEqual(set(component.namelist()), expected)
 
     def test_navigation_images_keep_testnet_canvas_and_opacity(self):
@@ -184,6 +188,37 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                     component.read(f"{RESOURCE_DIR}/{name}"),
                     component.read(f"{NIGHT_MODE_DIR}/{name}"),
                 )
+
+
+    def test_navigation_pngs_match_1_0_27_exactly(self):
+        expected_hashes = {
+            "ic_sysbar_back.png": "b389cc6db3c061675a7fece9c8c19cf9eb6b6cd54e5cd5980dab03bedfbfd5f8",
+            "ic_sysbar_back_darkmode.png": "41eb8a0134ef9b5c69e3602d2f90adb50377f82dc25017d183ae117e0a82657c",
+            "ic_sysbar_home.png": "06c37f9e16b085c5934666476c47794262eda44f1b289a317ecd4c7e611a8fd1",
+            "ic_sysbar_home_darkmode.png": "218652528de7ec0a491ffd809093be21bf5302d83034d60fbc8acdc2f1a5065c",
+            "ic_sysbar_recent.png": "7090f5038a5a652450654a270bf7f7e10edaf788648651d1626ddb0ca9bb72ac",
+            "ic_sysbar_recent_darkmode.png": "aa27a697d19af650c7a6d487869febfbe9bc9d7d1a96b7014431335c4a99830b",
+        }
+        with self._component() as component:
+            for name, expected in expected_hashes.items():
+                for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
+                    data = component.read(f"{directory}/{name}")
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), expected, name)
+
+    def test_theme_values_only_narrow_the_navigation_key_slots(self):
+        with self._component() as component:
+            for path, template in (
+                (SYSTEMUI_VALUES_PATH, "LightTemplate"),
+                (NIGHT_MODE_VALUES_PATH, "DarkTemplate"),
+            ):
+                values = ET.fromstring(component.read(path))
+                self.assertEqual(values.tag, "MIUI_Theme_Values")
+                self.assertEqual(values.attrib.get("template"), template)
+                dimensions = {
+                    node.attrib.get("name"): (node.text or "").strip()
+                    for node in values.findall("dimen")
+                }
+                self.assertEqual(dimensions, {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP})
 
     def test_navigation_preview_is_generated(self):
         self.assertTrue(self.preview.is_file())
