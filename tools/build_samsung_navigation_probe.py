@@ -74,7 +74,7 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
     else:
         raise ValueError(f"Unknown navigation icon: {kind}")
 
-    image = image.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    image = image.resize((SIZE, SIZE), Image.Resampling.BILINEAR)
     stream = io.BytesIO()
     image.save(stream, format="PNG", optimize=True)
     return stream.getvalue()
