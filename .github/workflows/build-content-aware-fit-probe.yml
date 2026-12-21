@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and validate 1.0.18 full-viewport soft-alpha content-aware fit
+    name: Build and validate 1.0.19 one-pixel alpha-edge content-aware fit
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,7 +28,7 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Build MTZ
-        run: python tools/build_content_aware_fit_probe.py --output dist/samsung-squircle-1.0.18-content-aware-fit.mtz
+        run: python tools/build_content_aware_fit_probe.py --output dist/samsung-squircle-1.0.19-alpha-edge-fit.mtz
 
       - name: Run tests
         run: python -m unittest discover -s tests -v
@@ -36,7 +36,7 @@ jobs:
       - name: Upload MTZ
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-squircle-1.0.18-content-aware-fit
-          path: dist/samsung-squircle-1.0.18-content-aware-fit.mtz
+          name: samsung-squircle-1.0.19-alpha-edge-fit
+          path: dist/samsung-squircle-1.0.19-alpha-edge-fit.mtz
           if-no-files-found: error
           retention-days: 30
