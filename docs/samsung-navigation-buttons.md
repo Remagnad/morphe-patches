@@ -8,7 +8,7 @@ The PNG canvas remains 120 × 120 px (40dp at xxhdpi). The visible glyphs are 45
 
 - Recents: 45 × 45 px, shifted 8 px left.
 - Home: 45 × 45 px, kept centered.
-- Back: 27 × 45 px, shifted 8 px right.
+- Back: 24 × 45 px, shifted 8 px right.
 
 The outward shifts assume the Samsung button order: Recents, Home, Back. They move the artwork inside each existing icon canvas; they do not change the operating system's button slots or navigation-bar dimensions.
 
