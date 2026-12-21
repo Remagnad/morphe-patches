@@ -34,14 +34,26 @@ class ContentAwareTransformTests(unittest.TestCase):
                     root = ET.fromstring(icons.read("transform_config.xml"))
                     filters = root.findall("IconFilters")
                     self.assertEqual(len(filters), 1)
-                    transform = filters[0].find("Filter")
-                    self.assertEqual(transform.attrib["name"], "Transform")
-                    params = {
+                    filter_nodes = filters[0].findall("Filter")
+                    self.assertEqual([node.attrib["name"] for node in filter_nodes], ["Convolution", "Transform"])
+                    alpha_params = {
                         p.attrib["name"]: p.attrib["value"]
-                        for p in transform.findall("Param")
+                        for p in filter_nodes[0].findall("Param")
                     }
                     self.assertEqual(
-                        params,
+                        alpha_params,
+                        {
+                            "Matrix": "0,1,0,1,5,1,0,1,0",
+                            "Divisor": "9",
+                            "Channel": "A",
+                        },
+                    )
+                    transform_params = {
+                        p.attrib["name"]: p.attrib["value"]
+                        for p in filter_nodes[1].findall("Param")
+                    }
+                    self.assertEqual(
+                        transform_params,
                         {
                             "PointsMapping": TARGET_MAPPING,
                             "BasedOnContent": "true",
@@ -105,9 +117,8 @@ class ContentAwareTransformTests(unittest.TestCase):
             },
             EXPECTED_CONFIGS,
         )
-        filter_node = transformed.find("IconFilters/Filter")
-        self.assertIsNotNone(filter_node)
-        self.assertEqual(filter_node.attrib, {"name": "Transform"})
+        filter_nodes = transformed.findall("IconFilters/Filter")
+        self.assertEqual([node.attrib["name"] for node in filter_nodes], ["Convolution", "Transform"])
 
     def test_alpha_threshold_is_a_real_filter_parameter(self):
         # The Xiaomi setter is setMinVisibleAlpha(int); XML values are parsed by reflection.
@@ -116,7 +127,7 @@ class ContentAwareTransformTests(unittest.TestCase):
         )
         params = {
             p.attrib["name"]: p.attrib["value"]
-            for p in transformed.findall("IconFilters/Filter/Param")
+            for p in transformed.findall("IconFilters/Filter[@name='Transform']/Param")
         }
         self.assertEqual(params["MinVisibleAlpha"], "1")
         self.assertEqual(params["BasedOnContent"], "true")
