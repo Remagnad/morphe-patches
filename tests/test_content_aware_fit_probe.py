@@ -43,8 +43,9 @@ class ContentAwareTransformTests(unittest.TestCase):
                     self.assertEqual(
                         alpha_params,
                         {
-                            "Matrix": "0,1,0,1,5,1,0,1,0",
+                            "Matrix": "1,1,1,1,1,1,1,1,1",
                             "Divisor": "9",
+                            "RepeatCount": "3",
                             "Channel": "A",
                         },
                     )
