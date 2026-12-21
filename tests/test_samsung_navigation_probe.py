@@ -17,7 +17,6 @@ from tools.build_samsung_navigation_probe import (
     SIZE,
     NAVIGATION_KEY_WIDTH_DP,
     SYSTEMUI_VALUES_PATH,
-    NIGHT_MODE_VALUES_PATH,
     build_theme,
     validate_theme,
 )
@@ -72,7 +71,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
         with zipfile.ZipFile(self.output) as package:
             self.assertIn(COMPONENT, package.namelist())
             metadata = ET.fromstring(package.read("description.xml"))
-            self.assertEqual(metadata.findtext("version"), "1.0.31")
+            self.assertEqual(metadata.findtext("version"), "1.0.32")
             self.assertEqual(metadata.findtext("uiVersion"), "17")
 
     def test_original_oneui_icon_mask_is_preserved(self):
@@ -104,7 +103,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 for directory in (RESOURCE_DIR, NIGHT_MODE_DIR)
                 for name in ICON_NAMES
             }
-            expected.update({SYSTEMUI_VALUES_PATH, NIGHT_MODE_VALUES_PATH})
+            expected.add(SYSTEMUI_VALUES_PATH)
             self.assertEqual(set(component.namelist()), expected)
 
     def test_navigation_images_keep_testnet_canvas_and_opacity(self):
@@ -205,20 +204,18 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                     data = component.read(f"{directory}/{name}")
                     self.assertEqual(hashlib.sha256(data).hexdigest(), expected, name)
 
-    def test_theme_values_only_narrow_the_navigation_key_slots(self):
+    def test_theme_values_match_the_plain_xiaomi_catalog_format(self):
         with self._component() as component:
-            for path, template in (
-                (SYSTEMUI_VALUES_PATH, "LightTemplate"),
-                (NIGHT_MODE_VALUES_PATH, "DarkTemplate"),
-            ):
-                values = ET.fromstring(component.read(path))
-                self.assertEqual(values.tag, "MIUI_Theme_Values")
-                self.assertEqual(values.attrib.get("template"), template)
-                dimensions = {
-                    node.attrib.get("name"): (node.text or "").strip()
-                    for node in values.findall("dimen")
-                }
-                self.assertEqual(dimensions, {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP})
+            values = ET.fromstring(component.read(SYSTEMUI_VALUES_PATH))
+            self.assertEqual(values.tag, "MIUI_Theme_Values")
+            self.assertEqual(values.attrib, {})
+            dimensions = {
+                node.attrib.get("name"): (node.text or "").strip()
+                for node in values.findall("dimen")
+            }
+            self.assertEqual(dimensions, {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP})
+            self.assertFalse(any(path.startswith("nightmode/") and path.endswith("theme_values.xml")
+                                 for path in component.namelist()))
 
     def test_navigation_preview_is_generated(self):
         self.assertTrue(self.preview.is_file())

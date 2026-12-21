@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.31"
+VERSION = "1.0.32"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -36,9 +36,8 @@ SIZE = 120
 SUPERSAMPLE = 4
 LIGHT_COLOR = (255, 255, 255, 204)
 DARK_COLOR = (0, 0, 0, 229)
-NAVIGATION_KEY_WIDTH_DP = "48.0dp"
+NAVIGATION_KEY_WIDTH_DP = "48.000000dp"
 SYSTEMUI_VALUES_PATH = "theme_values.xml"
-NIGHT_MODE_VALUES_PATH = "nightmode/theme_values.xml"
 
 
 def _draw_line(
@@ -94,12 +93,10 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
     return stream.getvalue()
 
 
-def make_theme_values(template: str) -> bytes:
-    """Set a safe, wider-spacing navigation hitbox in the selected theme mode."""
-    if template not in {"LightTemplate", "DarkTemplate"}:
-        raise ValueError(f"Unknown SystemUI theme template: {template}")
-    xml = f"""<?xml version="1.0" encoding="utf-8"?>
-<MIUI_Theme_Values template="{template}">
+def make_theme_values() -> bytes:
+    """Use the plain MIUI Theme Editor resource-catalog format."""
+    xml = f"""<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<MIUI_Theme_Values>
     <dimen name="navigation_key_width">{NAVIGATION_KEY_WIDTH_DP}</dimen>
 </MIUI_Theme_Values>
 """
@@ -122,8 +119,7 @@ def make_component() -> bytes:
         for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
             for name in sorted(assets):
                 component.writestr(f"{directory}/{name}", assets[name])
-        component.writestr(SYSTEMUI_VALUES_PATH, make_theme_values("LightTemplate"))
-        component.writestr(NIGHT_MODE_VALUES_PATH, make_theme_values("DarkTemplate"))
+        component.writestr(SYSTEMUI_VALUES_PATH, make_theme_values())
     return stream.getvalue()
 
 
@@ -236,7 +232,7 @@ def validate_theme(path: Path) -> None:
                 for directory in (RESOURCE_DIR, NIGHT_MODE_DIR)
                 for name in ICON_NAMES
             }
-            expected_assets.update({SYSTEMUI_VALUES_PATH, NIGHT_MODE_VALUES_PATH})
+            expected_assets.add(SYSTEMUI_VALUES_PATH)
             if set(component.namelist()) != expected_assets:
                 raise ValueError("SystemUI must contain six buttons, both theme-values files, and no extra resources")
 
@@ -258,19 +254,15 @@ def validate_theme(path: Path) -> None:
                 if normal != night:
                     raise ValueError(f"Normal and night-mode resources differ: {asset}")
 
-            for path, template in (
-                (SYSTEMUI_VALUES_PATH, "LightTemplate"),
-                (NIGHT_MODE_VALUES_PATH, "DarkTemplate"),
-            ):
-                values = ET.fromstring(component.read(path))
-                if values.tag != "MIUI_Theme_Values" or values.attrib.get("template") != template:
-                    raise ValueError(f"Unexpected SystemUI theme-values template: {path}")
-                dimensions = {
-                    item.attrib.get("name"): (item.text or "").strip()
-                    for item in values.findall("dimen")
-                }
-                if dimensions != {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP}:
-                    raise ValueError(f"Unexpected navigation spacing dimension: {path}")
+            values = ET.fromstring(component.read(SYSTEMUI_VALUES_PATH))
+            if values.tag != "MIUI_Theme_Values" or values.attrib:
+                raise ValueError("SystemUI theme-values must use the plain catalog root")
+            dimensions = {
+                item.attrib.get("name"): (item.text or "").strip()
+                for item in values.findall("dimen")
+            }
+            if dimensions != {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP}:
+                raise ValueError("Unexpected navigation key width override")
 
 
 def parse_args() -> argparse.Namespace:
@@ -278,7 +270,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.31-navigation-spacing.mtz"),
+        default=Path("dist/samsung-squircle-1.0.32-navigation-spacing.mtz"),
     )
     parser.add_argument(
         "--preview-output",

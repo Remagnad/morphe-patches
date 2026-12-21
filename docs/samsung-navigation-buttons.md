@@ -1,20 +1,27 @@
-# Samsung-style navigation buttons — 1.0.31
+# Samsung-style navigation buttons — 1.0.32
 
-This iteration starts from the tested 1.0.27 package. All 12 navigation PNG files remain byte-identical to 1.0.27, and the nested app-icon archive keeps its original contents.
+This iteration is based on the approved 1.0.27 PNG artwork. All 12 normal/night-mode navigation PNGs are checked against their exact 1.0.27 SHA-256 hashes.
 
 ## Native spacing adjustment
 
-The SystemUI theme values now set `navigation_key_width` to `48.0dp` in both LightTemplate and DarkTemplate.
+The component contains one `theme_values.xml` at the root of `com.android.systemui`, using the Xiaomi Theme Editor catalogue format:
 
-In Android's three-button navigation layout, the Back and Recents views sit outside flexible weighted spaces around Home. Narrower key slots leave more room for those flexible spaces, moving the side-button centers farther from Home. The 48dp width preserves the Android recommended minimum size for a clickable target.
+```xml
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<MIUI_Theme_Values>
+    <dimen name="navigation_key_width">48.000000dp</dimen>
+</MIUI_Theme_Values>
+```
 
-This is a dimension-only change. It does not resize, redraw, recenter, recolor, or recompress any navigation PNG.
+There is no `template` attribute and no extra night-mode values file. This follows the plain root format shown in Xiaomi's official Theme Editor resource workflow and its public SystemUI resource catalog.
+
+A decompiled MIUI SystemUI reference based on Android 16 uses `navigation_key_width=60dp`, `navigation_key_padding=0dp` and a separate centered `center_group` alongside the end-button group. Reducing the button container to 48dp gives the flexible space between side buttons and the centered Home button more room, while preserving the 48dp minimum clickable dimension.
+
+This remains a device-specific test: the reference is not the POCO X6 Pro's own SystemUI build. The user's OS3.0.10.0.WNLMIXM ROM must confirm that its theme resource overlay consumes the value.
 
 ## Preserved
 
-- All 12 SystemUI PNGs match the 1.0.27 SHA-256 hashes.
-- The nested app `icons` archive and its five file contents are unchanged.
-- The icon mask, alpha convolution pipeline, navigation resource paths, and navigation-bar height remain unchanged.
-- Only `com.android.systemui/theme_values.xml` and its night-mode counterpart are added.
- 
-The dimension override still needs on-device confirmation because Xiaomi may customize the underlying SystemUI navigation layout.
+- All 12 navigation PNGs match their 1.0.27 SHA-256 hashes.
+- The nested app `icons` archive retains the same five file contents.
+- The icon mask, alpha convolution pipeline, resource paths, glyph artwork, and navigation-bar height are unchanged.
+- The only addition is the single plain-format `com.android.systemui/theme_values.xml` file.
