@@ -51,20 +51,25 @@ def main() -> None:
         if "com/android/thememanager" not in rel.as_posix():
             continue
         name_hit = any(h.lower() in path.name.lower() for h in NAME_HINTS)
+        path_hint = any(h in rel.as_posix().lower() for h in (
+            "com/android/thememanager/basemodule/unzip/",
+            "com/android/thememanager/basemodule/network/",
+            "com/android/thememanager/network/",
+        ))
         try:
             content = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
         matches = [(i, line.rstrip()) for i, line in enumerate(content.splitlines(), 1) if PATTERN.search(line)]
-        if name_hit or matches:
-            candidates.append((name_hit, len(matches), path, rel, content, matches))
+        if name_hit or path_hint or matches:
+            candidates.append((name_hit or path_hint, len(matches), path, rel, content, matches))
 
     candidates.sort(key=lambda x: (not x[0], -x[1], x[3].as_posix()))
     candidates = candidates[:80]
     index = [
         "# Focused Xiaomi Themes source extraction",
         "",
-        "Only JADX-decompiled source files related to local MTZ import, the public screenshot alias, or local-resource routing are included.",
+        "JADX source files include local MTZ import, importer package, public screenshot alias, network helpers when matched, and local-resource routing.",
         "A source match is a navigation clue; inspect call sites and runtime behavior before treating it as an exposed import API.",
         "",
         f"Selected files: {len(candidates)}",
