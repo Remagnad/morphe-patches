@@ -11,6 +11,7 @@ from tools.build_mtz import (
     BACKGROUND_ENTRY,
     BORDER_ENTRY,
     EXPECTED_CONFIGS,
+    EXPECTED_POINTS_MAPPING,
     MASK_ENTRY,
     MASK_SIZE,
     ONE_UI_MASK_PATH,
@@ -55,7 +56,12 @@ class OneUiMaskTests(unittest.TestCase):
         self.assertEqual(configs["SupportLayerIcon"], "false")
         self.assertEqual(configs["UseDynamicIcon"], "true")
         self.assertEqual(configs["ConfigIconMask"], ONE_UI_MASK_PATH)
-        self.assertEqual(len(root.findall("PointsMapping/Point")), 4)
+        points = tuple(
+            node.attrib for node in root.findall("PointsMapping/Point")
+        )
+        self.assertEqual(points, EXPECTED_POINTS_MAPPING)
+        self.assertEqual(points[0]["toX"], "-3.6")
+        self.assertEqual(points[2]["toX"], "93.6")
 
     def test_png_mask_keeps_one_ui_one_percent_inset(self):
         with Image.open(io.BytesIO(make_mask_png())) as mask:
@@ -80,7 +86,7 @@ class OneUiMaskTests(unittest.TestCase):
         description = make_description()
         self.assertIn(b"<theme>", description)
         self.assertIn(b"<uiVersion>17</uiVersion>", description)
-        self.assertIn(b"<version><![CDATA[1.0.6]]></version>", description)
+        self.assertIn(b"<version><![CDATA[1.0.7-probe]]></version>", description)
 
     def test_build_contains_matching_mask_and_empty_auxiliary_layers(self):
         with tempfile.TemporaryDirectory() as temporary:
