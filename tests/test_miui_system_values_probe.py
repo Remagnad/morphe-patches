@@ -53,7 +53,7 @@ class MiuiSystemValuesProbeTests(unittest.TestCase):
                 config = ET.fromstring(icons.read("transform_config.xml"))
         self.assertFalse(config.findall("OverridedIrregularContentWidth"))
         self.assertFalse(config.findall("OverridedIrregularContentHeight"))
-        self.assertFalse(config.findall("PointsMapping"))  # validated by baseline helper
+        self.assertEqual(len(config.findall("PointsMapping")), 1)
 
     def test_version_and_metadata(self):
         with zipfile.ZipFile(self.output, "r") as mtz:
