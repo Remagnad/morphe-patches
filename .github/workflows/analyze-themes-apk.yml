@@ -8,6 +8,7 @@ on:
       - ".github/workflows/analyze-themes-apk.yml"
       - "tools/analyze_themes_apk.py"
       - "tools/compare_themes_apk_reports.py"
+      - "tools/extract_themes_focus.py"
   workflow_dispatch:
 
 permissions:
@@ -139,6 +140,15 @@ jobs:
             --apk work/themes-3.0.2.34.apk \
             --jadx-dir work/jadx-3.0.2.34 \
             --output "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.34"
+
+      - name: Extract focused import and routing sources
+        run: |
+          python tools/extract_themes_focus.py \
+            --jadx-dir work/jadx-3.0.2.23 \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.23/focused-source"
+          python tools/extract_themes_focus.py \
+            --jadx-dir work/jadx-3.0.2.34 \
+            --output "themes-analysis/reports/run-$GITHUB_RUN_ID/3.0.2.34/focused-source"
 
       - name: Record JADX diagnostics
         run: |
