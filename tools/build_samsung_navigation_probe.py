@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Samsung-style navigation button assets into the One UI squircle MTZ."""
+"""Build Samsung-style navigation buttons using the tested HyperOS 3 resource layout."""
 
 from __future__ import annotations
 
@@ -17,9 +17,10 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.21"
+VERSION = "1.0.22"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
+NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
 
 ICON_NAMES = (
@@ -27,20 +28,23 @@ ICON_NAMES = (
     "ic_sysbar_home.png",
     "ic_sysbar_recent.png",
     "ic_sysbar_back_darkmode.png",
-    "ic_sysbar_back_ime.png",
-    "ic_sysbar_back_ime_darkmode.png",
     "ic_sysbar_home_darkmode.png",
     "ic_sysbar_recent_darkmode.png",
 )
 
-SIZE = 72
+SIZE = 120
 SUPERSAMPLE = 4
-LIGHT_COLOR = (255, 255, 255, 255)
-DARK_COLOR = (32, 33, 36, 255)
+LIGHT_COLOR = (255, 255, 255, 204)
+DARK_COLOR = (0, 0, 0, 229)
 
 
-def _draw_line(draw: ImageDraw.ImageDraw, points: list[tuple[int, int]], color: tuple[int, ...], width: int) -> None:
-    """Draw a rounded stroke at supersampled resolution."""
+def _draw_line(
+    draw: ImageDraw.ImageDraw,
+    points: list[tuple[int, int]],
+    color: tuple[int, int, int, int],
+    width: int,
+) -> None:
+    """Draw a rounded, antialiased stroke at supersampled resolution."""
     scaled = [(x * SUPERSAMPLE, y * SUPERSAMPLE) for x, y in points]
     stroke = width * SUPERSAMPLE
     draw.line(scaled, fill=color, width=stroke, joint="curve")
@@ -50,26 +54,23 @@ def _draw_line(draw: ImageDraw.ImageDraw, points: list[tuple[int, int]], color: 
 
 
 def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
-    """Create one Samsung-style outline glyph in an Android xxhdpi 24dp canvas."""
+    """Create one Samsung-style glyph on the 40dp xxhdpi canvas used by Testnet."""
     canvas_size = SIZE * SUPERSAMPLE
     image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
 
-    if kind in {"back", "back_ime"}:
-        # Samsung's thin left-facing chevron.
-        _draw_line(draw, [(43, 21), (28, 36), (43, 51)], color, 4)
+    if kind == "back":
+        _draw_line(draw, [(70, 39), (49, 60), (70, 81)], color, 5)
     elif kind == "home":
-        # The centered hollow Home ring.
-        stroke = 4 * SUPERSAMPLE
+        stroke = 6 * SUPERSAMPLE
         draw.ellipse(
-            (24 * SUPERSAMPLE, 24 * SUPERSAMPLE, 48 * SUPERSAMPLE, 48 * SUPERSAMPLE),
+            (39 * SUPERSAMPLE, 39 * SUPERSAMPLE, 81 * SUPERSAMPLE, 81 * SUPERSAMPLE),
             outline=color,
             width=stroke,
         )
     elif kind == "recent":
-        # Three narrow vertical strokes with softly rounded ends.
-        for x in (24, 36, 48):
-            _draw_line(draw, [(x, 23), (x, 49)], color, 4)
+        for x in (38, 60, 82):
+            _draw_line(draw, [(x, 35), (x, 85)], color, 6)
     else:
         raise ValueError(f"Unknown navigation icon: {kind}")
 
@@ -80,28 +81,27 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
 
 
 def make_component() -> bytes:
-    """Build the sparse SystemUI theme component with light/dark and IME assets."""
+    """Write all six button resources in both normal and night-mode directories."""
     assets = {
         "ic_sysbar_back.png": make_navigation_icon("back", LIGHT_COLOR),
         "ic_sysbar_home.png": make_navigation_icon("home", LIGHT_COLOR),
         "ic_sysbar_recent.png": make_navigation_icon("recent", LIGHT_COLOR),
         "ic_sysbar_back_darkmode.png": make_navigation_icon("back", DARK_COLOR),
-        "ic_sysbar_back_ime.png": make_navigation_icon("back_ime", LIGHT_COLOR),
-        "ic_sysbar_back_ime_darkmode.png": make_navigation_icon("back_ime", DARK_COLOR),
         "ic_sysbar_home_darkmode.png": make_navigation_icon("home", DARK_COLOR),
         "ic_sysbar_recent_darkmode.png": make_navigation_icon("recent", DARK_COLOR),
     }
 
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as component:
-        for name in sorted(assets):
-            component.writestr(f"{RESOURCE_DIR}/{name}", assets[name])
+        for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
+            for name in sorted(assets):
+                component.writestr(f"{directory}/{name}", assets[name])
     return stream.getvalue()
 
 
 def make_preview() -> bytes:
-    """Render a small reference strip for the generated three-button style."""
-    width, height = 540, 128
+    """Render the Samsung-style three-button layout on a dark navigation strip."""
+    width, height = 540, 160
     image = Image.new("RGBA", (width, height), (24, 25, 27, 255))
     order = ("recent", "home", "back")
     centers = (90, 270, 450)
@@ -115,7 +115,7 @@ def make_preview() -> bytes:
 
 
 def rewrite_description(source: bytes) -> bytes:
-    """Bump the theme version while leaving the rest of its metadata intact."""
+    """Bump the theme version while preserving its remaining metadata."""
     root = ET.fromstring(source)
     version = root.find("version")
     if version is None or version.text != "1.0.20":
@@ -125,7 +125,7 @@ def rewrite_description(source: bytes) -> bytes:
     description = root.find("description")
     if description is None:
         raise ValueError("Missing main theme description")
-    description.text = "One UI squircle with Samsung-style navigation buttons."
+    description.text = "One UI squircle with Samsung-style navigation buttons for HyperOS 3."
 
     descriptions = root.find("descriptions")
     if descriptions is None:
@@ -143,7 +143,7 @@ def rewrite_description(source: bytes) -> bytes:
 
 
 def build_theme(output: Path, preview_output: Path | None = None) -> Path:
-    """Extend the validated 1.0.20 package with only the SystemUI button component."""
+    """Extend the tested 1.0.20 package with the verified HyperOS 3 SystemUI layout."""
     output.parent.mkdir(parents=True, exist_ok=True)
     baseline = output.parent / ".samsung-squircle-1.0.20-baseline.mtz"
     build_icon_fit(baseline)
@@ -174,7 +174,7 @@ def build_theme(output: Path, preview_output: Path | None = None) -> Path:
 
 
 def validate_theme(path: Path) -> None:
-    """Validate the theme package, preserved icon fit and SystemUI resources."""
+    """Validate the preserved icon pipeline and both HyperOS 3 resource trees."""
     with zipfile.ZipFile(path, "r") as package:
         expected_root = {"description.xml", "icons", COMPONENT, "preview/preview_icons_0.jpg"}
         if set(package.namelist()) != expected_root:
@@ -203,18 +203,31 @@ def validate_theme(path: Path) -> None:
                 raise ValueError("The tested 1.0.20 alpha-fit stage changed")
 
         with zipfile.ZipFile(io.BytesIO(package.read(COMPONENT)), "r") as component:
-            expected_assets = {f"{RESOURCE_DIR}/{name}" for name in ICON_NAMES}
+            expected_assets = {
+                f"{directory}/{name}"
+                for directory in (RESOURCE_DIR, NIGHT_MODE_DIR)
+                for name in ICON_NAMES
+            }
             if set(component.namelist()) != expected_assets:
-                raise ValueError("Unexpected SystemUI navigation asset set")
+                raise ValueError("SystemUI must contain six buttons in normal and night-mode paths")
+
+            for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
+                for asset in ICON_NAMES:
+                    with Image.open(io.BytesIO(component.read(f"{directory}/{asset}"))) as image:
+                        if image.size != (SIZE, SIZE) or image.mode != "RGBA":
+                            raise ValueError(f"Unexpected navigation image format: {directory}/{asset}")
+                        alpha = image.getchannel("A")
+                        if image.getpixel((0, 0))[3] != 0 or alpha.getbbox() is None:
+                            raise ValueError(f"Invalid transparent navigation image: {directory}/{asset}")
+                        expected_alpha = 229 if "_darkmode" in asset else 204
+                        if alpha.getextrema()[1] != expected_alpha:
+                            raise ValueError(f"Unexpected icon opacity: {directory}/{asset}")
 
             for asset in ICON_NAMES:
-                with Image.open(io.BytesIO(component.read(f"{RESOURCE_DIR}/{asset}"))) as image:
-                    if image.size != (SIZE, SIZE) or image.mode != "RGBA":
-                        raise ValueError(f"Unexpected navigation image format: {asset}")
-                    if image.getpixel((0, 0))[3] != 0:
-                        raise ValueError(f"Navigation image corner must remain transparent: {asset}")
-                    if image.getchannel("A").getbbox() is None:
-                        raise ValueError(f"Navigation image is empty: {asset}")
+                normal = component.read(f"{RESOURCE_DIR}/{asset}")
+                night = component.read(f"{NIGHT_MODE_DIR}/{asset}")
+                if normal != night:
+                    raise ValueError(f"Normal and night-mode resources differ: {asset}")
 
 
 def parse_args() -> argparse.Namespace:
@@ -222,7 +235,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.21-samsung-navigation.mtz"),
+        default=Path("dist/samsung-squircle-1.0.22-samsung-navigation.mtz"),
     )
     parser.add_argument(
         "--preview-output",

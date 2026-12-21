@@ -126,7 +126,7 @@ def write_report(reference_path: Path, candidate_path: Path, output_dir: Path) -
     candidate_entries, candidate_root = read_nested_archives(candidate_path.read_bytes())
 
     def summarize(path: Path, root_entries: list[str], entries: list[dict[str, Any]]) -> dict[str, Any]:
-        matches = [entry for entry in entries if NAV_RE.search(entry["name"])]
+        matches = [entry for entry in entries if entry["depth"] > 0 and not zipfile.is_zipfile(io.BytesIO(entry["content"])) and NAV_RE.search(entry["name"])]
         inspected = [inspect_resource(entry) for entry in matches]
         return {
             "file": path.name,
