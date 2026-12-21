@@ -115,7 +115,7 @@ def build_probe(output: Path) -> Path:
             if set(mtz.namelist()) != ROOT_ENTRIES:
                 raise ValueError("The 1.0.6 outer package structure changed")
             description = rewrite_description(mtz.read("description.xml"))
-            preview = mtz.read("preview/preview_icons_0.jpg)
+            preview = mtz.read("preview/preview_icons_0.jpg")
             with zipfile.ZipFile(io.BytesIO(mtz.read("icons")), "r") as icons:
                 if set(icons.namelist()) != ICON_ENTRIES:
                     raise ValueError("The 1.0.6 icon archive structure changed")
