@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 THEME_TITLE = "Samsung Squircle"
 THEME_AUTHOR = "Remagnad"
-THEME_VERSION = "1.0.6"
+THEME_VERSION = "1.0.7-probe"
 
 MASK_SIZE = 432
 SUPERSAMPLE = 4
@@ -49,11 +49,13 @@ EXPECTED_CONFIGS = {
     "ConfigIconMask": ONE_UI_MASK_PATH,
 }
 
+# Diagnostic-only 8% global artwork zoom around the 90x90 icon centre.
+# This is deliberately global: an MTZ PointsMapping has no per-app condition.
 EXPECTED_POINTS_MAPPING = (
-    {"fromX": "0.0", "fromY": "0.0", "toX": "0.0", "toY": "0.0"},
-    {"fromX": "0.0", "fromY": "90.0", "toX": "0.0", "toY": "90.0"},
-    {"fromX": "90.0", "fromY": "90.0", "toX": "90.0", "toY": "90.0"},
-    {"fromX": "90.0", "fromY": "0.0", "toX": "90.0", "toY": "0.0"},
+    {"fromX": "0.0", "fromY": "0.0", "toX": "-3.6", "toY": "-3.6"},
+    {"fromX": "0.0", "fromY": "90.0", "toX": "-3.6", "toY": "93.6"},
+    {"fromX": "90.0", "fromY": "90.0", "toX": "93.6", "toY": "93.6"},
+    {"fromX": "90.0", "fromY": "0.0", "toX": "93.6", "toY": "-3.6"},
 )
 
 
@@ -122,17 +124,17 @@ def make_config_path() -> str:
 
 
 def make_transform_config() -> bytes:
-    """Keep the stable mask/layer contract, with no decorative layer composition."""
+    """Keep the One UI mask and apply a small global artwork-scale probe."""
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <IconTransform>
     <Config name="SupportLayerIcon" value="false"/>
     <Config name="UseDynamicIcon" value="true"/>
     <Config name="ConfigIconMask" value="{make_config_path()}"/>
     <PointsMapping>
-        <Point fromX="0.0" fromY="0.0" toX="0.0" toY="0.0"/>
-        <Point fromX="0.0" fromY="90.0" toX="0.0" toY="90.0"/>
-        <Point fromX="90.0" fromY="90.0" toX="90.0" toY="90.0"/>
-        <Point fromX="90.0" fromY="0.0" toX="90.0" toY="0.0"/>
+        <Point fromX="0.0" fromY="0.0" toX="-3.6" toY="-3.6"/>
+        <Point fromX="0.0" fromY="90.0" toX="-3.6" toY="93.6"/>
+        <Point fromX="90.0" fromY="90.0" toX="93.6" toY="93.6"/>
+        <Point fromX="90.0" fromY="0.0" toX="93.6" toY="-3.6"/>
     </PointsMapping>
 </IconTransform>
 """
@@ -148,7 +150,7 @@ def make_description() -> bytes:
     <author><![CDATA[{THEME_AUTHOR}]]></author>
     <designer><![CDATA[{THEME_AUTHOR}]]></designer>
     <title><![CDATA[{THEME_TITLE}]]></title>
-    <description><![CDATA[Exact One UI Home squircle contour. Original app artwork is preserved.]]></description>
+    <description><![CDATA[Experimental 8% global icon artwork zoom with exact One UI Home squircle contour.]]></description>
     <authors>
         <author locale="en_US"><![CDATA[{THEME_AUTHOR}]]></author>
         <author locale="pt_BR"><![CDATA[{THEME_AUTHOR}]]></author>
@@ -162,8 +164,8 @@ def make_description() -> bytes:
         <title locale="pt_BR"><![CDATA[{THEME_TITLE}]]></title>
     </titles>
     <descriptions>
-        <description locale="en_US"><![CDATA[Exact One UI Home squircle contour. Keeps original app artwork.]]></description>
-        <description locale="pt_BR"><![CDATA[Contorno squircle exato do One UI Home. Mantém a arte original dos aplicativos.]]></description>
+        <description locale="en_US"><![CDATA[Experimental 8% global icon artwork zoom. Test build; some icons may crop.]]></description>
+        <description locale="pt_BR"><![CDATA[Ampliação global experimental de 8% da arte dos ícones. Versão de teste; alguns ícones podem ser cortados.]]></description>
     </descriptions>
     <miuiAdapterVersion/>
 </theme>
@@ -178,7 +180,7 @@ def make_preview() -> bytes:
     draw = ImageDraw.Draw(preview)
     font = ImageFont.load_default()
     draw.text((48, 42), "EXACT ONE UI HOME ICON SHAPE", fill="#f9fafb", font=font)
-    draw.text((48, 72), "Same four Bézier curves • original artwork preserved", fill="#9ca3af", font=font)
+    draw.text((48, 72), "Same One UI mask • experimental 8% global artwork zoom", fill="#9ca3af", font=font)
 
     colors = ["#2563eb", "#16a34a", "#9333ea", "#ea580c"]
     labels = ["PHONE", "FILES", "CAMERA", "SETTINGS"]
@@ -203,7 +205,7 @@ def make_preview() -> bytes:
 
     draw.text(
         (48, height - 48),
-        "One UI Bézier mask • no border, background or pattern artwork",
+        "One UI Bézier mask • global 8% artwork zoom probe",
         fill="#9ca3af",
         font=font,
     )
