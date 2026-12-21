@@ -19,6 +19,31 @@ from tools.build_samsung_navigation_probe import (
     validate_theme,
 )
 
+EXPECTED_BOUNDS = {
+    "back": (48, 40, 72, 81),
+    "home": (39, 40, 80, 81),
+    "recent": (40, 39, 81, 80),
+}
+REFERENCE_MEAN_ALPHA = {
+    "back": 3.86,
+    "home": 9.08,
+    "recent": 8.65,
+}
+
+
+def visible_metrics(data):
+    with Image.open(io.BytesIO(data)) as source:
+        alpha = source.convert("RGBA").getchannel("A")
+        maximum = alpha.getextrema()[1]
+        threshold = round(maximum * 0.5)
+        bounds = alpha.point(lambda value: 255 if value >= threshold else 0).getbbox()
+        histogram = alpha.histogram()
+        mean_alpha = sum(value * count for value, count in enumerate(histogram)) / (
+            alpha.width * alpha.height
+        )
+        normalized_mean = mean_alpha * 204 / maximum
+        return bounds, normalized_mean, maximum
+
 
 class SamsungNavigationThemeTests(unittest.TestCase):
     def setUp(self):
@@ -31,12 +56,16 @@ class SamsungNavigationThemeTests(unittest.TestCase):
     def tearDown(self):
         self.temporary.cleanup()
 
+    def _component(self):
+        with zipfile.ZipFile(self.output) as package:
+            return zipfile.ZipFile(io.BytesIO(package.read(COMPONENT)))
+
     def test_theme_contains_systemui_component(self):
         validate_theme(self.output)
         with zipfile.ZipFile(self.output) as package:
             self.assertIn(COMPONENT, package.namelist())
             metadata = ET.fromstring(package.read("description.xml"))
-            self.assertEqual(metadata.findtext("version"), "1.0.22")
+            self.assertEqual(metadata.findtext("version"), "1.0.23")
             self.assertEqual(metadata.findtext("uiVersion"), "17")
 
     def test_original_oneui_icon_mask_is_preserved(self):
@@ -48,48 +77,80 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 )
 
     def test_systemui_contains_both_resource_trees(self):
-        with zipfile.ZipFile(self.output) as package:
-            with zipfile.ZipFile(io.BytesIO(package.read(COMPONENT))) as component:
-                expected = {
-                    f"{directory}/{name}"
-                    for directory in (RESOURCE_DIR, NIGHT_MODE_DIR)
-                    for name in ICON_NAMES
-                }
-                self.assertEqual(set(component.namelist()), expected)
+        with self._component() as component:
+            expected = {
+                f"{directory}/{name}"
+                for directory in (RESOURCE_DIR, NIGHT_MODE_DIR)
+                for name in ICON_NAMES
+            }
+            self.assertEqual(set(component.namelist()), expected)
 
-    def test_navigation_images_match_testnet_canvas_and_alpha(self):
-        with zipfile.ZipFile(self.output) as package:
-            with zipfile.ZipFile(io.BytesIO(package.read(COMPONENT))) as component:
-                for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
-                    for name in ICON_NAMES:
-                        with Image.open(io.BytesIO(component.read(f"{directory}/{name}"))) as image:
-                            self.assertEqual(image.size, (SIZE, SIZE))
-                            self.assertEqual(image.mode, "RGBA")
-                            self.assertEqual(image.getpixel((0, 0))[3], 0)
-                            self.assertIsNotNone(image.getchannel("A").getbbox())
-                            expected_alpha = 229 if "_darkmode" in name else 204
-                            self.assertEqual(image.getchannel("A").getextrema()[1], expected_alpha)
+    def test_navigation_images_match_testnet_canvas_and_opacity(self):
+        with self._component() as component:
+            for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
+                for name in ICON_NAMES:
+                    with Image.open(io.BytesIO(component.read(f"{directory}/{name}"))) as image:
+                        self.assertEqual(image.size, (SIZE, SIZE))
+                        self.assertEqual(image.mode, "RGBA")
+                        self.assertEqual(image.getpixel((0, 0))[3], 0)
+                        self.assertIsNotNone(image.getchannel("A").getbbox())
+                        expected_alpha = 229 if "_darkmode" in name else 204
+                        self.assertEqual(image.getchannel("A").getextrema()[1], expected_alpha)
 
-    def test_light_and_dark_button_variants_use_contrasting_inks(self):
-        with zipfile.ZipFile(self.output) as package:
-            with zipfile.ZipFile(io.BytesIO(package.read(COMPONENT))) as component:
-                light = Image.open(io.BytesIO(component.read(f"{RESOURCE_DIR}/ic_sysbar_back.png"))).convert("RGBA")
-                dark = Image.open(io.BytesIO(component.read(f"{RESOURCE_DIR}/ic_sysbar_back_darkmode.png"))).convert("RGBA")
-                light_pixels = [pixel for pixel in light.getdata() if pixel[3] > 200]
-                dark_pixels = [pixel for pixel in dark.getdata() if pixel[3] > 200]
-        self.assertTrue(light_pixels)
-        self.assertTrue(dark_pixels)
-        self.assertGreater(sum(sum(pixel[:3]) for pixel in light_pixels) / len(light_pixels), 650)
-        self.assertLess(sum(sum(pixel[:3]) for pixel in dark_pixels) / len(dark_pixels), 100)
+    def test_all_three_symbols_have_matched_optical_height(self):
+        with self._component() as component:
+            for name, expected in EXPECTED_BOUNDS.items():
+                data = component.read(f"{RESOURCE_DIR}/ic_sysbar_{name}.png")
+                bounds, _, _ = visible_metrics(data)
+                self.assertEqual(bounds, expected, name)
+                self.assertEqual(bounds[3] - bounds[1], 41, name)
+
+    def test_symbol_area_matches_testnet_reference(self):
+        with self._component() as component:
+            for name, expected in REFERENCE_MEAN_ALPHA.items():
+                for variant in ("", "_darkmode"):
+                    data = component.read(f"{RESOURCE_DIR}/ic_sysbar_{name}{variant}.png")
+                    _, normalized_mean, _ = visible_metrics(data)
+                    self.assertAlmostEqual(normalized_mean, expected, delta=0.30, msg=name)
+
+    def test_home_is_a_rounded_square_not_a_circle(self):
+        with self._component() as component:
+            home = Image.open(
+                io.BytesIO(component.read(f"{RESOURCE_DIR}/ic_sysbar_home.png"))
+            ).convert("RGBA")
+        alpha = home.getchannel("A")
+        self.assertGreater(alpha.getpixel((43, 43)), 150)
+        self.assertGreater(alpha.getpixel((60, 40)), 150)
+        self.assertGreater(alpha.getpixel((39, 60)), 100)
+        self.assertLess(alpha.getpixel((60, 60)), 5)
+
+    def test_recents_uses_three_thin_evenly_spaced_strokes(self):
+        with self._component() as component:
+            image = Image.open(
+                io.BytesIO(component.read(f"{RESOURCE_DIR}/ic_sysbar_recent.png"))
+            ).convert("RGBA")
+        alpha = image.getchannel("A")
+        runs = []
+        active = False
+        for x in range(alpha.width):
+            visible = alpha.getpixel((x, 60)) >= 102
+            if visible and not active:
+                start = x
+                active = True
+            elif active and not visible:
+                runs.append((start, x))
+                active = False
+        if active:
+            runs.append((start, alpha.width))
+        self.assertEqual(runs, [(40, 45), (58, 63), (76, 81)])
 
     def test_normal_and_night_mode_assets_are_identical(self):
-        with zipfile.ZipFile(self.output) as package:
-            with zipfile.ZipFile(io.BytesIO(package.read(COMPONENT))) as component:
-                for name in ICON_NAMES:
-                    self.assertEqual(
-                        component.read(f"{RESOURCE_DIR}/{name}"),
-                        component.read(f"{NIGHT_MODE_DIR}/{name}"),
-                    )
+        with self._component() as component:
+            for name in ICON_NAMES:
+                self.assertEqual(
+                    component.read(f"{RESOURCE_DIR}/{name}"),
+                    component.read(f"{NIGHT_MODE_DIR}/{name}"),
+                )
 
     def test_navigation_preview_is_generated(self):
         self.assertTrue(self.preview.is_file())

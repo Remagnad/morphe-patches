@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Samsung-style navigation buttons using the tested HyperOS 3 resource layout."""
+"""Build Samsung-style navigation buttons using the measured One UI proportions."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.22"
+VERSION = "1.0.23"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -54,23 +54,34 @@ def _draw_line(
 
 
 def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
-    """Create one Samsung-style glyph on the 40dp xxhdpi canvas used by Testnet."""
+    """Draw balanced One UI-style glyphs against the measured Testnet proportions."""
     canvas_size = SIZE * SUPERSAMPLE
     image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
 
     if kind == "back":
-        _draw_line(draw, [(70, 39), (49, 60), (70, 81)], color, 5)
+        # 24 × 41 px visible bounds on the 120 px canvas.
+        _draw_line(draw, [(69, 42), (50, 60), (69, 78)], color, 5)
     elif kind == "home":
-        stroke = 6 * SUPERSAMPLE
-        draw.ellipse(
-            (39 * SUPERSAMPLE, 39 * SUPERSAMPLE, 81 * SUPERSAMPLE, 81 * SUPERSAMPLE),
+        # Samsung Home is a rounded square, not a circular ring.
+        draw.rounded_rectangle(
+            (39 * SUPERSAMPLE, 40 * SUPERSAMPLE, 80 * SUPERSAMPLE, 81 * SUPERSAMPLE),
+            radius=11 * SUPERSAMPLE,
             outline=color,
-            width=stroke,
+            width=5 * SUPERSAMPLE,
         )
     elif kind == "recent":
-        for x in (38, 60, 82):
-            _draw_line(draw, [(x, 35), (x, 85)], color, 6)
+        # Three slim square-ended strokes, with the same optical height as Home.
+        for x in (40, 58, 76):
+            draw.rectangle(
+                (
+                    x * SUPERSAMPLE,
+                    39 * SUPERSAMPLE,
+                    (x + 5) * SUPERSAMPLE - 1,
+                    80 * SUPERSAMPLE - 1,
+                ),
+                fill=color,
+            )
     else:
         raise ValueError(f"Unknown navigation icon: {kind}")
 
@@ -100,7 +111,7 @@ def make_component() -> bytes:
 
 
 def make_preview() -> bytes:
-    """Render the Samsung-style three-button layout on a dark navigation strip."""
+    """Render the balanced three-button layout on a dark navigation strip."""
     width, height = 540, 160
     image = Image.new("RGBA", (width, height), (24, 25, 27, 255))
     order = ("recent", "home", "back")
@@ -125,14 +136,14 @@ def rewrite_description(source: bytes) -> bytes:
     description = root.find("description")
     if description is None:
         raise ValueError("Missing main theme description")
-    description.text = "One UI squircle with Samsung-style navigation buttons for HyperOS 3."
+    description.text = "One UI squircle with balanced Samsung-style navigation buttons."
 
     descriptions = root.find("descriptions")
     if descriptions is None:
         raise ValueError("Missing localized theme descriptions")
     localized = {
-        "en_US": "One UI squircle with Samsung-style Back, Home and Recents buttons.",
-        "pt_BR": "Squircle One UI com botões de navegação no estilo Samsung.",
+        "en_US": "One UI squircle with balanced Samsung-style Back, Home and Recents buttons.",
+        "pt_BR": "Squircle One UI com botões de navegação Samsung em proporções equilibradas.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -143,7 +154,7 @@ def rewrite_description(source: bytes) -> bytes:
 
 
 def build_theme(output: Path, preview_output: Path | None = None) -> Path:
-    """Extend the tested 1.0.20 package with the verified HyperOS 3 SystemUI layout."""
+    """Extend the tested 1.0.20 package with the refined HyperOS 3 SystemUI layout."""
     output.parent.mkdir(parents=True, exist_ok=True)
     baseline = output.parent / ".samsung-squircle-1.0.20-baseline.mtz"
     build_icon_fit(baseline)
@@ -235,7 +246,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.22-samsung-navigation.mtz"),
+        default=Path("dist/samsung-squircle-1.0.23-samsung-navigation.mtz"),
     )
     parser.add_argument(
         "--preview-output",

@@ -1,22 +1,28 @@
-# Samsung-style navigation buttons — 1.0.22
+# Samsung-style navigation buttons — 1.0.23
 
-This build follows the resource layout found in the Testnet theme that was confirmed to work on HyperOS 3.
+This revision refines the artwork using Samsung's Galaxy S26 navigation illustration and the working Testnet HOS3 assets as visual references.
 
-## SystemUI resources
+## Visual geometry
 
-The MTZ contains the six navigation resources in both locations:
+All three glyphs use a 120 × 120 px transparent canvas (40dp at xxhdpi) and share the same optical center.
+
+- **Recents:** three slim, square-ended vertical strokes. Visible bounds: 41 × 41 px.
+- **Home:** rounded-square outline with curved corners, not a circle. Visible bounds: 41 × 41 px.
+- **Back:** compact left-facing chevron. Visible bounds: 24 × 41 px.
+
+The build tests compare each symbol's visible bounds and normalized alpha coverage against the decoded Testnet assets. This avoids treating a large canvas or stroke count as equivalent to visual size.
+
+Light and dark variants retain the tested 80% and 90% maximum opacity.
+
+## HyperOS 3 resource paths
+
+The six resources are written in both:
 
 - res/drawable-xxhdpi/
 - nightmode/res/drawable-xxhdpi/
 
-Each location contains Back, Home and Recents in normal and dark-mode variants. The PNG canvas is 120×120 px (40dp at xxhdpi), matching the dimensions found in Testnet. Normal assets use white artwork with 80% maximum alpha; dark-mode assets use black artwork with 90% maximum alpha.
-
-The button artwork keeps the Samsung-inspired outline style: a slim chevron, a hollow circular Home button and three vertical Recents strokes. No navigation-bar background or dimensions are changed.
-
-## Button order
-
-The theme changes button artwork, not the system key order. To match Samsung's default left-to-right layout (Recents, Home, Back), enable **Mirror buttons** under Settings → Home screen → System navigation → Buttons, if that option is available on the installed HyperOS build.
+The files remain identical between the two trees, following the working Testnet package layout.
 
 ## Preserved
 
-The 1.0.20 icon pipeline and original One UI mask are byte-identical. Only the theme version/description and the SystemUI navigation component are changed.
+The 1.0.20 icon pipeline and original One UI icon mask remain byte-identical. The navigation-bar background, dimensions and button order are not changed.
