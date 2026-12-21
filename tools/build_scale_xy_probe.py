@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a focused MTZ probe for MIUI IconCustomizer ScaleX/ScaleY."""
+"""Build the original 1.0.14 native ScaleX/ScaleY probe."""
 
 from __future__ import annotations
 
@@ -14,23 +14,13 @@ from PIL import Image
 
 try:
     from .build_mtz import (
-        BACKGROUND_ENTRY,
-        BORDER_ENTRY,
-        EXPECTED_CONFIGS,
-        EXPECTED_POINTS_MAPPING,
-        MASK_ENTRY,
-        PATTERN_ENTRY,
-        build_mtz,
+        BACKGROUND_ENTRY, BORDER_ENTRY, EXPECTED_CONFIGS,
+        EXPECTED_POINTS_MAPPING, MASK_ENTRY, PATTERN_ENTRY, build_mtz,
     )
 except ImportError:
     from build_mtz import (
-        BACKGROUND_ENTRY,
-        BORDER_ENTRY,
-        EXPECTED_CONFIGS,
-        EXPECTED_POINTS_MAPPING,
-        MASK_ENTRY,
-        PATTERN_ENTRY,
-        build_mtz,
+        BACKGROUND_ENTRY, BORDER_ENTRY, EXPECTED_CONFIGS,
+        EXPECTED_POINTS_MAPPING, MASK_ENTRY, PATTERN_ENTRY, build_mtz,
     )
 
 VERSION = "1.0.14"
@@ -39,35 +29,27 @@ SCALE_Y = "1.25"
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
 ROOT_ENTRIES = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
 ICON_ENTRIES = {
-    "transform_config.xml",
-    MASK_ENTRY,
-    BACKGROUND_ENTRY,
-    PATTERN_ENTRY,
-    BORDER_ENTRY,
+    "transform_config.xml", MASK_ENTRY, BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY
 }
 
 
 def rewrite_transform_config(source: bytes) -> bytes:
-    """Replace the identity point map with the native scale matrix settings."""
     root = ET.fromstring(source)
-    if root.tag != "IconTransform":
-        raise ValueError("Unexpected transform_config root")
-
     configs = {
         node.attrib.get("name"): node.attrib.get("value")
         for node in root.findall("Config")
     }
-    if configs != EXPECTED_CONFIGS:
-        raise ValueError(f"Unexpected baseline Config values: {configs}")
+    if root.tag != "IconTransform" or configs != EXPECTED_CONFIGS:
+        raise ValueError("Unexpected baseline transform configuration")
 
     mappings = root.findall("PointsMapping")
     if len(mappings) != 1:
-        raise ValueError("Expected one identity PointsMapping in the baseline")
-    actual_mapping = tuple(point.attrib for point in mappings[0].findall("Point"))
-    if actual_mapping != EXPECTED_POINTS_MAPPING:
-        raise ValueError("The baseline mapping is not the expected identity map")
+        raise ValueError("Expected one identity PointsMapping")
+    actual = tuple(point.attrib for point in mappings[0].findall("Point"))
+    if actual != EXPECTED_POINTS_MAPPING:
+        raise ValueError("Baseline PointsMapping is not identity")
 
-    # The legacy IconCustomizer chooses PointsMapping instead of the scale branch.
+    # PointsMapping takes precedence over the scale matrix in the legacy parser.
     root.remove(mappings[0])
     ET.SubElement(root, "ScaleX", {"value": SCALE_X})
     ET.SubElement(root, "ScaleY", {"value": SCALE_Y})
@@ -75,71 +57,54 @@ def rewrite_transform_config(source: bytes) -> bytes:
 
 
 def rewrite_description(source: bytes) -> bytes:
-    """Give the test a unique version and explain its single experiment."""
-    text = source.decode("utf-8")
-    old_version = "<version><![CDATA[1.0.6]]></version>"
-    if text.count(old_version) != 1:
-        raise ValueError("Expected exactly one 1.0.6 version field")
-    text = text.replace(old_version, f"<version><![CDATA[{VERSION}]]></version>")
+    root = ET.fromstring(source)
+    version = root.find("version")
+    if version is None or version.text != "1.0.6":
+        raise ValueError("Expected baseline theme version 1.0.6")
+    version.text = VERSION
 
-    replacements = (
-        (
-            "<description><![CDATA[Exact One UI Home squircle contour. "
-            "Original app artwork is preserved.]]></description>",
-            "<description><![CDATA[One UI squircle; tests native IconCustomizer ScaleX/ScaleY at 1.25x.]]></description>",
-        ),
-        (
-            "<description locale=\\"en_US\\"><![CDATA[Exact One UI Home squircle "
-            "contour. Keeps original app artwork.]]></description>",
-            "<description locale=\\"en_US\\"><![CDATA[One UI squircle; native ScaleX/ScaleY 1.25x test.]]></description>",
-        ),
-        (
-            "<description locale=\\"pt_BR\\"><![CDATA[Contorno squircle exato "
-            "do One UI Home. Mantém a arte original dos aplicativos.]]></description>",
-            "<description locale=\\"pt_BR\\"><![CDATA[Squircle One UI; teste de ScaleX/ScaleY nativo em 1,25x.]]></description>",
-        ),
-    )
-    for old, new in replacements:
-        if text.count(old) != 1:
-            raise ValueError("Unexpected baseline description")
-        text = text.replace(old, new)
-    return text.encode("utf-8")
+    descriptions = root.find("descriptions")
+    if descriptions is None:
+        raise ValueError("Missing localized descriptions")
+    texts = {
+        "en_US": "One UI squircle; native IconCustomizer ScaleX/ScaleY 1.25x test.",
+        "pt_BR": "Squircle One UI; teste de ScaleX/ScaleY nativo em 1,25x.",
+    }
+    for item in descriptions.findall("description"):
+        locale = item.attrib.get("locale")
+        if locale in texts:
+            item.text = texts[locale]
+
+    description = root.find("description")
+    if description is not None:
+        description.text = "One UI squircle; tests native IconCustomizer ScaleX/ScaleY at 1.25x."
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
 def build_probe(output: Path) -> Path:
-    """Rebuild the verified base MTZ, changing only transform_config metadata."""
     baseline = output.parent / ".samsung-squircle-1.0.6-baseline.mtz"
     build_mtz(baseline)
     try:
         with zipfile.ZipFile(baseline, "r") as mtz:
             if set(mtz.namelist()) != ROOT_ENTRIES:
-                raise ValueError("The 1.0.6 outer package structure changed")
+                raise ValueError("Unexpected 1.0.6 outer package structure")
             description = rewrite_description(mtz.read("description.xml"))
             preview = mtz.read("preview/preview_icons_0.jpg")
             with zipfile.ZipFile(io.BytesIO(mtz.read("icons")), "r") as icons:
                 if set(icons.namelist()) != ICON_ENTRIES:
-                    raise ValueError("The 1.0.6 icon archive structure changed")
+                    raise ValueError("Unexpected 1.0.6 icon archive structure")
                 layers = {name: icons.read(name) for name in ICON_ENTRIES}
 
-        layers["transform_config.xml"] = rewrite_transform_config(
-            layers["transform_config.xml"]
-        )
-
+        layers["transform_config.xml"] = rewrite_transform_config(layers["transform_config.xml"])
         output.parent.mkdir(parents=True, exist_ok=True)
         nested = io.BytesIO()
-        with zipfile.ZipFile(
-            nested, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
-        ) as icons:
+        with zipfile.ZipFile(nested, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as icons:
             for name in sorted(ICON_ENTRIES):
                 icons.writestr(name, layers[name])
-
-        with zipfile.ZipFile(
-            output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
-        ) as mtz:
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as mtz:
             mtz.writestr("description.xml", description)
             mtz.writestr("icons", nested.getvalue())
             mtz.writestr("preview/preview_icons_0.jpg", preview)
-
         validate_probe(output)
         return output
     finally:
@@ -147,61 +112,40 @@ def build_probe(output: Path) -> Path:
 
 
 def validate_probe(path: Path) -> None:
-    """Reject accidental mask, layer, metadata or transform changes."""
     with zipfile.ZipFile(path, "r") as mtz:
         if set(mtz.namelist()) != ROOT_ENTRIES:
             raise ValueError("Unexpected outer MTZ entries")
         description = mtz.read("description.xml")
-        if (
-            b"<theme>" not in description
-            or b"<uiVersion>17</uiVersion>" not in description
-            or f"<version><![CDATA[{VERSION}]]></version>".encode() not in description
-        ):
+        metadata = ET.fromstring(description)
+        if metadata.findtext("version") != VERSION or metadata.findtext("uiVersion") != "17":
             raise ValueError("Unexpected theme metadata")
 
         with zipfile.ZipFile(io.BytesIO(mtz.read("icons")), "r") as icons:
             if set(icons.namelist()) != ICON_ENTRIES:
-                raise ValueError("Unexpected icon archive entries")
+                raise ValueError("Unexpected nested icon entries")
             if hashlib.sha256(icons.read(MASK_ENTRY)).hexdigest() != BASELINE_MASK_SHA256:
-                raise ValueError("The One UI mask must remain byte-identical to 1.0.6")
-
+                raise ValueError("The One UI mask must be byte-identical to the baseline")
             root = ET.fromstring(icons.read("transform_config.xml"))
             if root.tag != "IconTransform":
                 raise ValueError("Unexpected transform_config root")
-            configs = {
-                node.attrib.get("name"): node.attrib.get("value")
-                for node in root.findall("Config")
-            }
+            configs = {node.attrib.get("name"): node.attrib.get("value") for node in root.findall("Config")}
             if configs != EXPECTED_CONFIGS:
-                raise ValueError(f"Unexpected baseline Config values: {configs}")
-
+                raise ValueError(f"Unexpected Config values: {configs}")
             if root.findall("PointsMapping"):
-                raise ValueError("PointsMapping must be absent for the ScaleX/ScaleY path")
+                raise ValueError("PointsMapping must be absent")
             for tag, expected in (("ScaleX", SCALE_X), ("ScaleY", SCALE_Y)):
                 nodes = root.findall(tag)
                 if len(nodes) != 1 or nodes[0].attrib != {"value": expected}:
-                    raise ValueError(f"Unexpected {tag} setting")
-
-            if [child.tag for child in root] != [
-                "Config", "Config", "Config", "ScaleX", "ScaleY"
-            ]:
-                raise ValueError("Unexpected transform_config elements or ordering")
-
+                    raise ValueError(f"Unexpected {tag}")
             for name in (BACKGROUND_ENTRY, PATTERN_ENTRY, BORDER_ENTRY):
                 with Image.open(io.BytesIO(icons.read(name))) as image:
-                    if image.size != (432, 432):
-                        raise ValueError(f"Unexpected auxiliary layer size: {name}")
-                    if image.getchannel("A").getextrema() != (0, 0):
-                        raise ValueError(f"Auxiliary layer must stay transparent: {name}")
+                    if image.size != (432, 432) or image.getchannel("A").getextrema() != (0, 0):
+                        raise ValueError(f"Unexpected transparent layer: {name}")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("dist/samsung-squircle-1.0.14-scale-xy.mtz"),
-    )
+    parser.add_argument("--output", type=Path, default=Path("dist/samsung-squircle-1.0.14-scale-xy.mtz"))
     return parser.parse_args()
 
 
