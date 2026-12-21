@@ -1,28 +1,21 @@
-# Samsung-style navigation buttons — 1.0.23
+# Samsung-style navigation buttons — 1.0.24
 
-This revision refines the artwork using Samsung's Galaxy S26 navigation illustration and the working Testnet HOS3 assets as visual references.
+This revision makes the three navigation symbols approximately 10% larger than 1.0.23 and opens the visual gaps between them.
 
-## Visual geometry
+## Geometry
 
-All three glyphs use a 120 × 120 px transparent canvas (40dp at xxhdpi) and share the same optical center.
+The PNG canvas remains 120 × 120 px (40dp at xxhdpi). The visible glyphs are 45 px tall, up from 41 px in 1.0.23.
 
-- **Recents:** three slim, square-ended vertical strokes. Visible bounds: 41 × 41 px.
-- **Home:** rounded-square outline with curved corners, not a circle. Visible bounds: 41 × 41 px.
-- **Back:** compact left-facing chevron. Visible bounds: 24 × 41 px.
+- Recents: 45 × 45 px, shifted 8 px left.
+- Home: 45 × 45 px, kept centered.
+- Back: 27 × 45 px, shifted 8 px right.
 
-The build tests compare each symbol's visible bounds and normalized alpha coverage against the decoded Testnet assets. This avoids treating a large canvas or stroke count as equivalent to visual size.
+The outward shifts assume the Samsung button order: Recents, Home, Back. They move the artwork inside each existing icon canvas; they do not change the operating system's button slots or navigation-bar dimensions.
 
-Light and dark variants retain the tested 80% and 90% maximum opacity.
+## HyperOS 3 resources
 
-## HyperOS 3 resource paths
-
-The six resources are written in both:
-
-- res/drawable-xxhdpi/
-- nightmode/res/drawable-xxhdpi/
-
-The files remain identical between the two trees, following the working Testnet package layout.
+The six normal and dark-mode resources are written in both res/drawable-xxhdpi/ and nightmode/res/drawable-xxhdpi/. Normal and night-mode images remain byte-identical.
 
 ## Preserved
 
-The 1.0.20 icon pipeline and original One UI icon mask remain byte-identical. The navigation-bar background, dimensions and button order are not changed.
+The 1.0.20 icon pipeline and original One UI icon mask remain byte-identical. The navigation-bar background and system layout are not replaced.

@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and validate Samsung navigation theme 1.0.23
+    name: Build and validate Samsung navigation theme 1.0.24
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,7 +31,7 @@ jobs:
       - name: Build MTZ and preview
         run: |
           python tools/build_samsung_navigation_probe.py \
-            --output dist/samsung-squircle-1.0.23-samsung-navigation.mtz \
+            --output dist/samsung-squircle-1.0.24-samsung-navigation.mtz \
             --preview-output dist/samsung-navigation-preview.png
 
       - name: Run tests
@@ -40,9 +40,9 @@ jobs:
       - name: Upload MTZ and preview
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-squircle-1.0.23-samsung-navigation
+          name: samsung-squircle-1.0.24-samsung-navigation
           path: |
-            dist/samsung-squircle-1.0.23-samsung-navigation.mtz
+            dist/samsung-squircle-1.0.24-samsung-navigation.mtz
             dist/samsung-navigation-preview.png
           if-no-files-found: error
           retention-days: 30

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Samsung-style navigation buttons using the measured One UI proportions."""
+"""Build slightly larger, more widely spaced Samsung-style navigation buttons."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.23"
+VERSION = "1.0.24"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -36,6 +36,7 @@ SIZE = 120
 SUPERSAMPLE = 4
 LIGHT_COLOR = (255, 255, 255, 204)
 DARK_COLOR = (0, 0, 0, 229)
+OUTWARD_SHIFT = 8
 
 
 def _draw_line(
@@ -54,31 +55,38 @@ def _draw_line(
 
 
 def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
-    """Draw balanced One UI-style glyphs against the measured Testnet proportions."""
+    """Create a 45 px-high glyph and move the side buttons outward from Home."""
     canvas_size = SIZE * SUPERSAMPLE
     image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
 
     if kind == "back":
-        # 24 × 41 px visible bounds on the 120 px canvas.
-        _draw_line(draw, [(69, 42), (50, 60), (69, 78)], color, 5)
+        # Right-side Samsung order: move Back 8 px away from the center button.
+        shift = OUTWARD_SHIFT
+        _draw_line(
+            draw,
+            [(69 + shift, 40), (50 + shift, 60), (69 + shift, 80)],
+            color,
+            5,
+        )
     elif kind == "home":
-        # Samsung Home is a rounded square, not a circular ring.
+        # Keep Home centered and retain the rounded-square One UI shape.
         draw.rounded_rectangle(
-            (39 * SUPERSAMPLE, 40 * SUPERSAMPLE, 80 * SUPERSAMPLE, 81 * SUPERSAMPLE),
-            radius=11 * SUPERSAMPLE,
+            (37 * SUPERSAMPLE, 37 * SUPERSAMPLE, 82 * SUPERSAMPLE, 82 * SUPERSAMPLE),
+            radius=12 * SUPERSAMPLE,
             outline=color,
             width=5 * SUPERSAMPLE,
         )
     elif kind == "recent":
-        # Three slim square-ended strokes, with the same optical height as Home.
-        for x in (40, 58, 76):
+        # Left-side Samsung order: move Recents 8 px away from the center button.
+        shift = OUTWARD_SHIFT
+        for x in (40 - shift, 60 - shift, 80 - shift):
             draw.rectangle(
                 (
                     x * SUPERSAMPLE,
-                    39 * SUPERSAMPLE,
+                    37 * SUPERSAMPLE,
                     (x + 5) * SUPERSAMPLE - 1,
-                    80 * SUPERSAMPLE - 1,
+                    82 * SUPERSAMPLE - 1,
                 ),
                 fill=color,
             )
@@ -111,7 +119,7 @@ def make_component() -> bytes:
 
 
 def make_preview() -> bytes:
-    """Render the balanced three-button layout on a dark navigation strip."""
+    """Render the enlarged, outward-spaced icons in Samsung's Recents/Home/Back order."""
     width, height = 540, 160
     image = Image.new("RGBA", (width, height), (24, 25, 27, 255))
     order = ("recent", "home", "back")
@@ -136,14 +144,14 @@ def rewrite_description(source: bytes) -> bytes:
     description = root.find("description")
     if description is None:
         raise ValueError("Missing main theme description")
-    description.text = "One UI squircle with balanced Samsung-style navigation buttons."
+    description.text = "One UI squircle with larger, more widely spaced Samsung-style navigation buttons."
 
     descriptions = root.find("descriptions")
     if descriptions is None:
         raise ValueError("Missing localized theme descriptions")
     localized = {
-        "en_US": "One UI squircle with balanced Samsung-style Back, Home and Recents buttons.",
-        "pt_BR": "Squircle One UI com botões de navegação Samsung em proporções equilibradas.",
+        "en_US": "One UI squircle with larger, more widely spaced Back, Home and Recents buttons.",
+        "pt_BR": "Squircle One UI com botões de navegação maiores e mais espaçados.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -185,7 +193,7 @@ def build_theme(output: Path, preview_output: Path | None = None) -> Path:
 
 
 def validate_theme(path: Path) -> None:
-    """Validate the preserved icon pipeline and both HyperOS 3 resource trees."""
+    """Validate the icon pipeline, optical size and both HyperOS 3 resource trees."""
     with zipfile.ZipFile(path, "r") as package:
         expected_root = {"description.xml", "icons", COMPONENT, "preview/preview_icons_0.jpg"}
         if set(package.namelist()) != expected_root:
@@ -246,7 +254,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.23-samsung-navigation.mtz"),
+        default=Path("dist/samsung-squircle-1.0.24-samsung-navigation.mtz"),
     )
     parser.add_argument(
         "--preview-output",
