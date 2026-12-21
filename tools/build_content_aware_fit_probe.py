@@ -195,7 +195,7 @@ def validate_probe(path: Path) -> None:
                 "PointsMapping": TARGET_MAPPING,
                 "BasedOnContent": "true",
                 "ContentKeepAspectRatio": "true",
-                "MinVisibleAlpha": "50",
+                "MinVisibleAlpha": "1",
             }
             if params != expected:
                 raise ValueError(f"Unexpected TransformFilter parameters: {params}")
