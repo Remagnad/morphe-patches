@@ -33,7 +33,7 @@ except ImportError:
         build_mtz,
     )
 
-VERSION = "1.0.17"
+VERSION = "1.0.18"
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
 ROOT_ENTRIES = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
 ICON_ENTRIES = {
@@ -44,8 +44,7 @@ ICON_ENTRIES = {
     BORDER_ENTRY,
 }
 
-# Destination bounds for detected content, expressed in Xiaomi's 0..90 icon grid.
-# 0..90 preserves a full-size bitmap at 1:1 and expands only content with transparent margins.
+# Keep the full viewport; include faint antialiased alpha when detecting content bounds.
 TARGET_MAPPING = "0,0,90,0,90,90,0,90"
 
 
@@ -77,7 +76,7 @@ def rewrite_transform_config(source: bytes) -> bytes:
         ("PointsMapping", TARGET_MAPPING),
         ("BasedOnContent", "true"),
         ("ContentKeepAspectRatio", "true"),
-        ("MinVisibleAlpha", "50"),
+        ("MinVisibleAlpha", "1"),
     )
     for name, value in parameters:
         ET.SubElement(transform, "Param", {"name": name, "value": value})
@@ -96,8 +95,8 @@ def rewrite_description(source: bytes) -> bytes:
     if descriptions is None:
         raise ValueError("Missing localized descriptions")
     texts = {
-        "en_US": "One UI squircle; content-aware per-icon fit to the full icon viewport.",
-        "pt_BR": "Squircle One UI; ajuste individual do conteúdo até a área útil completa.",
+        "en_US": "One UI squircle; full-viewport content fit with soft alpha edges included.",
+        "pt_BR": "Squircle One UI; ajuste por conteúdo incluindo bordas suavizadas quase transparentes.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -106,7 +105,7 @@ def rewrite_description(source: bytes) -> bytes:
 
     description = root.find("description")
     if description is not None:
-        description.text = "One UI squircle with content-aware per-icon fitting to the full icon viewport."
+        description.text = "One UI squircle with per-icon fitting that includes faint antialiased edges."
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
@@ -212,7 +211,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.17-content-aware-fit.mtz"),
+        default=Path("dist/samsung-squircle-1.0.18-content-aware-fit.mtz"),
     )
     return parser.parse_args()
 
