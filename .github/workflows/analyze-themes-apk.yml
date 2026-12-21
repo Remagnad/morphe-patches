@@ -82,6 +82,8 @@ jobs:
           echo "JADX exit code: $STATUS"
           tail -n 15 "$LOG" || true
 
+          # JADX exit 3 means it saved partial output but some classes failed decompilation.
+          # Keep going only after the manifest and source directory pass the checks below.
           if [ "$STATUS" -ne 0 ] && [ "$STATUS" -ne 3 ]; then
             echo "JADX could not load or process the APK (exit $STATUS)." >&2
             exit "$STATUS"
