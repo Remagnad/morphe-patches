@@ -15,7 +15,7 @@ from tools.build_samsung_navigation_probe import (
     NIGHT_MODE_DIR,
     RESOURCE_DIR,
     SIZE,
-    NAVIGATION_KEY_WIDTH_DP,
+    NAVIGATION_LAYOUTS,
     SYSTEMUI_VALUES_PATH,
     build_theme,
     validate_theme,
@@ -71,7 +71,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
         with zipfile.ZipFile(self.output) as package:
             self.assertIn(COMPONENT, package.namelist())
             metadata = ET.fromstring(package.read("description.xml"))
-            self.assertEqual(metadata.findtext("version"), "1.0.32")
+            self.assertEqual(metadata.findtext("version"), "1.0.33")
             self.assertEqual(metadata.findtext("uiVersion"), "17")
 
     def test_original_oneui_icon_mask_is_preserved(self):
@@ -204,18 +204,27 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                     data = component.read(f"{directory}/{name}")
                     self.assertEqual(hashlib.sha256(data).hexdigest(), expected, name)
 
-    def test_theme_values_match_the_plain_xiaomi_catalog_format(self):
+    def test_theme_values_override_all_weighted_navigation_variants(self):
         with self._component() as component:
             values = ET.fromstring(component.read(SYSTEMUI_VALUES_PATH))
             self.assertEqual(values.tag, "MIUI_Theme_Values")
             self.assertEqual(values.attrib, {})
-            dimensions = {
-                node.attrib.get("name"): (node.text or "").strip()
-                for node in values.findall("dimen")
+            layouts = {
+                node.attrib["name"]: (node.text or "").strip()
+                for node in values.findall("string")
             }
-            self.assertEqual(dimensions, {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP})
+            self.assertEqual(layouts, NAVIGATION_LAYOUTS)
+            self.assertEqual(len(layouts), 6)
             self.assertFalse(any(path.startswith("nightmode/") and path.endswith("theme_values.xml")
                                  for path in component.namelist()))
+
+            normal = "left[.18W],recent[1WC];home;back[1WC],right[.18W]"
+            reverse = "left[.18W],back[1WC];home;recent[1WC],right[.18W]"
+            for key in ("config_navBarLayout", "config_navBarLayout_left", "config_navBarLayout_right"):
+                self.assertEqual(layouts[key], normal)
+            for key in ("config_navBarLayout_reverse", "config_navBarLayout_reverse_left",
+                        "config_navBarLayout_reverse_right"):
+                self.assertEqual(layouts[key], reverse)
 
     def test_navigation_preview_is_generated(self):
         self.assertTrue(self.preview.is_file())

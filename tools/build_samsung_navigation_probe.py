@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.32"
+VERSION = "1.0.33"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -36,8 +36,15 @@ SIZE = 120
 SUPERSAMPLE = 4
 LIGHT_COLOR = (255, 255, 255, 204)
 DARK_COLOR = (0, 0, 0, 229)
-NAVIGATION_KEY_WIDTH_DP = "48.000000dp"
 SYSTEMUI_VALUES_PATH = "theme_values.xml"
+NAVIGATION_LAYOUTS = {
+    "config_navBarLayout": "left[.18W],recent[1WC];home;back[1WC],right[.18W]",
+    "config_navBarLayout_left": "left[.18W],recent[1WC];home;back[1WC],right[.18W]",
+    "config_navBarLayout_right": "left[.18W],recent[1WC];home;back[1WC],right[.18W]",
+    "config_navBarLayout_reverse": "left[.18W],back[1WC];home;recent[1WC],right[.18W]",
+    "config_navBarLayout_reverse_left": "left[.18W],back[1WC];home;recent[1WC],right[.18W]",
+    "config_navBarLayout_reverse_right": "left[.18W],back[1WC];home;recent[1WC],right[.18W]"
+}
 
 
 def _draw_line(
@@ -94,10 +101,15 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
 
 
 def make_theme_values() -> bytes:
-    """Use the plain MIUI Theme Editor resource-catalog format."""
-    xml = f"""<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+    """Write the weighted navigation layouts in Xiaomi's theme-values format."""
+    xml = """<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <MIUI_Theme_Values>
-    <dimen name="navigation_key_width">{NAVIGATION_KEY_WIDTH_DP}</dimen>
+    <string name="config_navBarLayout">left[.18W],recent[1WC];home;back[1WC],right[.18W]</string>
+    <string name="config_navBarLayout_left">left[.18W],recent[1WC];home;back[1WC],right[.18W]</string>
+    <string name="config_navBarLayout_right">left[.18W],recent[1WC];home;back[1WC],right[.18W]</string>
+    <string name="config_navBarLayout_reverse">left[.18W],back[1WC];home;recent[1WC],right[.18W]</string>
+    <string name="config_navBarLayout_reverse_left">left[.18W],back[1WC];home;recent[1WC],right[.18W]</string>
+    <string name="config_navBarLayout_reverse_right">left[.18W],back[1WC];home;recent[1WC],right[.18W]</string>
 </MIUI_Theme_Values>
 """
     return xml.encode("utf-8")
@@ -149,14 +161,14 @@ def rewrite_description(source: bytes) -> bytes:
     description = root.find("description")
     if description is None:
         raise ValueError("Missing main theme description")
-    description.text = "One UI squircle with wider native spacing between Samsung-style navigation buttons."
+    description.text = "One UI squircle with a subtle increase in native spacing between Samsung-style navigation buttons."
 
     descriptions = root.find("descriptions")
     if descriptions is None:
         raise ValueError("Missing localized theme descriptions")
     localized = {
-        "en_US": "One UI squircle with wider native spacing between Back, Home and Recents.",
-        "pt_BR": "Squircle One UI com maior espaçamento nativo entre os botões de navegação.",
+        "en_US": "One UI squircle with subtly increased native spacing between Back, Home and Recents.",
+        "pt_BR": "Squircle One UI com um pequeno aumento no espaçamento nativo dos botões de navegação.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -167,7 +179,7 @@ def rewrite_description(source: bytes) -> bytes:
 
 
 def build_theme(output: Path, preview_output: Path | None = None) -> Path:
-    """Extend the tested icon package with a SystemUI key-width override."""
+    """Extend the tested icon package with weighted SystemUI navigation layouts."""
     output.parent.mkdir(parents=True, exist_ok=True)
     baseline = output.parent / ".samsung-squircle-1.0.20-baseline.mtz"
     build_icon_fit(baseline)
@@ -234,7 +246,7 @@ def validate_theme(path: Path) -> None:
             }
             expected_assets.add(SYSTEMUI_VALUES_PATH)
             if set(component.namelist()) != expected_assets:
-                raise ValueError("SystemUI must contain six buttons, both theme-values files, and no extra resources")
+                raise ValueError("SystemUI must contain six buttons, one navigation theme-values file, and no extra resources")
 
             for directory in (RESOURCE_DIR, NIGHT_MODE_DIR):
                 for asset in ICON_NAMES:
@@ -257,12 +269,16 @@ def validate_theme(path: Path) -> None:
             values = ET.fromstring(component.read(SYSTEMUI_VALUES_PATH))
             if values.tag != "MIUI_Theme_Values" or values.attrib:
                 raise ValueError("SystemUI theme-values must use the plain catalog root")
-            dimensions = {
-                item.attrib.get("name"): (item.text or "").strip()
-                for item in values.findall("dimen")
-            }
-            if dimensions != {"navigation_key_width": NAVIGATION_KEY_WIDTH_DP}:
-                raise ValueError("Unexpected navigation key width override")
+            layouts = {}
+            for item in values:
+                if item.tag != "string" or set(item.attrib) != {"name"}:
+                    raise ValueError("SystemUI layout overrides must be named string resources")
+                name = item.attrib["name"]
+                if name in layouts:
+                    raise ValueError(f"Duplicate navigation layout resource: {name}")
+                layouts[name] = (item.text or "").strip()
+            if layouts != NAVIGATION_LAYOUTS:
+                raise ValueError("Unexpected weighted navigation layout overrides")
 
 
 def parse_args() -> argparse.Namespace:
@@ -270,7 +286,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.32-navigation-spacing.mtz"),
+        default=Path("dist/samsung-squircle-1.0.33-minor-spacing.mtz"),
     )
     parser.add_argument(
         "--preview-output",

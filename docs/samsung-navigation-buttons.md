@@ -1,27 +1,29 @@
-# Samsung-style navigation buttons — 1.0.32
+# Samsung-style navigation buttons — 1.0.33
 
-This iteration is based on the approved 1.0.27 PNG artwork. All 12 normal/night-mode navigation PNGs are checked against their exact 1.0.27 SHA-256 hashes.
+This iteration keeps the approved 1.0.27 navigation artwork unchanged. All 12 normal/night-mode PNGs are checked against their exact 1.0.27 SHA-256 hashes, and the five files inside the app icon archive retain their previously approved hashes.
 
-## Native spacing adjustment
+## Weighted SystemUI spacing
 
-The component contains one `theme_values.xml` at the root of `com.android.systemui`, using the Xiaomi Theme Editor catalogue format:
+The working reference supplied for this HyperOS 3 device uses weighted `config_navBarLayout` strings instead of dimension overrides. Its tested side margins were reduced from `.5W` to `.2W`, leaving the Recent and Back groups with more width and moving their touch areas together with their visible symbols.
 
-```xml
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<MIUI_Theme_Values>
-    <dimen name="navigation_key_width">48.000000dp</dimen>
-</MIUI_Theme_Values>
-```
+This version makes a deliberately smaller follow-up adjustment from `.2W` to `.18W`. The button order and the `1WC` weighted center groups are retained.
 
-There is no `template` attribute and no extra night-mode values file. This follows the plain root format shown in Xiaomi's official Theme Editor resource workflow and its public SystemUI resource catalog.
+The component writes these six SystemUI string resources in the root `theme_values.xml`:
 
-A decompiled MIUI SystemUI reference based on Android 16 uses `navigation_key_width=60dp`, `navigation_key_padding=0dp` and a separate centered `center_group` alongside the end-button group. Reducing the button container to 48dp gives the flexible space between side buttons and the centered Home button more room, while preserving the 48dp minimum clickable dimension.
+- `config_navBarLayout`
+- `config_navBarLayout_left`
+- `config_navBarLayout_right`
+- `config_navBarLayout_reverse`
+- `config_navBarLayout_reverse_left`
+- `config_navBarLayout_reverse_right`
 
-This remains a device-specific test: the reference is not the POCO X6 Pro's own SystemUI build. The user's OS3.0.10.0.WNLMIXM ROM must confirm that its theme resource overlay consumes the value.
+Normal and reversed layouts preserve their respective Recent/Home/Back or Back/Home/Recent order. Quickstep and gesture-navigation strings are not changed.
 
 ## Preserved
 
-- All 12 navigation PNGs match their 1.0.27 SHA-256 hashes.
-- The nested app `icons` archive retains the same five file contents.
-- The icon mask, alpha convolution pipeline, resource paths, glyph artwork, and navigation-bar height are unchanged.
-- The only addition is the single plain-format `com.android.systemui/theme_values.xml` file.
+- All 12 navigation PNGs match the approved 1.0.27 hashes byte-for-byte.
+- The app icon archive retains the same five approved file contents.
+- Mask, alpha convolution, glyph geometry, transparency, colors, image paths, and navigation-bar height are unchanged.
+- The old `navigation_key_width` dimension experiment is removed; the only SystemUI layout change is the six weighted string resources.
+
+The resource names and variants align with Xiaomi SystemUI string catalogs. The `.18W` value is a small increment from the known-working `.2W` setting; the final visual result still needs confirmation on OS3.0.10.0.WNLMIXM.
