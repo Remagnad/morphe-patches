@@ -50,6 +50,10 @@ class ContentAwareTransformTests(unittest.TestCase):
                         },
                     )
 
+    def test_content_target_uses_full_90_unit_viewport(self):
+        # Full-size art maps 1:1; only smaller alpha bounds are enlarged.
+        self.assertEqual(TARGET_MAPPING, "0,0,90,0,90,90,0,90")
+
     def test_global_mapping_stays_identity(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = build_probe(Path(temporary) / "content-aware.mtz")
