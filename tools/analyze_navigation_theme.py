@@ -126,7 +126,18 @@ def write_report(reference_path: Path, candidate_path: Path, output_dir: Path) -
     candidate_entries, candidate_root = read_nested_archives(candidate_path.read_bytes())
 
     def summarize(path: Path, root_entries: list[str], entries: list[dict[str, Any]]) -> dict[str, Any]:
-        matches = [entry for entry in entries if entry["depth"] > 0 and not zipfile.is_zipfile(io.BytesIO(entry["content"])) and NAV_RE.search(entry["name"])]
+        def is_navigation_resource(entry: dict[str, Any]) -> bool:
+            if entry["depth"] == 0 or zipfile.is_zipfile(io.BytesIO(entry["content"])):
+                return False
+            if NAV_RE.search(entry["name"]):
+                return True
+            # SystemUI stores weighted nav layouts in a generically named XML.
+            return (
+                Path(entry["name"]).name.lower() == "theme_values.xml"
+                and b"config_navBarLayout" in entry["content"]
+            )
+
+        matches = [entry for entry in entries if is_navigation_resource(entry)]
         inspected = [inspect_resource(entry) for entry in matches]
         return {
             "file": path.name,

@@ -1,12 +1,11 @@
-name: Analyze Testnet HOS3 navigation resources
+name: Analyze released working navigation MTZ
 
 on:
   push:
     branches:
-      - investigate/testnet-navigation-theme
+      - samsung-navigation-optical-balance
     paths:
       - "tools/analyze_navigation_theme.py"
-      - "tools/build_samsung_navigation_probe.py"
       - ".github/workflows/analyze-testnet-navigation-theme.yml"
   workflow_dispatch:
 
@@ -15,7 +14,7 @@ permissions:
 
 jobs:
   analyze:
-    name: Inspect Testnet and compare our navigation probe
+    name: Inspect the released 1.0.29 working MTZ
     runs-on: ubuntu-latest
     steps:
       - name: Checkout analysis tools
@@ -30,45 +29,38 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Download the exact Testnet HOS3 asset
+      - name: Download exact working release asset
         run: |
-          mkdir -p input dist analysis
+          mkdir -p input analysis
           curl --fail --location --retry 3 \
-            "https://github.com/Remagnad/morphe-patches/releases/download/template/Testnet%2B48c6e842-043c-48c9-b3a9-cf6ede60818a-V180.1.mtz" \
-            --output input/Testnet-HOS3.mtz
-          echo "6d870aa7bc8b9cd5cdc53ed9fc2818fc48d66a65a1696b2d9ace3c5cf0e0ffe5  input/Testnet-HOS3.mtz" | sha256sum --check
+            "https://github.com/Remagnad/morphe-patches/releases/download/botao/samsung-squircle-1_0_29-spaced-navigation.mtz" \
+            --output input/working-1.0.29.mtz
+          echo "cbbbc77de3b2fb62c4ddd2a3c8fec4feb578db36e4319469c93de2a941a9633c  input/working-1.0.29.mtz" | sha256sum --check
 
-      - name: Build our current navigation theme
-        run: |
-          python tools/build_samsung_navigation_probe.py \
-            --output dist/samsung-squircle-navigation-current.mtz \
-            --preview-output dist/samsung-navigation-current.png
-
-      - name: Analyze nested MTZ resources
+      - name: Analyze the actual MTZ and nested SystemUI XML
         run: |
           python tools/analyze_navigation_theme.py \
-            --reference input/Testnet-HOS3.mtz \
-            --candidate dist/samsung-squircle-navigation-current.mtz \
+            --reference input/working-1.0.29.mtz \
+            --candidate input/working-1.0.29.mtz \
             --output analysis
 
-      - name: Add report to job summary
+      - name: Add analysis to job summary
         if: always()
         run: |
           if [ -f analysis/report.md ]; then
             cat analysis/report.md >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "The navigation analysis report was not generated." >> "$GITHUB_STEP_SUMMARY"
+            echo "The reference analysis report was not generated." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Upload analysis bundle
+      - name: Upload inspected MTZ and complete analysis
         uses: actions/upload-artifact@v4
         with:
-          name: testnet-hos3-navigation-analysis
+          name: working-navigation-release-analysis
           path: |
+            input/working-1.0.29.mtz
             analysis/report.md
             analysis/analysis.json
             analysis/navigation-assets.zip
-            dist/samsung-squircle-navigation-current.mtz
-            dist/samsung-navigation-current.png
           if-no-files-found: error
           retention-days: 30
