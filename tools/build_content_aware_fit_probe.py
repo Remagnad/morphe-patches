@@ -33,7 +33,7 @@ except ImportError:
         build_mtz,
     )
 
-VERSION = "1.0.19"
+VERSION = "1.0.20"
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
 ROOT_ENTRIES = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
 ICON_ENTRIES = {
@@ -44,7 +44,7 @@ ICON_ENTRIES = {
     BORDER_ENTRY,
 }
 
-# Keep the full viewport; pad alpha bounds by one source pixel before fitting.
+# Keep the full viewport; build a soft, three-pixel alpha halo before fitting.
 TARGET_MAPPING = "0,0,90,0,90,90,0,90"
 
 
@@ -74,8 +74,9 @@ def rewrite_transform_config(source: bytes) -> bytes:
     # Alpha-only convolution extends the detected silhouette by one pixel.
     convolution = ET.SubElement(filters, "Filter", {"name": "Convolution"})
     for name, value in (
-        ("Matrix", "0,1,0,1,5,1,0,1,0"),
+        ("Matrix", "1,1,1,1,1,1,1,1,1"),
         ("Divisor", "9"),
+        ("RepeatCount", "3"),
         ("Channel", "A"),
     ):
         ET.SubElement(convolution, "Param", {"name": name, "value": value})
@@ -103,8 +104,8 @@ def rewrite_description(source: bytes) -> bytes:
     if descriptions is None:
         raise ValueError("Missing localized descriptions")
     texts = {
-        "en_US": "One UI squircle; alpha-aware one-pixel edge padding before content fit.",
-        "pt_BR": "Squircle One UI; folga seletiva de um pixel na borda alfa antes do ajuste.",
+        "en_US": "One UI squircle; rounded three-pixel alpha padding before content fit.",
+        "pt_BR": "Squircle One UI; folga alfa arredondada de três pixels antes do ajuste.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -113,7 +114,7 @@ def rewrite_description(source: bytes) -> bytes:
 
     description = root.find("description")
     if description is not None:
-        description.text = "One UI squircle with one-pixel alpha-bound padding before per-icon fitting."
+        description.text = "One UI squircle with rounded three-pixel alpha-bound padding before per-icon fitting."
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
@@ -193,7 +194,7 @@ def validate_probe(path: Path) -> None:
                 raise ValueError("Expected exactly one IconFilters block")
             filter_nodes = filters[0].findall("Filter")
             if len(filter_nodes) != 2:
-                raise ValueError("Expected alpha convolution followed by TransformFilter")
+                raise ValueError("Expected rounded alpha padding followed by TransformFilter")
             if filter_nodes[0].attrib != {"name": "Convolution"}:
                 raise ValueError("Alpha convolution must run before content fitting")
             convolution_params = {
@@ -201,11 +202,12 @@ def validate_probe(path: Path) -> None:
                 for item in filter_nodes[0].findall("Param")
             }
             if convolution_params != {
-                "Matrix": "0,1,0,1,5,1,0,1,0",
+                "Matrix": "1,1,1,1,1,1,1,1,1",
                 "Divisor": "9",
+                "RepeatCount": "3",
                 "Channel": "A",
             }:
-                raise ValueError(f"Unexpected alpha convolution parameters: {convolution_params}")
+                raise ValueError(f"Unexpected rounded alpha padding parameters: {convolution_params}")
             if filter_nodes[1].attrib != {"name": "Transform"}:
                 raise ValueError("Expected Xiaomi TransformFilter after convolution")
 
@@ -233,7 +235,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.19-alpha-edge-fit.mtz"),
+        default=Path("dist/samsung-squircle-1.0.20-rounded-alpha-fit.mtz"),
     )
     return parser.parse_args()
 
