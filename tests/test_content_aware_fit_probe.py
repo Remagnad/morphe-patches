@@ -46,12 +46,12 @@ class ContentAwareTransformTests(unittest.TestCase):
                             "PointsMapping": TARGET_MAPPING,
                             "BasedOnContent": "true",
                             "ContentKeepAspectRatio": "true",
-                            "MinVisibleAlpha": "50",
+                            "MinVisibleAlpha": "1",
                         },
                     )
 
-    def test_content_target_uses_full_90_unit_viewport(self):
-        # Full-size art maps 1:1; only smaller alpha bounds are enlarged.
+    def test_content_target_stays_full_viewport(self):
+        # The safety adjustment belongs in alpha-bound detection, not global scaling.
         self.assertEqual(TARGET_MAPPING, "0,0,90,0,90,90,0,90")
 
     def test_global_mapping_stays_identity(self):
@@ -118,7 +118,7 @@ class ContentAwareTransformTests(unittest.TestCase):
             p.attrib["name"]: p.attrib["value"]
             for p in transformed.findall("IconFilters/Filter/Param")
         }
-        self.assertEqual(params["MinVisibleAlpha"], "50")
+        self.assertEqual(params["MinVisibleAlpha"], "1")
         self.assertEqual(params["BasedOnContent"], "true")
 
 
