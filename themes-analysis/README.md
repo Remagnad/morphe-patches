@@ -1,46 +1,54 @@
 # Xiaomi Themes APK research workspace
 
-This folder stores static-analysis reports for the Xiaomi Themes APK installed on the phone.
+This workspace analyzes the two Global Theme Manager APKs published in this repository's release:
 
-The APK itself is intentionally not committed to this public repository. The workflow downloads it from a user-supplied HTTPS URL, analyzes it on an ephemeral GitHub runner, and discards the original APK afterwards.
+- **3.0.2.23** — version code 3000223
+- **3.0.2.34** — version code 3000234
 
-## Pull the installed APK
+Release: https://github.com/Remagnad/morphe-patches/releases/tag/xiaomi-themes-app
 
-With USB debugging enabled:
+## How analysis runs
 
-    mkdir -p ~/Downloads/themes-analysis
-    adb pull /product/app/MIUIThemeManagerGlobal/MIUIThemeManagerGlobal.apk ~/Downloads/themes-analysis/MIUIThemeManagerGlobal.apk
-    sha256sum ~/Downloads/themes-analysis/MIUIThemeManagerGlobal.apk
+The GitHub Actions workflow **Analyze Xiaomi Themes APKs** downloads both APK assets directly from the release. No manual upload or external file host is required.
 
-Do not commit Xiaomi's proprietary APK or publish it as a repository artifact. Use a trusted file host that gives you a direct HTTPS download URL.
+The workflow verifies each downloaded APK against the SHA-256 digest recorded in the release metadata:
 
-## Start an analysis
+- 3.0.2.23: 40e9db5dd465159b42d4c4a1931a7dae929e546d39ec8da5ed18b749bf349a4d
+- 3.0.2.34: 59c2b235476400fd389fae0159fc14ecf736906e9aa7f1bd16060e9bbefc6949
 
-1. Copy analysis-request.example.json to analysis-request.json.
-2. Set apk_url to a direct HTTPS download link.
-3. Optionally set expected_sha256 to the value from sha256sum.
-4. Commit themes-analysis/analysis-request.json to the pastel-de-flango branch.
-5. The Analyze Xiaomi Themes APK workflow downloads and analyzes the APK.
-6. The report is archived under reports/ and also uploaded as a GitHub Actions artifact.
+It then decompiles both APKs with JADX, indexes each build, and generates a side-by-side report.
 
-Example request:
+## Run it
 
-    {
-      "apk_url": "https://example.org/direct-download/MIUIThemeManagerGlobal.apk",
-      "expected_sha256": ""
-    }
+The workflow runs automatically when its workflow file or either analysis script changes on the pastel-de-flango branch. It can also be started manually from:
 
-Downloads above 250 MB are rejected. The workflow checks that the download is an APK/ZIP and verifies the optional SHA-256.
+GitHub → Actions → Analyze Xiaomi Themes APKs → Run workflow → branch pastel-de-flango.
 
-## What is collected
+## Output
 
-- APK SHA-256 and file size.
-- Package/version and SDK metadata from the decoded manifest.
-- Theme-related activities, activity aliases, services, receivers, providers, intent filters, and permissions.
-- DEX string matches for Tester actions/extras, MTZ, local-library, import, and backup terms.
-- Short source-location references from JADX output.
-- Theme/import/local/resource-related archive paths.
+Each run is archived under:
 
-The full APK and complete decompiled source are not archived. The reports are indexes for targeted investigation, not a claim that every obfuscated path has been understood.
+    themes-analysis/reports/run-<run-id>/
 
-A resolved intent is not proof that an activity is exported. The report distinguishes component existence, external callability, persistent local-catalog import, and temporary preview/composite application. No APK modification, signature bypass, DRM patching, or license manipulation is performed.
+Expected contents:
+
+- 3.0.2.23/report.md — package metadata and manifest/component findings.
+- 3.0.2.23/manifest-components.csv — filtered component declarations, alias targets, exported states, permissions, and intent filters.
+- 3.0.2.23/dex-keyword-hits.txt — relevant DEX strings.
+- 3.0.2.23/source-code-index.txt — source locations from JADX output.
+- 3.0.2.23/resource-path-index.txt — relevant APK paths.
+- The same files for 3.0.2.34.
+- comparison.md — added/removed components, changed manifest declarations, and version-specific DEX/source/resource matches.
+
+Reports are committed to this branch and also uploaded as a GitHub Actions artifact. The original APKs and complete decompiled source trees are not committed or uploaded as artifacts; they exist only on the temporary runner during analysis.
+
+## Investigation goals
+
+1. Determine exactly how the Tester alias differs between the two builds.
+2. Find the classes and methods behind MTZ selection and parsing.
+3. Identify local resource/catalogue write operations.
+4. Distinguish persistent local import from temporary preview/composite application.
+5. Find any import entry point separate from the legacy Tester.
+6. Record component export state and required permissions rather than assuming that a resolved intent can be launched externally.
+
+The analysis is static and read-only. It does not modify either APK, patch DRM/license checks, or claim that a string match proves a reachable runtime code path.
