@@ -33,7 +33,7 @@ except ImportError:
         build_mtz,
     )
 
-VERSION = "1.0.18"
+VERSION = "1.0.19"
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
 ROOT_ENTRIES = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
 ICON_ENTRIES = {
@@ -44,7 +44,7 @@ ICON_ENTRIES = {
     BORDER_ENTRY,
 }
 
-# Keep the full viewport; include faint antialiased alpha when detecting content bounds.
+# Keep the full viewport; pad alpha bounds by one source pixel before fitting.
 TARGET_MAPPING = "0,0,90,0,90,90,0,90"
 
 
@@ -71,14 +71,22 @@ def rewrite_transform_config(source: bytes) -> bytes:
         raise ValueError("Baseline must not already contain IconFilters")
 
     filters = ET.SubElement(root, "IconFilters")
+    # Alpha-only convolution extends the detected silhouette by one pixel.
+    convolution = ET.SubElement(filters, "Filter", {"name": "Convolution"})
+    for name, value in (
+        ("Matrix", "0,1,0,1,5,1,0,1,0"),
+        ("Divisor", "9"),
+        ("Channel", "A"),
+    ):
+        ET.SubElement(convolution, "Param", {"name": name, "value": value})
+
     transform = ET.SubElement(filters, "Filter", {"name": "Transform"})
-    parameters = (
+    for name, value in (
         ("PointsMapping", TARGET_MAPPING),
         ("BasedOnContent", "true"),
         ("ContentKeepAspectRatio", "true"),
         ("MinVisibleAlpha", "1"),
-    )
-    for name, value in parameters:
+    ):
         ET.SubElement(transform, "Param", {"name": name, "value": value})
 
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
@@ -95,8 +103,8 @@ def rewrite_description(source: bytes) -> bytes:
     if descriptions is None:
         raise ValueError("Missing localized descriptions")
     texts = {
-        "en_US": "One UI squircle; full-viewport content fit with soft alpha edges included.",
-        "pt_BR": "Squircle One UI; ajuste por conteúdo incluindo bordas suavizadas quase transparentes.",
+        "en_US": "One UI squircle; alpha-aware one-pixel edge padding before content fit.",
+        "pt_BR": "Squircle One UI; folga seletiva de um pixel na borda alfa antes do ajuste.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -105,7 +113,7 @@ def rewrite_description(source: bytes) -> bytes:
 
     description = root.find("description")
     if description is not None:
-        description.text = "One UI squircle with per-icon fitting that includes faint antialiased edges."
+        description.text = "One UI squircle with one-pixel alpha-bound padding before per-icon fitting."
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
@@ -184,12 +192,26 @@ def validate_probe(path: Path) -> None:
             if len(filters) != 1:
                 raise ValueError("Expected exactly one IconFilters block")
             filter_nodes = filters[0].findall("Filter")
-            if len(filter_nodes) != 1 or filter_nodes[0].attrib != {"name": "Transform"}:
-                raise ValueError("Expected Xiaomi TransformFilter")
+            if len(filter_nodes) != 2:
+                raise ValueError("Expected alpha convolution followed by TransformFilter")
+            if filter_nodes[0].attrib != {"name": "Convolution"}:
+                raise ValueError("Alpha convolution must run before content fitting")
+            convolution_params = {
+                item.attrib.get("name"): item.attrib.get("value")
+                for item in filter_nodes[0].findall("Param")
+            }
+            if convolution_params != {
+                "Matrix": "0,1,0,1,5,1,0,1,0",
+                "Divisor": "9",
+                "Channel": "A",
+            }:
+                raise ValueError(f"Unexpected alpha convolution parameters: {convolution_params}")
+            if filter_nodes[1].attrib != {"name": "Transform"}:
+                raise ValueError("Expected Xiaomi TransformFilter after convolution")
 
             params = {
                 item.attrib.get("name"): item.attrib.get("value")
-                for item in filter_nodes[0].findall("Param")
+                for item in filter_nodes[1].findall("Param")
             }
             expected = {
                 "PointsMapping": TARGET_MAPPING,
@@ -211,7 +233,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.18-content-aware-fit.mtz"),
+        default=Path("dist/samsung-squircle-1.0.19-alpha-edge-fit.mtz"),
     )
     return parser.parse_args()
 
