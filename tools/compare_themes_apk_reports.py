@@ -97,7 +97,7 @@ def main():
         "- This comparison does not modify either APK or attempt to bypass DRM or license checks.", "",
     ]
     a.output.parent.mkdir(parents=True, exist_ok=True)
-    a.output.write_text("\\n".join(lines), encoding="utf-8")
+    a.output.write_text("\n".join(lines), encoding="utf-8")
     print(f"Comparison written to {a.output}")
     print(f"Components added/removed/changed: {len(added)}/{len(removed)}/{len(changed)}")
     print(f"DEX strings only in newer: {len(new_dex - old_dex)}")
