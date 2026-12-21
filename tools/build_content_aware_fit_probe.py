@@ -33,7 +33,7 @@ except ImportError:
         build_mtz,
     )
 
-VERSION = "1.0.16"
+VERSION = "1.0.17"
 BASELINE_MASK_SHA256 = "5eb5302acc196d4370e480c008a240c3ba7aa73d8375e93fd6f2b462c371136e"
 ROOT_ENTRIES = {"description.xml", "icons", "preview/preview_icons_0.jpg"}
 ICON_ENTRIES = {
@@ -45,8 +45,8 @@ ICON_ENTRIES = {
 }
 
 # Destination bounds for detected content, expressed in Xiaomi's 0..90 icon grid.
-# 9..81 leaves a 10% margin and targets 80% visual occupancy.
-TARGET_MAPPING = "9,9,81,9,81,81,9,81"
+# 0..90 preserves a full-size bitmap at 1:1 and expands only content with transparent margins.
+TARGET_MAPPING = "0,0,90,0,90,90,0,90"
 
 
 def rewrite_transform_config(source: bytes) -> bytes:
@@ -96,8 +96,8 @@ def rewrite_description(source: bytes) -> bytes:
     if descriptions is None:
         raise ValueError("Missing localized descriptions")
     texts = {
-        "en_US": "One UI squircle; content-aware per-icon fit using Xiaomi TransformFilter.",
-        "pt_BR": "Squircle One UI; ajuste automático individual pelo TransformFilter da Xiaomi.",
+        "en_US": "One UI squircle; content-aware per-icon fit to the full icon viewport.",
+        "pt_BR": "Squircle One UI; ajuste individual do conteúdo até a área útil completa.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -106,7 +106,7 @@ def rewrite_description(source: bytes) -> bytes:
 
     description = root.find("description")
     if description is not None:
-        description.text = "One UI squircle with Xiaomi's content-aware per-icon TransformFilter."
+        description.text = "One UI squircle with content-aware per-icon fitting to the full icon viewport."
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
@@ -212,7 +212,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.16-content-aware-fit.mtz"),
+        default=Path("dist/samsung-squircle-1.0.17-content-aware-fit.mtz"),
     )
     return parser.parse_args()
 
