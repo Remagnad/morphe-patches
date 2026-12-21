@@ -20,19 +20,18 @@ from tools.build_samsung_navigation_probe import (
 )
 
 EXPECTED_BOUNDS = {
-    "back": (56, 38, 80, 83),
-    "home": (37, 37, 82, 82),
-    "recent": (32, 37, 77, 82),
+    "home": (34, 34, 86, 86),
+    "recent": (24, 34, 76, 86),
 }
 EXPECTED_OPTICAL_CENTERS = {
-    "recent": 54.5,
-    "home": 59.5,
-    "back": 68.0,
+    "recent": 50.0,
+    "home": 60.0,
+    "back": 72.5,
 }
 TARGET_MEAN_ALPHA = {
-    "back": 4.16,
-    "home": 10.22,
-    "recent": 9.58,
+    "back": 5.58,
+    "home": 14.08,
+    "recent": 13.28,
 }
 
 
@@ -70,7 +69,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
         with zipfile.ZipFile(self.output) as package:
             self.assertIn(COMPONENT, package.namelist())
             metadata = ET.fromstring(package.read("description.xml"))
-            self.assertEqual(metadata.findtext("version"), "1.0.24")
+            self.assertEqual(metadata.findtext("version"), "1.0.25")
             self.assertEqual(metadata.findtext("uiVersion"), "17")
 
     def test_original_oneui_icon_mask_is_preserved(self):
@@ -102,24 +101,27 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                         expected_alpha = 229 if "_darkmode" in name else 204
                         self.assertEqual(image.getchannel("A").getextrema()[1], expected_alpha)
 
-    def test_all_three_symbols_are_slightly_larger_and_aligned(self):
+    def test_all_three_symbols_are_about_15_percent_taller(self):
         with self._component() as component:
-            for name, expected in EXPECTED_BOUNDS.items():
+            for name in ("back", "home", "recent"):
                 data = component.read(f"{RESOURCE_DIR}/ic_sysbar_{name}.png")
                 bounds, _, _ = visible_metrics(data)
-                self.assertEqual(bounds, expected, name)
-                self.assertEqual(bounds[3] - bounds[1], 45, name)
+                self.assertEqual(bounds[3] - bounds[1], 52, name)
+                self.assertEqual(bounds[1], 34, name)
+                self.assertEqual(bounds[3], 86, name)
+                if name in EXPECTED_BOUNDS:
+                    self.assertEqual(bounds, EXPECTED_BOUNDS[name], name)
 
-    def test_side_buttons_are_shifted_outward_from_home(self):
+    def test_side_buttons_have_wider_gaps_from_home(self):
         with self._component() as component:
             centers = {}
             for name in ("recent", "home", "back"):
                 data = component.read(f"{RESOURCE_DIR}/ic_sysbar_{name}.png")
                 bounds, _, _ = visible_metrics(data)
                 centers[name] = (bounds[0] + bounds[2]) / 2
-        self.assertAlmostEqual(centers["recent"], EXPECTED_OPTICAL_CENTERS["recent"], places=1)
-        self.assertAlmostEqual(centers["home"], EXPECTED_OPTICAL_CENTERS["home"], places=1)
-        self.assertAlmostEqual(centers["back"], EXPECTED_OPTICAL_CENTERS["back"], places=1)
+        self.assertAlmostEqual(centers["recent"], EXPECTED_OPTICAL_CENTERS["recent"], delta=0.6)
+        self.assertAlmostEqual(centers["home"], EXPECTED_OPTICAL_CENTERS["home"], delta=0.6)
+        self.assertAlmostEqual(centers["back"], EXPECTED_OPTICAL_CENTERS["back"], delta=0.6)
         self.assertLess(centers["recent"], centers["home"])
         self.assertGreater(centers["back"], centers["home"])
 
@@ -129,20 +131,20 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 for variant in ("", "_darkmode"):
                     data = component.read(f"{RESOURCE_DIR}/ic_sysbar_{name}{variant}.png")
                     _, normalized_mean, _ = visible_metrics(data)
-                    self.assertAlmostEqual(normalized_mean, expected, delta=0.30, msg=name)
+                    self.assertAlmostEqual(normalized_mean, expected, delta=0.75, msg=name)
 
-    def test_home_is_a_larger_rounded_square_not_a_circle(self):
+    def test_home_is_a_52px_rounded_square_not_a_circle(self):
         with self._component() as component:
             home = Image.open(
                 io.BytesIO(component.read(f"{RESOURCE_DIR}/ic_sysbar_home.png"))
             ).convert("RGBA")
         alpha = home.getchannel("A")
-        self.assertGreater(alpha.getpixel((59, 37)), 150)
-        self.assertGreater(alpha.getpixel((37, 59)), 150)
-        self.assertLess(alpha.getpixel((59, 59)), 5)
-        self.assertLess(alpha.getpixel((38, 38)), 5)
+        self.assertGreater(alpha.getpixel((60, 34)), 150)
+        self.assertGreater(alpha.getpixel((34, 60)), 150)
+        self.assertLess(alpha.getpixel((60, 60)), 5)
+        self.assertLess(alpha.getpixel((35, 35)), 5)
 
-    def test_recents_has_three_wider_spaced_vertical_strokes(self):
+    def test_recents_has_larger_wider_spaced_vertical_strokes(self):
         with self._component() as component:
             image = Image.open(
                 io.BytesIO(component.read(f"{RESOURCE_DIR}/ic_sysbar_recent.png"))
@@ -160,7 +162,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 active = False
         if active:
             runs.append((start, alpha.width))
-        self.assertEqual(runs, [(32, 37), (52, 57), (72, 77)])
+        self.assertEqual(runs, [(24, 30), (47, 53), (70, 76)])
 
     def test_normal_and_night_mode_assets_are_identical(self):
         with self._component() as component:

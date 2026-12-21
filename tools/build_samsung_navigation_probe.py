@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.24"
+VERSION = "1.0.25"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -36,7 +36,7 @@ SIZE = 120
 SUPERSAMPLE = 4
 LIGHT_COLOR = (255, 255, 255, 204)
 DARK_COLOR = (0, 0, 0, 229)
-OUTWARD_SHIFT = 8
+OUTWARD_SHIFT = 13
 
 
 def _draw_line(
@@ -55,38 +55,38 @@ def _draw_line(
 
 
 def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
-    """Create a 45 px-high glyph and move the side buttons outward from Home."""
+    """Create a 52 px-high glyph and move side buttons farther from Home."""
     canvas_size = SIZE * SUPERSAMPLE
     image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
 
     if kind == "back":
-        # Right-side Samsung order: move Back 8 px away from the center button.
-        shift = OUTWARD_SHIFT
+        # Scale the chevron by ~15%, then increase its outward offset by 5 px.
+        shift = OUTWARD_SHIFT - 8
         _draw_line(
             draw,
-            [(69 + shift, 40), (50 + shift, 60), (69 + shift, 80)],
+            [(78 + shift, 37), (57 + shift, 60), (78 + shift, 83)],
             color,
-            5,
+            6,
         )
     elif kind == "home":
         # Keep Home centered and retain the rounded-square One UI shape.
         draw.rounded_rectangle(
-            (37 * SUPERSAMPLE, 37 * SUPERSAMPLE, 82 * SUPERSAMPLE, 82 * SUPERSAMPLE),
-            radius=12 * SUPERSAMPLE,
+            (34 * SUPERSAMPLE, 34 * SUPERSAMPLE, 86 * SUPERSAMPLE, 86 * SUPERSAMPLE),
+            radius=14 * SUPERSAMPLE,
             outline=color,
-            width=5 * SUPERSAMPLE,
+            width=6 * SUPERSAMPLE,
         )
     elif kind == "recent":
-        # Left-side Samsung order: move Recents 8 px away from the center button.
-        shift = OUTWARD_SHIFT
-        for x in (40 - shift, 60 - shift, 80 - shift):
+        # Scale stroke spacing by ~15%, then move the group 5 px farther left.
+        shift = OUTWARD_SHIFT - 8
+        for x in (29 - shift, 52 - shift, 75 - shift):
             draw.rectangle(
                 (
                     x * SUPERSAMPLE,
-                    37 * SUPERSAMPLE,
-                    (x + 5) * SUPERSAMPLE - 1,
-                    82 * SUPERSAMPLE - 1,
+                    34 * SUPERSAMPLE,
+                    (x + 6) * SUPERSAMPLE - 1,
+                    86 * SUPERSAMPLE - 1,
                 ),
                 fill=color,
             )
@@ -254,7 +254,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.24-samsung-navigation.mtz"),
+        default=Path("dist/samsung-squircle-1.0.25-samsung-navigation.mtz"),
     )
     parser.add_argument(
         "--preview-output",
