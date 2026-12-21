@@ -81,17 +81,17 @@ def rewrite_description(source: bytes) -> bytes:
         (
             "<description><![CDATA[Exact One UI Home squircle contour. "
             "Original app artwork is preserved.]]></description>",
-            "<description><![CDATA[One UI squircle with MIUI system irregular-icon content sizing.]]></description>",
+            "<description><![CDATA[One UI squircle with framework icon normalization dimensions.]]></description>",
         ),
         (
             "<description locale=\"en_US\"><![CDATA[Exact One UI Home squircle "
             "contour. Keeps original app artwork.]]></description>",
-            "<description locale=\"en_US\"><![CDATA[One UI squircle with MIUI system irregular-icon content sizing.]]></description>",
+            "<description locale=\"en_US\"><![CDATA[One UI squircle with framework icon normalization dimensions.]]></description>",
         ),
         (
             "<description locale=\"pt_BR\"><![CDATA[Contorno squircle exato "
             "do One UI Home. Mantém a arte original dos aplicativos.]]></description>",
-            "<description locale=\"pt_BR\"><![CDATA[Squircle One UI com ajuste do tamanho da arte de ícones irregulares.]]></description>",
+            "<description locale=\"pt_BR\"><![CDATA[Squircle One UI com dimensões de normalização de ícones no framework.]]></description>",
         ),
     )
     for old, new in replacements:

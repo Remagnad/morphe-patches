@@ -69,7 +69,7 @@ class MiuiSystemValuesProbeTests(unittest.TestCase):
     def test_version_and_metadata(self):
         with zipfile.ZipFile(self.output, "r") as mtz:
             description = mtz.read("description.xml")
-        self.assertIn(b"<version><![CDATA[1.0.13]]></version>, description)
+        self.assertIn(b"<version><![CDATA[1.0.13]]></version>", description)
         self.assertIn(b"<uiVersion>17</uiVersion>", description)
 
 
