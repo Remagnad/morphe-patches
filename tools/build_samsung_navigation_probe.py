@@ -17,7 +17,7 @@ try:
 except ImportError:
     from build_content_aware_fit_probe import build_probe as build_icon_fit
 
-VERSION = "1.0.26"
+VERSION = "1.0.27"
 COMPONENT = "com.android.systemui"
 RESOURCE_DIR = "res/drawable-xxhdpi"
 NIGHT_MODE_DIR = "nightmode/res/drawable-xxhdpi"
@@ -61,14 +61,8 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
     draw = ImageDraw.Draw(image)
 
     if kind == "back":
-        # Scale the chevron by ~15%, then increase its outward offset by 5 px.
-        shift = OUTWARD_SHIFT
-        _draw_line(
-            draw,
-            [(78 + shift, 37), (57 + shift, 60), (78 + shift, 83)],
-            color,
-            6,
-        )
+        # Center the chevron horizontally within its existing PNG canvas.
+        _draw_line(draw, [(70, 37), (49, 60), (70, 83)], color, 6)
     elif kind == "home":
         # Keep Home centered and retain the rounded-square One UI shape.
         draw.rounded_rectangle(
@@ -78,9 +72,8 @@ def make_navigation_icon(kind: str, color: tuple[int, int, int, int]) -> bytes:
             width=6 * SUPERSAMPLE,
         )
     elif kind == "recent":
-        # Scale stroke spacing by ~15%, then move the group 5 px farther left.
-        shift = OUTWARD_SHIFT
-        for x in (29 - shift, 52 - shift, 75 - shift):
+        # Center the three Recents strokes as a group in the PNG canvas.
+        for x in (34, 57, 80):
             draw.rectangle(
                 (
                     x * SUPERSAMPLE,
@@ -144,14 +137,14 @@ def rewrite_description(source: bytes) -> bytes:
     description = root.find("description")
     if description is None:
         raise ValueError("Missing main theme description")
-    description.text = "One UI squircle with larger, more widely spaced Samsung-style navigation buttons."
+    description.text = "One UI squircle with centered Samsung-style navigation button artwork."
 
     descriptions = root.find("descriptions")
     if descriptions is None:
         raise ValueError("Missing localized theme descriptions")
     localized = {
-        "en_US": "One UI squircle with larger, more widely spaced Back, Home and Recents buttons.",
-        "pt_BR": "Squircle One UI com botões de navegação maiores e mais espaçados.",
+        "en_US": "One UI squircle with centered Back, Home and Recents artwork.",
+        "pt_BR": "Squircle One UI com os desenhos dos botões de navegação centralizados.",
     }
     for item in descriptions.findall("description"):
         locale = item.attrib.get("locale")
@@ -254,7 +247,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("dist/samsung-squircle-1.0.26-samsung-navigation.mtz"),
+        default=Path("dist/samsung-squircle-1.0.27-centered-navigation.mtz"),
     )
     parser.add_argument(
         "--preview-output",

@@ -21,12 +21,12 @@ from tools.build_samsung_navigation_probe import (
 
 EXPECTED_BOUNDS = {
     "home": (34, 34, 86, 86),
-    "recent": (11, 34, 63, 86),
+    "recent": (34, 34, 86, 86),
 }
 EXPECTED_OPTICAL_CENTERS = {
-    "recent": 37.0,
+    "recent": 60.0,
     "home": 60.0,
-    "back": 85.5,
+    "back": 59.5,
 }
 TARGET_MEAN_ALPHA = {
     "back": 5.58,
@@ -69,7 +69,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
         with zipfile.ZipFile(self.output) as package:
             self.assertIn(COMPONENT, package.namelist())
             metadata = ET.fromstring(package.read("description.xml"))
-            self.assertEqual(metadata.findtext("version"), "1.0.26")
+            self.assertEqual(metadata.findtext("version"), "1.0.27")
             self.assertEqual(metadata.findtext("uiVersion"), "17")
 
     def test_original_oneui_icon_mask_is_preserved(self):
@@ -79,6 +79,20 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                     hashlib.sha256(icons.read("res/drawable-xxhdpi/icon_mask.png")).hexdigest(),
                     BASELINE_MASK_SHA256,
                 )
+
+    def test_app_icon_archive_contents_match_the_1_0_26_baseline(self):
+        expected_hashes = {
+            "res/drawable-xxhdpi/icon_background.png": "7903e90b0ebdd0e2ba5dfbbd382dfc6dc75cb81977c93938552f23f16152e7a6",
+            "res/drawable-xxhdpi/icon_border.png": "7903e90b0ebdd0e2ba5dfbbd382dfc6dc75cb81977c93938552f23f16152e7a6",
+            "res/drawable-xxhdpi/icon_mask.png": BASELINE_MASK_SHA256,
+            "res/drawable-xxhdpi/icon_pattern.png": "7903e90b0ebdd0e2ba5dfbbd382dfc6dc75cb81977c93938552f23f16152e7a6",
+            "transform_config.xml": "c7f3de7acd507a5792af75795ac6e28a152f9b5ff3002a733edc23f065ff399b",
+        }
+        with zipfile.ZipFile(self.output) as package:
+            with zipfile.ZipFile(io.BytesIO(package.read("icons"))) as icons:
+                self.assertEqual(set(icons.namelist()), set(expected_hashes))
+                for path, expected in expected_hashes.items():
+                    self.assertEqual(hashlib.sha256(icons.read(path)).hexdigest(), expected, path)
 
     def test_systemui_contains_both_resource_trees(self):
         with self._component() as component:
@@ -112,18 +126,17 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 if name in EXPECTED_BOUNDS:
                     self.assertEqual(bounds, EXPECTED_BOUNDS[name], name)
 
-    def test_side_buttons_have_wider_gaps_from_home(self):
+    def test_all_navigation_artwork_is_centered_on_its_png_canvas(self):
         with self._component() as component:
             centers = {}
             for name in ("recent", "home", "back"):
                 data = component.read(f"{RESOURCE_DIR}/ic_sysbar_{name}.png")
                 bounds, _, _ = visible_metrics(data)
                 centers[name] = (bounds[0] + bounds[2]) / 2
-        self.assertAlmostEqual(centers["recent"], EXPECTED_OPTICAL_CENTERS["recent"], delta=0.6)
-        self.assertAlmostEqual(centers["home"], EXPECTED_OPTICAL_CENTERS["home"], delta=0.6)
-        self.assertAlmostEqual(centers["back"], EXPECTED_OPTICAL_CENTERS["back"], delta=0.6)
-        self.assertLess(centers["recent"], centers["home"] - 20)
-        self.assertGreater(centers["back"], centers["home"] + 20)
+        for name, expected in EXPECTED_OPTICAL_CENTERS.items():
+            self.assertAlmostEqual(centers[name], expected, delta=0.6, msg=name)
+        for center in centers.values():
+            self.assertAlmostEqual(center, 60.0, delta=0.6)
 
     def test_symbol_area_matches_the_larger_target(self):
         with self._component() as component:
@@ -162,7 +175,7 @@ class SamsungNavigationThemeTests(unittest.TestCase):
                 active = False
         if active:
             runs.append((start, alpha.width))
-        self.assertEqual(runs, [(11, 17), (34, 40), (57, 63)])
+        self.assertEqual(runs, [(34, 40), (57, 63), (80, 86)])
 
     def test_normal_and_night_mode_assets_are_identical(self):
         with self._component() as component:

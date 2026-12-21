@@ -1,21 +1,17 @@
-# Samsung-style navigation buttons — 1.0.24
+# Samsung-style navigation buttons — 1.0.27
 
-This revision makes the three navigation symbols approximately 10% larger than 1.0.23 and opens the visual gaps between them.
+This iteration is based directly on the tested 1.0.26 theme. It only recenters the navigation glyph artwork inside the existing 120 × 120 px PNG canvases.
 
-## Geometry
+## PNG positioning
 
-The PNG canvas remains 120 × 120 px (40dp at xxhdpi). The visible glyphs are 45 px tall, up from 41 px in 1.0.23.
+- Recents: the three vertical strokes are centered together on x=60.
+- Home: unchanged; it was already centered.
+- Back: the chevron is centered on x=60.
 
-- Recents: 45 × 45 px, shifted 8 px left.
-- Home: 45 × 45 px, kept centered.
-- Back: 24 × 45 px, shifted 8 px right.
+The artwork keeps the 1.0.26 size, stroke widths, vertical placement, colours, opacity, resource paths, and normal/night-mode copies.
 
-The outward shifts assume the Samsung button order: Recents, Home, Back. They move the artwork inside each existing icon canvas; they do not change the operating system's button slots or navigation-bar dimensions.
+## Explicitly unchanged
 
-## HyperOS 3 resources
+The nested app `icons` archive keeps the same five files and their exact contents as 1.0.26. Tests verify their SHA-256 hashes.
 
-The six normal and dark-mode resources are written in both res/drawable-xxhdpi/ and nightmode/res/drawable-xxhdpi/. Normal and night-mode images remain byte-identical.
-
-## Preserved
-
-The 1.0.20 icon pipeline and original One UI icon mask remain byte-identical. The navigation-bar background and system layout are not replaced.
+No SystemUI layout dimensions, `theme_values.xml`, button-slot widths, touch targets, navigation-bar dimensions, masks, filters, or additional resources are changed.
