@@ -1,0 +1,43 @@
+name: Build native icon fitting probes
+
+on:
+  push:
+    branches:
+      - icon-normalization-native
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and validate controlled MTZ probes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build dependency
+        run: python -m pip install -r requirements.txt
+
+      - name: Generate probes
+        run: python tools/build_native_icon_tests.py --output-dir dist/native-icon-tests
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Upload MTZ probes
+        uses: actions/upload-artifact@v4
+        with:
+          name: samsung-squircle-native-icon-tests
+          path: |
+            dist/native-icon-tests/samsung-squircle-1.0.9-native-fit.mtz
+            dist/native-icon-tests/samsung-squircle-1.0.10-layer-fit.mtz
+          if-no-files-found: error
+          retention-days: 30
