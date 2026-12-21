@@ -1,0 +1,869 @@
+# Source references related to MTZ import and Android file intake
+
+Source root: /home/runner/work/morphe-patches/morphe-patches/work/jadx-3.4.9.7/sources
+Files scanned: 1599
+Matched source files: 191
+Captured matching lines: 757
+
+## Highest-density source files
+
+- 33 hits — com/android/thememanager/basemodule/model/ThemeFilePath.java
+- 28 hits — com/android/thememanager/R.java
+- 25 hits — com/android/thememanager/basemodule/ringtone/h.java
+- 22 hits — com/android/thememanager/mine/local/b.java
+- 19 hits — com/android/thememanager/maml/g.java
+- 19 hits — com/android/thememanager/basemodule/utils/d2.java
+- 17 hits — com/android/thememanager/basemodule/utils/wallpaper/c0.java
+- 16 hits — com/android/thememanager/mine/local/settings/j.java
+- 15 hits — com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java
+- 15 hits — com/android/thememanager/basemodule/utils/f0.java
+- 14 hits — com/android/thememanager/util/f.java
+- 14 hits — com/android/thememanager/util/e.java
+- 14 hits — com/android/thememanager/mine/base/k.java
+- 14 hits — com/android/thememanager/basemodule/resource/e.java
+- 12 hits — com/android/thememanager/mine/local/theme/b.java
+- 11 hits — com/android/thememanager/mine/settings/wallpaper/edit/c.java
+- 11 hits — com/android/thememanager/basemodule/utils/wallpaper/s.java
+- 10 hits — com/android/thememanager/maml/a.java
+- 10 hits — com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java
+- 9 hits — com/android/thememanager/service/ThemeProvider.java
+- 9 hits — com/android/thememanager/basemodule/utils/wallpaper/a.java
+- 9 hits — com/android/thememanager/basemodule/utils/b1.java
+- 8 hits — com/android/thememanager/wallpaper/ai/localres/a.java
+- 7 hits — com/android/thememanager/util/t.java
+- 7 hits — com/android/thememanager/util/c0.java
+- 7 hits — com/android/thememanager/theme/main/home/channel/v.java
+- 7 hits — com/android/thememanager/theme/main/home/channel/e0.java
+- 7 hits — com/android/thememanager/push/local/LocalPushWorker.java
+- 7 hits — com/android/thememanager/activity/DebugModeActivity.java
+- 6 hits — com/android/thememanager/widget/s.java
+- 6 hits — com/android/thememanager/service/OnlineProvider.java
+- 6 hits — com/android/thememanager/mine/local/customize/ComponentActivity.java
+- 6 hits — com/android/thememanager/activity/s.java
+- 5 hits — com/android/thememanager/wallpaper/ai/handle/e.java
+- 5 hits — com/android/thememanager/util/f0.java
+- 5 hits — com/android/thememanager/theme/main/home/holder/f.java
+- 5 hits — com/android/thememanager/theme/main/category/j.java
+- 5 hits — com/android/thememanager/theme/landing/OnlineLandingListFragment.java
+- 5 hits — com/android/thememanager/push/local/b.java
+- 5 hits — com/android/thememanager/mine/settings/wallpaper/linkedpaper/LinkedWallPaperActivity.java
+- 5 hits — com/android/thememanager/maml/e.java
+- 5 hits — com/android/thememanager/maml/MamlDataProvider.java
+- 5 hits — com/android/thememanager/controller/local/c.java
+- 5 hits — com/android/thememanager/basemodule/utils/widecolor/a.java
+- 5 hits — com/android/thememanager/basemodule/utils/p.java
+- 5 hits — com/android/thememanager/basemodule/resource/i.java
+- 5 hits — com/android/thememanager/activity/ai/w.java
+- 4 hits — com/android/thememanager/v9/o.java
+- 4 hits — com/android/thememanager/mine/local/settings/a.java
+- 4 hits — com/android/thememanager/mine/local/customize/ComponentFragment.java
+- 4 hits — com/android/thememanager/mine/local/adapter/a.java
+- 4 hits — com/android/thememanager/g.java
+- 4 hits — com/android/thememanager/basemodule/utils/wallpaper/q.java
+- 4 hits — com/android/thememanager/basemodule/utils/wallpaper/f0.java
+- 4 hits — com/android/thememanager/basemodule/utils/v1.java
+- 4 hits — com/android/thememanager/basemodule/utils/u.java
+- 4 hits — com/android/thememanager/basemodule/utils/e4.java
+- 4 hits — com/android/thememanager/basemodule/utils/a4.java
+- 3 hits — com/android/thememanager/wallpaper/subscription/provider/AutoChangeWallpaperProvider.java
+- 3 hits — com/android/thememanager/wallpaper/e0.java
+- 3 hits — com/android/thememanager/wallpaper/ai/core/AIWallpaperService.java
+- 3 hits — com/android/thememanager/wallpaper/WallpaperServiceProvider.java
+- 3 hits — com/android/thememanager/v9/holder/d1.java
+- 3 hits — com/android/thememanager/util/c.java
+- 3 hits — com/android/thememanager/service/provider/SystemAdContentProvider.java
+- 3 hits — com/android/thememanager/service/ThemeRuntimeDataProvider.java
+- 3 hits — com/android/thememanager/service/ThemeOtaUpdateProvider.java
+- 3 hits — com/android/thememanager/service/ThemeGlimProvider.java
+- 3 hits — com/android/thememanager/mine/settings/wallpaper/settingsearch/SettingsSearchProvider.java
+- 3 hits — com/android/thememanager/mine/settings/wallpaper/external/AodPreviewProvider.java
+- 3 hits — com/android/thememanager/mine/settings/wallpaper/WallpaperSettingsVM.java
+- 3 hits — com/android/thememanager/mine/local/adapter/e.java
+- 3 hits — com/android/thememanager/controller/remoteicon/V2/a.java
+- 3 hits — com/android/thememanager/controller/RemoteIconProvider.java
+- 3 hits — com/android/thememanager/c.java
+- 3 hits — com/android/thememanager/basemodule/utils/s3.java
+- 3 hits — com/android/thememanager/basemodule/utils/c0.java
+- 3 hits — com/android/thememanager/basemodule/unzip/b.java
+- 3 hits — com/android/thememanager/basemodule/ringtone/q.java
+- 3 hits — com/android/thememanager/basemodule/miuixcompat/MiuixCheckProvider.java
+- 3 hits — com/android/thememanager/basemodule/externalresourcedownload/b.java
+- 3 hits — com/android/thememanager/basemodule/depthvideo/manager/a.java
+- 3 hits — com/android/thememanager/basemodule/controller/online/f.java
+- 3 hits — com/android/thememanager/basemodule/controller/c.java
+- 3 hits — com/android/thememanager/basemodule/ai/AiSupportProvider.java
+- 3 hits — com/android/thememanager/appwidget/e.java
+- 3 hits — com/android/thememanager/appwidget/WidgetContentProvider.java
+- 2 hits — com/android/thememanager/widget/viewmodel/g.java
+- 2 hits — com/android/thememanager/wallpaper/ai/handle/progress/c.java
+- 2 hits — com/android/thememanager/videoedit/n.java
+- 2 hits — com/android/thememanager/v9/adapter/m.java
+- 2 hits — com/android/thememanager/service/ThemeSchedulerService.java
+- 2 hits — com/android/thememanager/pay/d.java
+- 2 hits — com/android/thememanager/mine/utils/j.java
+- 2 hits — com/android/thememanager/mine/superwallpaper/utils/e.java
+- 2 hits — com/android/thememanager/mine/settings/wallpaper/external/n.java
+- 2 hits — com/android/thememanager/mine/local/theme/a.java
+- 2 hits — com/android/thememanager/mine/local/customize/a.java
+- 2 hits — com/android/thememanager/mine/local/adapter/d.java
+- 2 hits — com/android/thememanager/mine/local/adapter/c.java
+
+## Matching source lines
+
+- com/android/thememanager/ThemeResourceTabActivity.java:433 | theme.{0,40}local | com.android.thememanager.push.local.b.f77295m.a().C();
+- com/android/thememanager/ThemeApplication.java:25 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/ThemeApplication.java:252 | getContentResolver, ContentResolver | getContentResolver().registerContentObserver(Settings.Secure.getUriFor("upload_log_pref"), false, new d(new Handler()));
+- com/android/thememanager/g.java:11 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/g.java:209 | getContentResolver, ContentResolver | Settings.System.putInt(context.getContentResolver(), "ringtone_set", 1);
+- com/android/thememanager/g.java:211 | getContentResolver, ContentResolver | Log.d(f61696a, "setRedmiPocoDefaultRingtone: " + Settings.System.getInt(context.getContentResolver(), "ringtone_set", 0));
+- com/android/thememanager/g.java:221 | getContentResolver, ContentResolver | Settings.System.putInt(context.getContentResolver(), "ringtone_set", 1);
+- com/android/thememanager/NavigationServiceImpl.java:180 | theme.{0,40}local | com.android.thememanager.v9.c.i(context, localId, applyImmediately, newTask);
+- com/android/thememanager/R.java:2934 | ACTION_VIEW | public static final int abc_action_bar_expanded_action_views_exclusive = 0x7f050001;
+- com/android/thememanager/R.java:7270 | local.{0,40}theme | public static final int local_theme_message_padding_bottom = 0x7f0708d3;
+- com/android/thememanager/R.java:10681 | theme.{0,40}local | public static final int theme_local_import_btn_height = 0x7f071624;
+- com/android/thememanager/R.java:10682 | theme.{0,40}local | public static final int theme_local_import_btn_text_size = 0x7f071625;
+- com/android/thememanager/R.java:10702 | theme.{0,40}local | public static final int theme_settings_local_constraintLayout_height = 0x7f071639;
+- com/android/thememanager/R.java:10703 | theme.{0,40}local | public static final int theme_settings_local_enter_arrow_size = 0x7f07163a;
+- com/android/thememanager/R.java:10704 | theme.{0,40}local | public static final int theme_settings_local_enter_count_margin = 0x7f07163b;
+- com/android/thememanager/R.java:10705 | theme.{0,40}local | public static final int theme_settings_local_enter_count_text_size = 0x7f07163c;
+- com/android/thememanager/R.java:10706 | theme.{0,40}local | public static final int theme_settings_local_enter_height = 0x7f07163d;
+- com/android/thememanager/R.java:10707 | theme.{0,40}local | public static final int theme_settings_local_enter_margin_top = 0x7f07163e;
+- com/android/thememanager/R.java:10708 | theme.{0,40}local | public static final int theme_settings_local_enter_padding_horizontal = 0x7f07163f;
+- com/android/thememanager/R.java:10709 | theme.{0,40}local | public static final int theme_settings_local_enter_padding_vertical = 0x7f071640;
+- com/android/thememanager/R.java:10710 | theme.{0,40}local | public static final int theme_settings_local_enter_title_text_size = 0x7f071641;
+- com/android/thememanager/R.java:10711 | theme.{0,40}local | public static final int theme_settings_local_entry_horizontal_margin = 0x7f071642;
+- com/android/thememanager/R.java:10712 | theme.{0,40}local | public static final int theme_settings_local_entry_horizontal_negative_margin = 0x7f071643;
+- com/android/thememanager/R.java:10713 | theme.{0,40}local | public static final int theme_settings_local_item_height_gte_v10 = 0x7f071644;
+- com/android/thememanager/R.java:10714 | theme.{0,40}local | public static final int theme_settings_local_item_height_lt_v10 = 0x7f071645;
+- com/android/thememanager/R.java:10715 | theme.{0,40}local | public static final int theme_settings_local_item_selected_border_size = 0x7f071646;
+- com/android/thememanager/R.java:10716 | theme.{0,40}local | public static final int theme_settings_local_item_selected_radius = 0x7f071647;
+- com/android/thememanager/R.java:10717 | theme.{0,40}local | public static final int theme_settings_local_item_title_margin = 0x7f071648;
+- com/android/thememanager/R.java:10718 | theme.{0,40}local | public static final int theme_settings_local_item_title_text_size = 0x7f071649;
+- com/android/thememanager/R.java:10719 | theme.{0,40}local | public static final int theme_settings_local_item_width = 0x7f07164a;
+- com/android/thememanager/R.java:10720 | theme.{0,40}local | public static final int theme_settings_local_online_divider_margin = 0x7f07164b;
+- com/android/thememanager/R.java:19537 | theme.{0,40}local | public static final int theme_settings_local = 0x7f0e04b9;
+- com/android/thememanager/R.java:19699 | theme.{0,40}local | public static final int theme_update_local_resource_notifaction = 0x7f130054;
+- com/android/thememanager/R.java:21837 | local.{0,40}theme | public static final int present_local_themes = 0x7f150816;
+- com/android/thememanager/R.java:21838 | local.{0,40}theme | public static final int present_local_themes_subtitle = 0x7f150817;
+- com/android/thememanager/R.java:23839 | theme.{0,40}local | public static final int ThemeDetailLocal = 0x7f160562;
+- com/android/thememanager/c.java:155 | LocalResource | Intrinsics.checkNotNullExpressionValue(listW, "getLocalResources(...)");
+- com/android/thememanager/c.java:186 | LocalResource | Intrinsics.checkNotNullExpressionValue(listG, "getLocalResources(...)");
+- com/android/thememanager/c.java:216 | LocalResource | Intrinsics.checkNotNullExpressionValue(listW, "getLocalResources(...)");
+- com/android/thememanager/mine/c.java:38786 | theme.{0,40}local | public static final int[] S2 = {R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, com.android.thememanager.R.attr.autoSizeSte...
+- com/android/thememanager/mine/c.java:39147 | theme.{0,40}local | public static final int[] C30 = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fontFamily, R.attr.textFontW...
+- com/android/thememanager/widget/s.java:3 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/widget/s.java:766 | getContentResolver, ContentResolver | ContentResolver contentResolver = m3.a.b().getContentResolver();
+- com/android/thememanager/widget/s.java:769 | ContentResolver | Bundle bundleCall = contentResolver.call(Uri.parse(s.f86267z), s.E, (String) null, bundle);
+- com/android/thememanager/widget/s.java:975 | getContentResolver, ContentResolver | ContentResolver contentResolver = com.android.thememanager.basemodule.controller.a.a().getContentResolver();
+- com/android/thememanager/widget/s.java:976 | ContentResolver | if (contentResolver == null) {
+- com/android/thememanager/widget/s.java:983 | ContentResolver | Bundle bundleCall = contentResolver.call(Uri.parse(str2), str, (String) null, bundle);
+- com/android/thememanager/service/ThemeGlimProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/service/ThemeGlimProvider.java:61 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues values) {
+- com/android/thememanager/service/ThemeGlimProvider.java:92 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues values, @q0 String selection, @q0 String[] selectionArgs) {
+- com/android/thememanager/service/ThemeProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/service/ThemeProvider.java:13 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/service/ThemeProvider.java:294 | theme.{0,40}local | bundle.putBoolean(com.android.thememanager.controller.local.c.f61453g, false);
+- com/android/thememanager/service/ThemeProvider.java:298 | local.{0,40}theme, theme.{0,40}local | boolean zB = com.android.thememanager.controller.local.c.b(extras.getString(com.android.thememanager.controller.local.c.f61450d), i10, i11, getCallingPackage());
+- com/android/thememanager/service/ThemeProvider.java:299 | theme.{0,40}local | bundle.putBoolean(com.android.thememanager.controller.local.c.f61452f, zB);
+- com/android/thememanager/service/ThemeProvider.java:461 | theme.{0,40}local | bundle14.putBoolean(com.android.thememanager.controller.local.c.f61453g, false);
+- com/android/thememanager/service/ThemeProvider.java:463 | local.{0,40}theme, theme.{0,40}local | List<com.android.thememanager.controller.local.c.b> listD = com.android.thememanager.controller.local.c.d(getContext(), getCallingPackage());
+- com/android/thememanager/service/ThemeProvider.java:523 | ContentValues | public Uri insert(Uri uri, ContentValues values) {
+- com/android/thememanager/service/ThemeProvider.java:553 | ContentValues | public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+- com/android/thememanager/service/ThemeSchedulerService.java:255 | getContentResolver, ContentResolver | if (Settings.System.getInt(getBaseContext().getContentResolver(), miuix.android.content.a.f180687e4, 0) != 0) {
+- com/android/thememanager/service/ThemeSchedulerService.java:264 | theme.{0,40}local | com.android.thememanager.push.local.b.f77295m.a().L();
+- com/android/thememanager/service/OnlineProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/service/OnlineProvider.java:11 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/service/OnlineProvider.java:482 | FileProvider | Uri uriH = FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, file);
+- com/android/thememanager/service/OnlineProvider.java:483 | grantUriPermission | context.grantUriPermission(str, uriH, 1);
+- com/android/thememanager/service/OnlineProvider.java:702 | ContentValues | public Uri insert(@l Uri p10, @m ContentValues contentValues) {
+- com/android/thememanager/service/OnlineProvider.java:736 | ContentValues | public int update(@l Uri p10, @m ContentValues contentValues, @m String str, @m String[] strArr) {
+- com/android/thememanager/service/ThemeRuntimeDataProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/service/ThemeRuntimeDataProvider.java:83 | ContentValues | public Uri insert(Uri uri, ContentValues values) {
+- com/android/thememanager/service/ThemeRuntimeDataProvider.java:140 | ContentValues | public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+- com/android/thememanager/service/b.java:35 | getContentResolver, ContentResolver | if (Settings.System.getInt(com.android.thememanager.basemodule.controller.a.a().getContentResolver(), miuix.android.content.a.f180687e4, 0) == 0) {
+- com/android/thememanager/service/ThemeOtaUpdateProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/service/ThemeOtaUpdateProvider.java:58 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues values) {
+- com/android/thememanager/service/ThemeOtaUpdateProvider.java:89 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues values, @q0 String selection, @q0 String[] selectionArgs) {
+- com/android/thememanager/ad/h.java:38232 | theme.{0,40}local | public static final int[] S2 = {R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, com.android.thememanager.R.attr.autoSizeSte...
+- com/android/thememanager/ad/h.java:38592 | theme.{0,40}local | public static final int[] x30 = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fontFamily, R.attr.textFontW...
+- com/android/thememanager/ad/e.java:3 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/ad/e.java:135 | getContentResolver, ContentResolver | Object objInvoke = Class.forName("android.provider.MiuiSettings$Ad").getDeclaredMethod("isPersonalizedAdEnabled", ContentResolver.class).invoke(null, context.getContentResolver());
+- com/android/thememanager/pay/d.java:38121 | theme.{0,40}local | public static final int[] S2 = {R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, com.android.thememanager.R.attr.autoSizeSte...
+- com/android/thememanager/pay/d.java:38481 | theme.{0,40}local | public static final int[] x30 = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fontFamily, R.attr.textFontW...
+- com/android/thememanager/videoedit/n.java:38231 | theme.{0,40}local | public static final int[] S2 = {R.attr.textAppearance, com.android.thememanager.R.attr.autoSizeMaxTextSize, com.android.thememanager.R.attr.autoSizeMinTextSize, com.android.thememanager.R.attr.autoSizePresetSizes, com.android.thememanager.R.attr.autoSizeSte...
+- com/android/thememanager/videoedit/n.java:38591 | theme.{0,40}local | public static final int[] x30 = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fontFamily, R.attr.textFontW...
+- com/android/thememanager/appwidget/e.java:31 | getContentResolver, ContentResolver | Bundle bundleCall = context.getContentResolver().call(Uri.parse(j.jU), WidgetContentProvider.f58029d, (String) null, (Bundle) null);
+- com/android/thememanager/appwidget/e.java:59 | getContentResolver, ContentResolver | Bundle bundleCall = context.getContentResolver().call(Uri.parse(j.jU), WidgetContentProvider.f58027b, (String) null, (Bundle) null);
+- com/android/thememanager/appwidget/e.java:80 | getContentResolver, ContentResolver | Bundle bundleCall = context.getContentResolver().call(Uri.parse(j.jU), WidgetContentProvider.f58028c, (String) null, (Bundle) null);
+- com/android/thememanager/appwidget/a.java:111 | getContentResolver, ContentResolver | context.getContentResolver().call(Uri.parse(j.jU), WidgetContentProvider.f58026a, (String) null, (Bundle) null);
+- com/android/thememanager/appwidget/WidgetContentProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/appwidget/WidgetContentProvider.java:203 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues values) {
+- com/android/thememanager/appwidget/WidgetContentProvider.java:234 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues values, @q0 String selection, @q0 String[] selectionArgs) {
+- com/android/thememanager/controller/e.java:28 | theme.{0,40}local | ThemeProvisionConfig themeProvisionConfigB = new com.android.thememanager.controller.local.d().b(file);
+- com/android/thememanager/controller/RemoteIconProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/controller/RemoteIconProvider.java:46 | ContentValues | public Uri insert(@l Uri uri, @m ContentValues contentValues) {
+- com/android/thememanager/controller/RemoteIconProvider.java:83 | ContentValues | public int update(@l Uri uri, @m ContentValues contentValues, @m String str, @m String[] strArr) {
+- com/android/thememanager/activity/s.java:655 | LocalResource, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/activity/LocalResourceDetailFragment", "onPause");
+- com/android/thememanager/activity/s.java:657 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/activity/LocalResourceDetailFragment", "onPause");
+- com/android/thememanager/activity/s.java:663 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/activity/LocalResourceDetailFragment", "onPause");
+- com/android/thememanager/activity/s.java:669 | LocalResource, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/activity/LocalResourceDetailFragment", "onResume");
+- com/android/thememanager/activity/s.java:671 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/activity/LocalResourceDetailFragment", "onResume");
+- com/android/thememanager/activity/s.java:677 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/activity/LocalResourceDetailFragment", "onResume");
+- com/android/thememanager/activity/WallpaperDetailActivity.java:834 | getContentResolver, ContentResolver | com.miui.keyguard.editor.f0.f128323h0 = Settings.Secure.getInt(getContentResolver(), "background_blur_enable", 0) == 1;
+- com/android/thememanager/activity/DebugModeActivity.java:5 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/activity/DebugModeActivity.java:6 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/activity/DebugModeActivity.java:333 | getContentResolver, ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+- com/android/thememanager/activity/DebugModeActivity.java:336 | ContentValues | ContentValues contentValues = new ContentValues();
+- com/android/thememanager/activity/DebugModeActivity.java:337 | ContentValues | contentValues.put("adPackage", packageName);
+- com/android/thememanager/activity/DebugModeActivity.java:338 | ContentValues | contentValues.put("adSwitchOff", Boolean.TRUE);
+- com/android/thememanager/activity/DebugModeActivity.java:339 | ContentResolver, ContentValues | if (contentResolver.update(uri, contentValues, null, null) > 0) {
+- com/android/thememanager/activity/ThemeDetailActivity.java:142 | local.{0,40}theme | boolean z10 = this.f52820a == r0.a.FROM_EXTERNAL_LOCAL_URI && TextUtils.equals("theme", this.mResContext.getResourceCode());
+- com/android/thememanager/activity/ThemeDetailActivity.java:200 | local.{0,40}theme | if (this.f52820a == r0.a.FROM_EXTERNAL_LOCAL_URI && !"theme".equals(resourceCode) && !com.android.thememanager.basemodule.resource.a.g(resourceCode) && !"miwallpaper".equals(resourceCode)) {
+- com/android/thememanager/activity/ThemeSettingsActivity.java:19 | local.{0,40}theme, theme.{0,40}local | getSupportFragmentManager().u().y(R.id.content, com.android.thememanager.mine.local.theme.b.b2()).m();
+- com/android/thememanager/maml/MamlDataProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/maml/MamlDataProvider.java:7 | SQLiteDatabase | import android.database.sqlite.SQLiteDatabase;
+- com/android/thememanager/maml/MamlDataProvider.java:57 | SQLiteDatabase | private SQLiteDatabase f66338b;
+- com/android/thememanager/maml/MamlDataProvider.java:141 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues values) {
+- com/android/thememanager/maml/MamlDataProvider.java:180 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues values, @q0 String selection, @q0 String[] selectionArgs) {
+- com/android/thememanager/maml/g.java:3 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/maml/g.java:5 | SQLiteDatabase | import android.database.sqlite.SQLiteDatabase;
+- com/android/thememanager/maml/g.java:70 | SQLiteDatabase | private SQLiteDatabase f66369a;
+- com/android/thememanager/maml/g.java:106 | SQLiteDatabase | public g(SQLiteDatabase database) {
+- com/android/thememanager/maml/g.java:178 | ContentValues | ContentValues contentValues = new ContentValues();
+- com/android/thememanager/maml/g.java:179 | ContentValues | contentValues.put(NewsInfo.TITLE, news.Title);
+- com/android/thememanager/maml/g.java:180 | ContentValues | contentValues.put("_content", news.Content);
+- com/android/thememanager/maml/g.java:181 | ContentValues | contentValues.put(NewsInfo.IMAGE, str);
+- com/android/thememanager/maml/g.java:182 | ContentValues | contentValues.put(NewsInfo.IMGID, news.ImgId);
+- com/android/thememanager/maml/g.java:183 | ContentValues | contentValues.put(NewsInfo.DETAIL, news.UrlDetailName);
+- com/android/thememanager/maml/g.java:184 | ContentValues | contentValues.put(NewsInfo.URL, news.UrlClick);
+- com/android/thememanager/maml/g.java:185 | ContentValues | contentValues.put(NewsInfo.CM_URL, news.CmUrl);
+- com/android/thememanager/maml/g.java:186 | ContentValues | contentValues.put(NewsInfo.TVM_URL, news.TvmUrl);
+- com/android/thememanager/maml/g.java:187 | ContentValues | contentValues.put(NewsInfo.LIKE_URL, news.LikeUrl);
+- com/android/thememanager/maml/g.java:188 | ContentValues | contentValues.put(NewsInfo.DISLIKE_URL, news.DislikeUrl);
+- com/android/thememanager/maml/g.java:189 | ContentValues | contentValues.put(NewsInfo.FAVORITE_URL, news.FavoriteUrl);
+- com/android/thememanager/maml/g.java:190 | ContentValues | contentValues.put(NewsInfo.SHARE_URL, news.ShareUrl);
+- com/android/thememanager/maml/g.java:191 | ContentValues | this.f66369a.insert(e.f66356d, null, contentValues);
+- com/android/thememanager/maml/g.java:198 | local.{0,40}theme, theme.{0,40}local | ToutiaoNewsInfoResponseDomain toutiaoNewsInfoResponseDomain = (ToutiaoNewsInfoResponseDomain) this.f66370b.fromJson(c1.a(new com.thememanager.network.e(String.format(Locale.getDefault(), l3.e.LS, "xiaomi_theme_v2", com.android.thememanager.basemodule.utils....
+- com/android/thememanager/maml/e.java:4 | SQLiteDatabase | import android.database.sqlite.SQLiteDatabase;
+- com/android/thememanager/maml/e.java:25 | SQLiteDatabase | super(context, f66353a, (SQLiteDatabase.CursorFactory) null, 2);
+- com/android/thememanager/maml/e.java:29 | SQLiteDatabase | public void onCreate(SQLiteDatabase db2) {
+- com/android/thememanager/maml/e.java:37 | SQLiteDatabase | public void onDowngrade(SQLiteDatabase db2, int oldVersion, int newVersion) {
+- com/android/thememanager/maml/e.java:55 | SQLiteDatabase | public void onUpgrade(SQLiteDatabase db2, int oldVersion, int newVersion) {
+- com/android/thememanager/maml/a.java:3 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/maml/a.java:6 | SQLiteDatabase | import android.database.sqlite.SQLiteDatabase;
+- com/android/thememanager/maml/a.java:55 | SQLiteDatabase | private SQLiteDatabase f66348a;
+- com/android/thememanager/maml/a.java:57 | SQLiteDatabase | public a(SQLiteDatabase database) {
+- com/android/thememanager/maml/a.java:115 | ContentValues | ContentValues contentValues = new ContentValues();
+- com/android/thememanager/maml/a.java:116 | ContentValues | contentValues.put(UserAction.Action.ACTION, (String) map.get(UserAction.Action.ACTION));
+- com/android/thememanager/maml/a.java:117 | ContentValues | contentValues.put("_content", (String) map.get("_content"));
+- com/android/thememanager/maml/a.java:118 | ContentValues | contentValues.put(UserAction.Action.GUID, (String) map.get(UserAction.Action.GUID));
+- com/android/thememanager/maml/a.java:119 | ContentValues | contentValues.put(UserAction.Action.MODULE_ID, (String) map.get(UserAction.Action.MODULE_ID));
+- com/android/thememanager/maml/a.java:120 | ContentValues | this.f66348a.insert("userAction", null, contentValues);
+- com/android/thememanager/wallpaper/WallpaperServiceProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/wallpaper/WallpaperServiceProvider.java:83 | ContentValues | public Uri insert(@mg.l Uri uri, @mg.m ContentValues contentValues) {
+- com/android/thememanager/wallpaper/WallpaperServiceProvider.java:116 | ContentValues | public int update(@mg.l Uri uri, @mg.m ContentValues contentValues, @mg.m String str, @mg.m String[] strArr) {
+- com/android/thememanager/wallpaper/m.java:38 | theme.{0,40}local | import com.android.thememanager.basemodule.resource.model.LocalVideoResource;
+- com/android/thememanager/wallpaper/g0.java:284 | getContentResolver, ContentResolver, openInputStream | com.android.thememanager.basemodule.resource.e.N0(this.f85691l.getContentResolver().openInputStream(Uri.parse(str)), str2);
+- com/android/thememanager/wallpaper/e0.java:737 | getContentResolver, ContentResolver, openInputStream | this.f85681a = com.android.thememanager.basemodule.controller.a.e().c().getContentResolver().openInputStream(wallpaperUri);
+- com/android/thememanager/wallpaper/e0.java:1178 | theme.{0,40}local | if (com.android.thememanager.basemodule.utils.widecolor.a.f().n(getActivity()) && com.android.thememanager.basemodule.utils.image.m.I(localPath)) {
+- com/android/thememanager/wallpaper/e0.java:1193 | theme.{0,40}local | bitmapU = com.android.thememanager.basemodule.utils.image.m.u(localPath, optionsW);
+- com/android/thememanager/v9/o.java:40 | theme.{0,40}local | public com.android.thememanager.controller.local.a G;
+- com/android/thememanager/v9/o.java:286 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.G;
+- com/android/thememanager/v9/o.java:367 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.G;
+- com/android/thememanager/v9/o.java:455 | theme.{0,40}local | this.G = new com.android.thememanager.controller.local.a(this.f79716r);
+- com/android/thememanager/util/a0.java:157 | getContentResolver, ContentResolver | int i10 = Settings.Secure.getInt(m3.a.b().getContentResolver(), "upload_log_pref", 0);
+- com/android/thememanager/util/r0.java:192 | theme.{0,40}local | z8.a.s(com.android.thememanager.push.local.b.f77296n, "push click value: " + strG2);
+- com/android/thememanager/util/t.java:3 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/util/t.java:31 | getContentResolver, ContentResolver | ContentResolver contentResolver = m3.a.b().getContentResolver();
+- com/android/thememanager/util/t.java:32 | getContentResolver, ContentResolver | Intrinsics.checkNotNullExpressionValue(contentResolver, "getContentResolver(...)");
+- com/android/thememanager/util/t.java:33 | ContentResolver | boolean z11 = aVarA.b(contentResolver) == 1;
+- com/android/thememanager/util/t.java:40 | getContentResolver, ContentResolver | ContentResolver contentResolver2 = m3.a.b().getContentResolver();
+- com/android/thememanager/util/t.java:41 | getContentResolver, ContentResolver | Intrinsics.checkNotNullExpressionValue(contentResolver2, "getContentResolver(...)");
+- com/android/thememanager/util/t.java:42 | ContentResolver | int iD = aVarA2.d(contentResolver2);
+- com/android/thememanager/util/e.java:39 | ZipFile | import java.util.zip.ZipFile;
+- com/android/thememanager/util/e.java:52 | FileProvider | public static final String f78629h = "content://miui.keyguard.editor.templatefileprovider/thirdPartyPreviewImage";
+- com/android/thememanager/util/e.java:315 | ZipFile | ZipFile zipFile = new ZipFile(str4);
+- com/android/thememanager/util/e.java:316 | ZipFile | Enumeration<? extends ZipEntry> enumerationEntries = zipFile.entries();
+- com/android/thememanager/util/e.java:324 | ZipFile | InputStream inputStream = zipFile.getInputStream(zipEntryNextElement);
+- com/android/thememanager/util/e.java:343 | ZipFile | ZipFile zipFile2 = new ZipFile(str6);
+- com/android/thememanager/util/e.java:344 | ZipFile | if (!z11 && (zipFile2.getEntry(com.android.thememanager.basemodule.resource.constants.f.JC) != null || zipFile2.getEntry(com.android.thememanager.basemodule.resource.constants.f.KC) != null)) {
+- com/android/thememanager/util/e.java:370 | getContentResolver, ContentResolver | Settings.System.putString(contextC.getContentResolver(), miuix.provider.a.b.f193880a, resource.getTitle());
+- com/android/thememanager/util/e.java:379 | getContentResolver, ContentResolver | Settings.System.putString(contextC.getContentResolver(), miuix.provider.a.b.f193880a, contentPath);
+- com/android/thememanager/util/e.java:464 | local.{0,40}theme | if (!"framework".equals(resourceCode) || localPlatform >= com.android.thememanager.basemodule.resource.constants.f.LA) {
+- com/android/thememanager/util/e.java:525 | local.{0,40}theme | boolean z10 = (resource.getLocalPlatform() > 5 || com.android.thememanager.basemodule.resource.e.o0(metaPath) || com.android.thememanager.basemodule.resource.e.g0(metaPath)) ? false : true;
+- com/android/thememanager/util/e.java:607 | getContentResolver, ContentResolver | boolean z10 = Settings.Secure.getInt(context.getContentResolver(), "device_provisioned", 0) != 0;
+- com/android/thememanager/util/e.java:749 | FileProvider | Uri uri = Uri.parse("content://miui.keyguard.editor.templatefileprovider/thirdPartyPreviewImage");
+- com/android/thememanager/util/e.java:757 | getContentResolver, ContentResolver | ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream2 = new ParcelFileDescriptor.AutoCloseOutputStream(com.android.thememanager.basemodule.controller.a.a().getContentResolver().openFile(uri, AnimatedProperty.PROPERTY_NAME_W, null));
+- com/android/thememanager/util/c0.java:20 | ZipFile | import java.util.zip.ZipFile;
+- com/android/thememanager/util/c0.java:386 | ZipFile | ZipFile zipFile = new ZipFile(filePath);
+- com/android/thememanager/util/c0.java:388 | ZipFile | Enumeration<? extends ZipEntry> enumerationEntries = zipFile.entries();
+- com/android/thememanager/util/c0.java:417 | ZipFile | CloseableKt.closeFinally(zipFile, th);
+- com/android/thememanager/util/c0.java:427 | ZipFile | InputStream inputStream = zipFile.getInputStream(zipEntryNextElement);
+- com/android/thememanager/util/c0.java:438 | ZipFile | CloseableKt.closeFinally(zipFile, null);
+- com/android/thememanager/util/c0.java:464 | ZipFile | CloseableKt.closeFinally(zipFile, null);
+- com/android/thememanager/util/f.java:61 | ZipFile | import java.util.zip.ZipFile;
+- com/android/thememanager/util/f.java:78 | FileProvider | public static final String f78642t = "content://miui.keyguard.editor.templatefileprovider/thirdPartyPreviewImage";
+- com/android/thememanager/util/f.java:203 | FileProvider | Uri uri = Uri.parse("content://miui.keyguard.editor.templatefileprovider/thirdPartyPreviewImage");
+- com/android/thememanager/util/f.java:211 | getContentResolver, ContentResolver | ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream2 = new ParcelFileDescriptor.AutoCloseOutputStream(com.android.thememanager.basemodule.controller.a.a().getContentResolver().openFile(uri, AnimatedProperty.PROPERTY_NAME_W, null));
+- com/android/thememanager/util/f.java:587 | ZipFile | ZipFile zipFile = new ZipFile(str4);
+- com/android/thememanager/util/f.java:588 | ZipFile | Enumeration<? extends ZipEntry> enumerationEntries = zipFile.entries();
+- com/android/thememanager/util/f.java:595 | ZipFile | InputStream inputStream = zipFile.getInputStream(zipEntryNextElement);
+- com/android/thememanager/util/f.java:619 | ZipFile | ZipFile zipFile2 = new ZipFile(str6);
+- com/android/thememanager/util/f.java:620 | ZipFile | if (!z12 && (zipFile2.getEntry(com.android.thememanager.basemodule.resource.constants.f.JC) != null || zipFile2.getEntry(com.android.thememanager.basemodule.resource.constants.f.KC) != null)) {
+- com/android/thememanager/util/f.java:648 | getContentResolver, ContentResolver | Settings.System.putString(contextC.getContentResolver(), miuix.provider.a.b.f193880a, resource.getTitle());
+- com/android/thememanager/util/f.java:657 | getContentResolver, ContentResolver | Settings.System.putString(contextC.getContentResolver(), miuix.provider.a.b.f193880a, contentPath);
+- com/android/thememanager/util/f.java:894 | local.{0,40}theme | if (!"framework".equals(resourceCode) || localPlatform >= com.android.thememanager.basemodule.resource.constants.f.LA) {
+- com/android/thememanager/util/f.java:1002 | local.{0,40}theme | boolean z10 = (resource.getLocalPlatform() > 5 || com.android.thememanager.basemodule.resource.e.o0(metaPath) || com.android.thememanager.basemodule.resource.e.g0(metaPath)) ? false : true;
+- com/android/thememanager/util/f.java:1084 | getContentResolver, ContentResolver | boolean z10 = Settings.Secure.getInt(context.getContentResolver(), "device_provisioned", 0) != 0;
+- com/android/thememanager/util/i0.java:139 | getContentResolver, ContentResolver | Cursor cursorQuery = context.getContentResolver().query(Uri.parse(com.android.thememanager.basemodule.utils.p.f60775b + strG + "/favorites?notify=true"), null, "title=?", new String[]{f78706c}, null);
+- com/android/thememanager/util/d1.java:25 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/util/f0.java:70 | getContentResolver, ContentResolver | Settings.System.putLong(contextC.getContentResolver(), "clock_changed_time_" + com.android.thememanager.largeicon.a.f66322c, jCurrentTimeMillis);
+- com/android/thememanager/util/f0.java:71 | getContentResolver, ContentResolver | Settings.System.putLong(contextC.getContentResolver(), "clock_changed_time_" + com.android.thememanager.largeicon.a.f66323d, jCurrentTimeMillis);
+- com/android/thememanager/util/f0.java:72 | getContentResolver, ContentResolver | Settings.System.putLong(contextC.getContentResolver(), "clock_changed_time_2x4", jCurrentTimeMillis);
+- com/android/thememanager/util/f0.java:73 | getContentResolver, ContentResolver | Settings.System.putLong(contextC.getContentResolver(), "clock_changed_time_4x4", jCurrentTimeMillis);
+- com/android/thememanager/util/f0.java:74 | getContentResolver, ContentResolver | Settings.System.putLong(contextC.getContentResolver(), "clock_changed_time_3x4", jCurrentTimeMillis);
+- com/android/thememanager/util/m1.java:66 | getContentResolver, ContentResolver | if (com.android.thememanager.basemodule.utils.b1.t(com.android.thememanager.basemodule.controller.a.a()) && MiuiSettings.System.getBoolean(com.android.thememanager.basemodule.controller.a.a().getContentResolver(), "darken_wallpaper_under_dark_mode", true)) {
+- com/android/thememanager/util/c.java:153 | getContentResolver, ContentResolver | HashMap map = (HashMap) m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.home.launcher.bigicon.iconsize"), "getIconLocation", (String) null, bundle).getSerializable("allIconLocation");
+- com/android/thememanager/util/c.java:246 | getContentResolver, ContentResolver | m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.home.maml_provider"), "changeLargeIcon", (String) null, bundle);
+- com/android/thememanager/util/c.java:247 | getContentResolver, ContentResolver | boolean z10 = m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.home.launcher.bigicon.iconsize"), "convertIconSize", (String) null, bundle).getBoolean("conversionSucceeded");
+- com/android/thememanager/mine/base/k.java:60 | LocalResource | private static final String O = "LocalResourceListFragment";
+- com/android/thememanager/mine/base/k.java:799 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.mine.local.adapter.a aVar = new com.android.thememanager.mine.local.adapter.a(this, this.f59561i);
+- com/android/thememanager/mine/base/k.java:804 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.mine.local.adapter.d dVar = new com.android.thememanager.mine.local.adapter.d(this, this.f59561i);
+- com/android/thememanager/mine/base/k.java:809 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.mine.local.adapter.c cVar = new com.android.thememanager.mine.local.adapter.c(this, this.f59561i);
+- com/android/thememanager/mine/base/k.java:813 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.mine.local.adapter.b bVar = new com.android.thememanager.mine.local.adapter.b(this, this.f59561i);
+- com/android/thememanager/mine/base/k.java:1071 | LocalResource, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onCreate");
+- com/android/thememanager/mine/base/k.java:1073 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onCreate");
+- com/android/thememanager/mine/base/k.java:1075 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onCreate");
+- com/android/thememanager/mine/base/k.java:1093 | LocalResource, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onPause");
+- com/android/thememanager/mine/base/k.java:1095 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onPause");
+- com/android/thememanager/mine/base/k.java:1100 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onPause");
+- com/android/thememanager/mine/base/k.java:1106 | LocalResource, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onResume");
+- com/android/thememanager/mine/base/k.java:1108 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onResume");
+- com/android/thememanager/mine/base/k.java:1119 | LocalResource, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/base/LocalResourceListFragment", "onResume");
+- com/android/thememanager/mine/base/m.java:200 | local.{0,40}theme, theme.{0,40}local | Log.d(z1.f61291o, "NonLocalThemes - Local = " + hashSet.size() + ", Non-Local = " + list.size());
+- com/android/thememanager/mine/local/b.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local;
+- com/android/thememanager/mine/local/b.java:54 | theme.{0,40}local | private com.android.thememanager.mine.local.adapter.e f71267t;
+- com/android/thememanager/mine/local/b.java:72 | theme.{0,40}local | private com.android.thememanager.mine.local.adapter.e.a f71273z = new C0503b();
+- com/android/thememanager/mine/local/b.java:93 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.mine.local.b$b, reason: collision with other inner class name */
+- com/android/thememanager/mine/local/b.java:95 | theme.{0,40}local | class C0503b implements com.android.thememanager.mine.local.adapter.e.a {
+- com/android/thememanager/mine/local/b.java:99 | theme.{0,40}local | @Override // com.android.thememanager.mine.local.adapter.e.a
+- com/android/thememanager/mine/local/b.java:173 | openInputStream | InputStream inputStreamOpenInputStream;
+- com/android/thememanager/mine/local/b.java:185 | getContentResolver, ContentResolver, openInputStream | inputStreamOpenInputStream = contextA.getContentResolver().openInputStream(this.f71282b);
+- com/android/thememanager/mine/local/b.java:191 | openInputStream | f.d(inputStreamOpenInputStream, file2);
+- com/android/thememanager/mine/local/b.java:193 | openInputStream | z3.a.a(inputStreamOpenInputStream);
+- com/android/thememanager/mine/local/b.java:201 | openInputStream | z3.a.a(inputStreamOpenInputStream);
+- com/android/thememanager/mine/local/b.java:205 | openInputStream | z3.a.a(inputStreamOpenInputStream);
+- com/android/thememanager/mine/local/b.java:217 | openInputStream | inputStreamOpenInputStream = null;
+- com/android/thememanager/mine/local/b.java:219 | openInputStream | inputStreamOpenInputStream = null;
+- com/android/thememanager/mine/local/b.java:320 | theme.{0,40}local | viewFindViewById.setOnClickListener(new View.OnClickListener() { // from class: com.android.thememanager.mine.local.a
+- com/android/thememanager/mine/local/b.java:396 | theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/local/LocalVideoListFragment", "onCreate");
+- com/android/thememanager/mine/local/b.java:398 | theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/local/LocalVideoListFragment", "onCreate");
+- com/android/thememanager/mine/local/b.java:401 | theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/local/LocalVideoListFragment", "onCreate");
+- com/android/thememanager/mine/local/b.java:415 | theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/local/LocalVideoListFragment", "onResume");
+- com/android/thememanager/mine/local/b.java:417 | theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/local/LocalVideoListFragment", "onResume");
+- com/android/thememanager/mine/local/b.java:420 | theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/local/LocalVideoListFragment", "onResume");
+- com/android/thememanager/mine/local/b.java:434 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.mine.local.adapter.e eVar = new com.android.thememanager.mine.local.adapter.e(this, this.f71273z);
+- com/android/thememanager/mine/controller/j.java:39 | theme.{0,40}local | private com.android.thememanager.mine.local.adapter.e f71064d;
+- com/android/thememanager/mine/controller/j.java:112 | theme.{0,40}local | public j(Fragment fragment, com.android.thememanager.mine.local.adapter.e eVar) {
+- com/android/thememanager/mine/controller/h.java:381 | local.{0,40}theme | resource.setLocalId(com.android.thememanager.basemodule.resource.e.L(resource.getContentPath()));
+- com/android/thememanager/mine/controller/h.java:457 | local.{0,40}theme | if (com.android.thememanager.basemodule.controller.b.M.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N0(resource.getLocalId())) {
+- com/android/thememanager/mine/controller/a.java:506 | local.{0,40}theme | if (com.android.thememanager.basemodule.controller.b.M.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N0(resource.getLocalId())) {
+- com/android/thememanager/mine/controller/MineCommonServiceImpl.java:50 | theme.{0,40}local | return com.android.thememanager.mine.local.b.class;
+- com/android/thememanager/mine/controller/c.java:464 | local.{0,40}theme | resource.setLocalId(com.android.thememanager.basemodule.resource.e.L(resource.getContentPath()));
+- com/android/thememanager/mine/controller/c.java:500 | local.{0,40}theme | if (com.android.thememanager.basemodule.controller.b.M.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N0(resource.getLocalId())) {
+- com/android/thememanager/mine/utils/j.java:141 | local.{0,40}theme | resource.setLocalId(com.android.thememanager.basemodule.resource.e.L(resource.getContentPath()));
+- com/android/thememanager/mine/utils/j.java:243 | local.{0,40}theme | if (com.android.thememanager.basemodule.controller.b.M.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N0(resource.getLocalId())) {
+- com/android/thememanager/mine/utils/m.java:37 | getContentResolver, ContentResolver | ContentProviderClient contentProviderClientAcquireUnstableContentProviderClient = m3.a.b().getContentResolver().acquireUnstableContentProviderClient(Uri.parse("content://com.miui.miwallpaper.wallpaper"));
+- com/android/thememanager/mine/utils/d.java:530 | local.{0,40}theme | if (com.android.thememanager.basemodule.controller.b.M.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N.equals(resource.getLocalId()) || com.android.thememanager.basemodule.controller.b.N0(resource.getLocalId())) {
+- com/android/thememanager/mine/superwallpaper/utils/e.java:171 | grantUriPermission | com.android.thememanager.basemodule.controller.a.a().grantUriPermission("com.xiaomi.discover", uriO, 1);
+- com/android/thememanager/mine/superwallpaper/utils/e.java:172 | grantUriPermission | com.android.thememanager.basemodule.controller.a.a().grantUriPermission("com.xiaomi.mipicks", uriO, 1);
+- com/android/thememanager/mine/local/adapter/e.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.adapter;
+- com/android/thememanager/mine/local/adapter/e.java:37 | theme.{0,40}local | private com.android.thememanager.mine.local.b f71258j;
+- com/android/thememanager/mine/local/adapter/e.java:109 | theme.{0,40}local | public e(com.android.thememanager.mine.local.b bVar, @o0 a aVar) {
+- com/android/thememanager/mine/local/adapter/a.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.adapter;
+- com/android/thememanager/mine/local/adapter/a.java:30 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.mine.local.adapter.a$a, reason: collision with other inner class name */
+- com/android/thememanager/mine/local/adapter/a.java:40 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.mine.local.adapter.a$a$a, reason: collision with other inner class name */
+- com/android/thememanager/mine/local/adapter/a.java:271 | local.{0,40}theme, theme.{0,40}local | @Override // com.android.thememanager.mine.local.adapter.b, com.android.thememanager.basemodule.ui.widget.a
+- com/android/thememanager/mine/local/adapter/b.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.adapter;
+- com/android/thememanager/mine/local/adapter/d.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.adapter;
+- com/android/thememanager/mine/local/adapter/d.java:137 | local.{0,40}theme, theme.{0,40}local | @Override // com.android.thememanager.mine.local.adapter.b, com.android.thememanager.basemodule.ui.widget.a
+- com/android/thememanager/mine/local/adapter/c.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.adapter;
+- com/android/thememanager/mine/local/adapter/c.java:48 | local.{0,40}theme, theme.{0,40}local | @Override // com.android.thememanager.mine.local.adapter.b, com.android.thememanager.mine.base.n
+- com/android/thememanager/mine/local/customize/ComponentFragment.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.customize;
+- com/android/thememanager/mine/local/customize/ComponentFragment.java:66 | theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/local/customize/ComponentFragment", "onResume");
+- com/android/thememanager/mine/local/customize/ComponentFragment.java:68 | theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/local/customize/ComponentFragment", "onResume");
+- com/android/thememanager/mine/local/customize/ComponentFragment.java:71 | theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/local/customize/ComponentFragment", "onResume");
+- com/android/thememanager/mine/local/customize/ComponentActivity.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.customize;
+- com/android/thememanager/mine/local/customize/ComponentActivity.java:28 | theme.{0,40}local | new u.a(this).setMessage(getString(com.android.thememanager.mine.c.s.f69975v5)).setNegativeButton(R.string.cancel, (DialogInterface.OnClickListener) null).setPositiveButton(com.android.thememanager.mine.c.s.f69992w5, new DialogInterface.OnClickListener() { ...
+- com/android/thememanager/mine/local/customize/ComponentActivity.java:61 | theme.{0,40}local | EventRecorder.a(2, "com/android/thememanager/mine/local/customize/ComponentActivity", "onCreate");
+- com/android/thememanager/mine/local/customize/ComponentActivity.java:63 | theme.{0,40}local | LifeCycleRecorder.onTraceBegin(2, "com/android/thememanager/mine/local/customize/ComponentActivity", "onCreate");
+- com/android/thememanager/mine/local/customize/ComponentActivity.java:66 | theme.{0,40}local | textView.setOnClickListener(new View.OnClickListener() { // from class: com.android.thememanager.mine.local.customize.b
+- com/android/thememanager/mine/local/customize/ComponentActivity.java:73 | theme.{0,40}local | LifeCycleRecorder.onTraceEnd(2, "com/android/thememanager/mine/local/customize/ComponentActivity", "onCreate");
+- com/android/thememanager/mine/local/customize/a.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.customize;
+- com/android/thememanager/mine/local/customize/a.java:105 | \.mtz\b | f71294n = str + "backup.mtz";
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.settings;
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:19 | theme.{0,40}local | public class ThemePreferenceActivity extends com.android.thememanager.mine.local.settings.a {
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:31 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(4, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity$1", "onReceive");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:33 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(4, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity$1", "onReceive");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:37 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(4, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity$1", "onReceive");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:42 | theme.{0,40}local | @Override // com.android.thememanager.mine.local.settings.a, miuix.appcompat.app.AppCompatActivity, androidx.fragment.app.q, androidx.activity.l, androidx.core.app.m, android.app.Activity
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:44 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onCreate");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:46 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onCreate");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:52 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onCreate");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:58 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onDestroy");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:60 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onDestroy");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:63 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onDestroy");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:69 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onResume");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:71 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onResume");
+- com/android/thememanager/mine/local/settings/ThemePreferenceActivity.java:74 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(2, "com/android/thememanager/mine/local/settings/ThemePreferenceActivity", "onResume");
+- com/android/thememanager/mine/local/settings/j.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.settings;
+- com/android/thememanager/mine/local/settings/j.java:21 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/mine/local/settings/j.java:44 | theme.{0,40}local | private SharedPreferences.OnSharedPreferenceChangeListener f71312a = new SharedPreferences.OnSharedPreferenceChangeListener() { // from class: com.android.thememanager.mine.local.settings.g
+- com/android/thememanager/mine/local/settings/j.java:101 | theme.{0,40}local | checkBoxPreference.n1(new Preference.c() { // from class: com.android.thememanager.mine.local.settings.i
+- com/android/thememanager/mine/local/settings/j.java:113 | theme.{0,40}local | ((CheckBoxPreference) findPreference(z3.h.E0)).n1(new Preference.c() { // from class: com.android.thememanager.mine.local.settings.b
+- com/android/thememanager/mine/local/settings/j.java:159 | theme.{0,40}local | preference.p1(new Preference.d() { // from class: com.android.thememanager.mine.local.settings.c
+- com/android/thememanager/mine/local/settings/j.java:190 | theme.{0,40}local | checkBoxPreference.n1(new Preference.c() { // from class: com.android.thememanager.mine.local.settings.d
+- com/android/thememanager/mine/local/settings/j.java:204 | theme.{0,40}local | preferenceFindPreference.p1(new Preference.d() { // from class: com.android.thememanager.mine.local.settings.h
+- com/android/thememanager/mine/local/settings/j.java:217 | theme.{0,40}local | preferenceFindPreference.p1(new Preference.d() { // from class: com.android.thememanager.mine.local.settings.e
+- com/android/thememanager/mine/local/settings/j.java:229 | theme.{0,40}local | findPreference("revoke_privacy").p1(new Preference.d() { // from class: com.android.thememanager.mine.local.settings.f
+- com/android/thememanager/mine/local/settings/j.java:296 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/local/settings/ThemePreferenceFragment", "onPause");
+- com/android/thememanager/mine/local/settings/j.java:298 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/local/settings/ThemePreferenceFragment", "onPause");
+- com/android/thememanager/mine/local/settings/j.java:303 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/local/settings/ThemePreferenceFragment", "onPause");
+- com/android/thememanager/mine/local/settings/j.java:309 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/local/settings/ThemePreferenceFragment", "onResume");
+- com/android/thememanager/mine/local/settings/j.java:311 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/local/settings/ThemePreferenceFragment", "onResume");
+- com/android/thememanager/mine/local/settings/j.java:316 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/local/settings/ThemePreferenceFragment", "onResume");
+- com/android/thememanager/mine/local/settings/a.java:1 | theme.{0,40}local | package com.android.thememanager.mine.local.settings;
+- com/android/thememanager/mine/local/settings/a.java:16 | theme.{0,40}local | EventRecorder.a(2, "com/android/thememanager/mine/local/settings/BasePreferenceActivity", "onCreate");
+- com/android/thememanager/mine/local/settings/a.java:18 | theme.{0,40}local | LifeCycleRecorder.onTraceBegin(2, "com/android/thememanager/mine/local/settings/BasePreferenceActivity", "onCreate");
+- com/android/thememanager/mine/local/settings/a.java:22 | theme.{0,40}local | LifeCycleRecorder.onTraceEnd(2, "com/android/thememanager/mine/local/settings/BasePreferenceActivity", "onCreate");
+- com/android/thememanager/mine/local/theme/a.java:1 | local.{0,40}theme, theme.{0,40}local | package com.android.thememanager.mine.local.theme;
+- com/android/thememanager/mine/local/theme/a.java:27 | local.{0,40}theme, theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.mine.local.theme.a$a, reason: collision with other inner class name */
+- com/android/thememanager/mine/local/theme/b.java:1 | local.{0,40}theme, theme.{0,40}local | package com.android.thememanager.mine.local.theme;
+- com/android/thememanager/mine/local/theme/b.java:46 | local.{0,40}theme, theme.{0,40}local | private com.android.thememanager.mine.local.theme.a f71321s;
+- com/android/thememanager/mine/local/theme/b.java:68 | local.{0,40}theme, theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.mine.local.theme.b$b, reason: collision with other inner class name */
+- com/android/thememanager/mine/local/theme/b.java:84 | local.{0,40}theme | Log.e(b.f71319v, "Get local themes error", e10);
+- com/android/thememanager/mine/local/theme/b.java:92 | theme.{0,40}local | String str = String.format(UICard.TRACKID_THEME_SETTING_LOCAL_RESOURCE, Integer.valueOf(i10));
+- com/android/thememanager/mine/local/theme/b.java:166 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.mine.local.theme.a aVar = new com.android.thememanager.mine.local.theme.a(this);
+- com/android/thememanager/mine/local/theme/b.java:196 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/local/theme/ThemeSettingsLocalFragment", "onDestroy");
+- com/android/thememanager/mine/local/theme/b.java:198 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/local/theme/ThemeSettingsLocalFragment", "onDestroy");
+- com/android/thememanager/mine/local/theme/b.java:201 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/local/theme/ThemeSettingsLocalFragment", "onDestroy");
+- com/android/thememanager/mine/local/theme/b.java:216 | local.{0,40}theme, theme.{0,40}local | EventRecorder.a(5, "com/android/thememanager/mine/local/theme/ThemeSettingsLocalFragment", "onResume");
+- com/android/thememanager/mine/local/theme/b.java:218 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceBegin(5, "com/android/thememanager/mine/local/theme/ThemeSettingsLocalFragment", "onResume");
+- com/android/thememanager/mine/local/theme/b.java:221 | local.{0,40}theme, theme.{0,40}local | LifeCycleRecorder.onTraceEnd(5, "com/android/thememanager/mine/local/theme/ThemeSettingsLocalFragment", "onResume");
+- com/android/thememanager/mine/settings/wallpaper/b.java:87 | getContentResolver, ContentResolver | if (!TextUtils.isEmpty(Settings.Global.getString(contextB.getContentResolver(), "connected_game_shell"))) {
+- com/android/thememanager/mine/settings/wallpaper/WallpaperSettingsVM.java:34 | theme.{0,40}local | import com.android.thememanager.basemodule.resource.model.LocalDefaultDepthRes;
+- com/android/thememanager/mine/settings/wallpaper/WallpaperSettingsVM.java:463 | getContentResolver, ContentResolver | i10 = Settings.System.getInt(m3.a.b().getContentResolver(), "show_lunar_calendar");
+- com/android/thememanager/mine/settings/wallpaper/WallpaperSettingsVM.java:1878 | getContentResolver, ContentResolver | android.util.Pair pair = new android.util.Pair(Boxing.boxBoolean(zBooleanValue), Boxing.boxInt(Settings.System.getInt(m3.a.b().getContentResolver(), o.F0, 0)));
+- com/android/thememanager/mine/settings/wallpaper/external/n.java:101 | getContentResolver, ContentResolver, openInputStream | InputStream inputStreamOpenInputStream = this.this$0.f71690l.getContentResolver().openInputStream(Uri.parse(this.$photoPath));
+- com/android/thememanager/mine/settings/wallpaper/external/n.java:103 | openInputStream | com.android.thememanager.basemodule.resource.e.N0(inputStreamOpenInputStream, str);
+- com/android/thememanager/mine/settings/wallpaper/external/AodPreviewProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/mine/settings/wallpaper/external/AodPreviewProvider.java:74 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues contentValues) {
+- com/android/thememanager/mine/settings/wallpaper/external/AodPreviewProvider.java:105 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues contentValues, @q0 String str, @q0 String[] strArr) {
+- com/android/thememanager/mine/settings/wallpaper/holder/r.java:28 | local.{0,40}theme, theme.{0,40}local | @SourceDebugExtension({"SMAP\nLocalSystemEntranceVH.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LocalSystemEntranceVH.kt\ncom/android/thememanager/mine/settings/wallpaper/holder/LocalSystemEntranceVH\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,209:1\n1#2:210\n*E\n"})
+- com/android/thememanager/mine/settings/wallpaper/holder/i0.java:24 | local.{0,40}theme | @SourceDebugExtension({"SMAP\nWallpaperLocalOptionVH.kt\nKotlin\n*S Kotlin\n*F\n+ 1 WallpaperLocalOptionVH.kt\ncom/android/thememanager/mine/settings/wallpaper/holder/WallpaperLocalOptionVH\n+ 2 View.kt\nandroidx/core/view/ViewKt\n*L\n1#1,120:1\n256#2,2:121...
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:16 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:23 | theme.{0,40}local | import com.android.thememanager.basemodule.resource.model.LocalDefaultDepthRes;
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:24 | theme.{0,40}local | import com.android.thememanager.basemodule.resource.model.LocalVideoResource;
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:1297 | openInputStream | InputStream inputStreamOpenInputStream = null;
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:1302 | getContentResolver, ContentResolver, openInputStream | inputStreamOpenInputStream = m3.a.b().getContentResolver().openInputStream(data);
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:1304 | openInputStream | Log.e("BaseEditFunctionController", "openInputStream() error:" + e10);
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:1306 | openInputStream | com.android.thememanager.basemodule.resource.e.N0(inputStreamOpenInputStream, str3);
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:2423 | FileProvider | Uri uriH = FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, file);
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:2427 | grantUriPermission | context.grantUriPermission(strA, uriH, 193);
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:2430 | grantUriPermission | context.grantUriPermission("com.miui.aod", uriH, 1);
+- com/android/thememanager/mine/settings/wallpaper/edit/c.java:2431 | grantUriPermission | context.grantUriPermission("com.miui.tinykeyguardeditor", uriH, 1);
+- com/android/thememanager/mine/settings/wallpaper/settingsearch/SettingsSearchProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/mine/settings/wallpaper/settingsearch/SettingsSearchProvider.java:51 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues contentValues) {
+- com/android/thememanager/mine/settings/wallpaper/settingsearch/SettingsSearchProvider.java:101 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues contentValues, @q0 String str, @q0 String[] strArr) {
+- com/android/thememanager/mine/settings/wallpaper/videowallpaper/b.java:359 | local.{0,40}theme | String strAutoSuffix = companion.autoSuffix(companion.getLOCAL_RES_PATH(), taskId + com.android.thememanager.basemodule.resource.constants.c.pv);
+- com/android/thememanager/mine/settings/wallpaper/linkedpaper/LinkedWallPaperActivity.java:990 | FileProvider | Uri fileProviderUri = linkedResource != null ? linkedResource.getFileProviderUri() : null;
+- com/android/thememanager/mine/settings/wallpaper/linkedpaper/LinkedWallPaperActivity.java:991 | getContentResolver, ContentResolver, FileProvider | Settings.Secure.putString(linkedWallPaperActivity.getContentResolver(), f71823y, String.valueOf(fileProviderUri));
+- com/android/thememanager/mine/settings/wallpaper/linkedpaper/LinkedWallPaperActivity.java:996 | getContentResolver, ContentResolver | Settings.Secure.putString(linkedWallPaperActivity.getContentResolver(), f71824z, jsonStr);
+- com/android/thememanager/mine/settings/wallpaper/linkedpaper/LinkedWallPaperActivity.java:997 | FileProvider, grantUriPermission | linkedWallPaperActivity.grantUriPermission(MiWallpaperPreviewConnectorVM.f71851q.b(), fileProviderUri, 1);
+- com/android/thememanager/mine/settings/wallpaper/linkedpaper/LinkedWallPaperActivity.java:1001 | FileProvider | miWallpaperPreviewConnectorVMS1.G(f71821w, window, MapsKt.mapOf(TuplesKt.to(f71823y, String.valueOf(fileProviderUri))));
+- com/android/thememanager/mine/settings/wallpaper/personalize/task/e.java:283 | getContentResolver, ContentResolver | z10 = MiuiSettings.System.getBoolean(m3.a.b().getContentResolver(), g.c.f60558d, true);
+- com/android/thememanager/mine/settings/wallpaper/personalize/task/d.java:98 | getContentResolver, ContentResolver | boolean z10 = b1.t(context) && MiuiSettings.System.getBoolean(this.$context.getContentResolver(), g.c.f60558d, true);
+- com/android/thememanager/mine/settings/wallpaper/personalize/task/c.java:373 | getContentResolver, ContentResolver | float f10 = Settings.System.getFloat(m3.a.b().getContentResolver(), f0.f61040p, 1.0f);
+- com/android/thememanager/widget/viewmodel/g.java:5 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/widget/viewmodel/g.java:538 | \.mtz\b | oVar.f86226f = f86319o + file2.getName() + ".mtz";
+- com/android/thememanager/ringtone/presetActivity/PresetRingtoneSettingsActivity.java:118 | getContentResolver, ContentResolver | Bundle bundleCall = getContentResolver().call(Uri.parse(f77307c), "defaultAlarmAlert", (String) null, (Bundle) null);
+- com/android/thememanager/service/provider/SystemAdContentProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/service/provider/SystemAdContentProvider.java:91 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues values) {
+- com/android/thememanager/service/provider/SystemAdContentProvider.java:139 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues values, @q0 String selection, @q0 String[] selectionArgs) {
+- com/android/thememanager/ad/pointsmall/PointsDetailActivity.java:600 | theme.{0,40}local | Intent intent = new Intent(com.android.thememanager.mine.local.settings.j.f71310c);
+- com/android/thememanager/pay/activity/PaymentMiniActivity.java:27 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/search/result/g.java:17 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/controller/local/a.java:1 | theme.{0,40}local | package com.android.thememanager.controller.local;
+- com/android/thememanager/controller/local/a.java:31 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.controller.local.a$a, reason: collision with other inner class name */
+- com/android/thememanager/controller/local/d.java:1 | theme.{0,40}local | package com.android.thememanager.controller.local;
+- com/android/thememanager/controller/local/d.java:6 | theme.{0,40}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+- com/android/thememanager/controller/local/c.java:1 | theme.{0,40}local | package com.android.thememanager.controller.local;
+- com/android/thememanager/controller/local/c.java:9 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/controller/local/c.java:130 | theme.{0,40}local | new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.android.thememanager.controller.local.b
+- com/android/thememanager/controller/local/c.java:230 | FileProvider | Uri uriH = FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, file);
+- com/android/thememanager/controller/local/c.java:231 | grantUriPermission | context.grantUriPermission(packageName, uriH, 65);
+- com/android/thememanager/controller/remoteicon/d.java:6 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/controller/remoteicon/V2/a.java:83 | getContentResolver, ContentResolver | Bundle bundleCall = m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.home.launcher.bigicon.iconsize"), "getIconLocation", (String) null, bundle);
+- com/android/thememanager/controller/remoteicon/V2/a.java:138 | getContentResolver, ContentResolver | m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.home.maml_provider"), "changeLargeIcon", (String) null, bundle);
+- com/android/thememanager/controller/remoteicon/V2/a.java:139 | getContentResolver, ContentResolver | Bundle bundleCall = m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.home.launcher.bigicon.iconsize"), "convertIconSize", (String) null, bundle);
+- com/android/thememanager/activity/ai/w.java:1432 | getContentResolver, ContentResolver, openInputStream | InputStream inputStreamOpenInputStream = getContentResolver().openInputStream(uri);
+- com/android/thememanager/activity/ai/w.java:1433 | openInputStream | if (inputStreamOpenInputStream != null) {
+- com/android/thememanager/activity/ai/w.java:1435 | openInputStream | BitmapFactory.decodeStream(inputStreamOpenInputStream, null, options);
+- com/android/thememanager/activity/ai/w.java:1436 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, null);
+- com/android/thememanager/activity/ai/w.java:1441 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, th);
+- com/android/thememanager/international/hotstart/LaunchSourceAndKeyListenServiceImpl.java:25 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/ringtone/q.java:314 | getContentResolver, ContentResolver | Settings.System.putInt(context.getContentResolver(), p(i10), z10 ? 1 : 0);
+- com/android/thememanager/basemodule/ringtone/q.java:315 | getContentResolver, ContentResolver | z8.a.h("RingtoneUtils", "useUniform : " + z10 + " Settings.System.getInt: " + Settings.System.getInt(context.getContentResolver(), p(i10), -1));
+- com/android/thememanager/basemodule/ringtone/q.java:593 | getContentResolver, ContentResolver | boolean z10 = Settings.System.getInt(context.getContentResolver(), p(ringtoneType), 1) == 1;
+- com/android/thememanager/basemodule/ringtone/h.java:4 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/basemodule/ringtone/h.java:6 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/basemodule/ringtone/h.java:72 | getContentResolver, ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+- com/android/thememanager/basemodule/ringtone/h.java:76 | ContentResolver | Uri uriCanonicalize = contentResolver.canonicalize(ContentUris.withAppendedId(contentUri, jC));
+- com/android/thememanager/basemodule/ringtone/h.java:104 | getContentResolver, ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+- com/android/thememanager/basemodule/ringtone/h.java:111 | ContentValues | ContentValues contentValues = new ContentValues();
+- com/android/thememanager/basemodule/ringtone/h.java:112 | ContentValues | contentValues.put("mime_type", "audio/" + strD);
+- com/android/thememanager/basemodule/ringtone/h.java:113 | ContentValues | contentValues.put("_display_name", strG + com.alibaba.android.arouter.utils.b.f52735h + strD);
+- com/android/thememanager/basemodule/ringtone/h.java:114 | ContentValues | contentValues.put("title", strG);
+- com/android/thememanager/basemodule/ringtone/h.java:115 | ContentValues | contentValues.put("is_pending", (Integer) 1);
+- com/android/thememanager/basemodule/ringtone/h.java:116 | ContentValues | contentValues.put("relative_path", f59437c);
+- com/android/thememanager/basemodule/ringtone/h.java:117 | ContentValues | contentValues.put("owner_package_name", context.getPackageName());
+- com/android/thememanager/basemodule/ringtone/h.java:118 | ContentResolver, ContentValues | Uri uriInsert = contentResolver.insert(contentUri, contentValues);
+- com/android/thememanager/basemodule/ringtone/h.java:125 | ContentResolver, openFileDescriptor | ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor = contentResolver.openFileDescriptor(uriInsert, AnimatedProperty.PROPERTY_NAME_W);
+- com/android/thememanager/basemodule/ringtone/h.java:127 | openFileDescriptor | Log.i(f59436b, "copy done " + ByteStreamsKt.copyTo$default(new FileInputStream(new File(path)), new ParcelFileDescriptor.AutoCloseOutputStream(parcelFileDescriptorOpenFileDescriptor), 0, 2, null));
+- com/android/thememanager/basemodule/ringtone/h.java:128 | openFileDescriptor | CloseableKt.closeFinally(parcelFileDescriptorOpenFileDescriptor, null);
+- com/android/thememanager/basemodule/ringtone/h.java:129 | ContentValues | contentValues.clear();
+- com/android/thememanager/basemodule/ringtone/h.java:130 | ContentValues | contentValues.put("is_pending", (Integer) 0);
+- com/android/thememanager/basemodule/ringtone/h.java:132 | ContentResolver, ContentValues | contentResolver.update(uriInsert, contentValues, null, null);
+- com/android/thememanager/basemodule/ringtone/h.java:139 | openFileDescriptor | CloseableKt.closeFinally(parcelFileDescriptorOpenFileDescriptor, th);
+- com/android/thememanager/basemodule/ringtone/h.java:146 | ContentResolver | contentResolver.delete(uriInsert, null);
+- com/android/thememanager/basemodule/ringtone/h.java:203 | getContentResolver, ContentResolver | Cursor cursorQuery = context.getContentResolver().query(MediaStore.Audio.Media.getContentUri("external_primary"), new String[]{"_data", "title"}, "_id=?", new String[]{lastPathSegment}, null);
+- com/android/thememanager/basemodule/ringtone/h.java:273 | getContentResolver, ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+- com/android/thememanager/basemodule/ringtone/h.java:275 | ContentResolver | Cursor cursorQuery = contentResolver.query(uri2, new String[]{"_id"}, "_display_name=?", new String[]{g(str) + com.alibaba.android.arouter.utils.b.f52735h + d(str)}, null);
+- com/android/thememanager/basemodule/ringtone/h.java:285 | ContentResolver | Uri uriCanonicalize = contentResolver.canonicalize(ContentUris.withAppendedId(uri2, j10));
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:35 | ASYNC_IMPORT | private static final String ASYNC_IMPORT_BOOT_AUDIO_PATH;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:38 | ASYNC_IMPORT | private static final String ASYNC_IMPORT_RESOURCE_PATH;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:41 | ASYNC_IMPORT_THEME_PATH, ASYNC_IMPORT, IMPORT_THEME | private static final String ASYNC_IMPORT_THEME_PATH;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:240 | ASYNC_IMPORT | String ASYNC_IMPORT_ALARM_PATH = b.Q;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:241 | ASYNC_IMPORT | Intrinsics.checkNotNullExpressionValue(ASYNC_IMPORT_ALARM_PATH, "ASYNC_IMPORT_ALARM_PATH");
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:242 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath(y.K0, DOWNLOADED_ALARM_PATH, META_ALARM_PATH, CONTENT_ALARM_PATH, RIGHTS_ALARM_PATH, BUILDIN_IMAGE_ALARM_PATH, ASYNC_IMPORT_ALARM_PATH, b.f59320i, b.f59320i, b.f59320i, b.f59320i, b.f59320i, CollectionsKt.empt...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:251 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath("bootaudio", getDOWNLOADED_BOOT_AUDIO_PATH(), getMETA_BOOT_AUDIO_PATH(), getCONTENT_BOOT_AUDIO_PATH(), getRIGHTS_BOOT_AUDIO_PATH(), getBUILDIN_IMAGE_BOOT_AUDIO_PATH(), getASYNC_IMPORT_BOOT_AUDIO_PATH(), "ringt...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:269 | ASYNC_IMPORT | String ASYNC_IMPORT_LOCKSCREEN_PATH = b.N;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:270 | ASYNC_IMPORT | Intrinsics.checkNotNullExpressionValue(ASYNC_IMPORT_LOCKSCREEN_PATH, "ASYNC_IMPORT_LOCKSCREEN_PATH");
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:271 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath("lockscreen", downloaded_lockscreen_path, META_LOCKSCREEN_PATH, CONTENT_LOCKSCREEN_PATH, RIGHTS_LOCKSCREEN_PATH, BUILDIN_IMAGE_LOCKSCREEN_PATH, ASYNC_IMPORT_LOCKSCREEN_PATH, b.f59318h, b.f59318h, b.f59318h, b....
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:280 | ASYNC_IMPORT_THEME_PATH, ASYNC_IMPORT, IMPORT_THEME | ThemeFilePath themeFilePath = new ThemeFilePath("theme", getDOWNLOADED_THEME_PATH(), getMETA_THEME_PATH(), getCONTENT_THEME_PATH(), getRIGHTS_THEME_PATH(), getBUILDIN_IMAGE_THEME_PATH(), getASYNC_IMPORT_THEME_PATH(), "theme/.download/", "theme/.data/meta/th...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:299 | ASYNC_IMPORT | String ASYNC_IMPORT_NOTIFICATION_PATH = b.P;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:300 | ASYNC_IMPORT | Intrinsics.checkNotNullExpressionValue(ASYNC_IMPORT_NOTIFICATION_PATH, "ASYNC_IMPORT_NOTIFICATION_PATH");
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:301 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath(i.f58339n3, DOWNLOADED_NOTIFICATION_PATH, META_NOTIFICATION_PATH, CONTENT_NOTIFICATION_PATH, RIGHTS_NOTIFICATION_PATH, BUILDIN_IMAGE_NOTIFICATION_PATH, ASYNC_IMPORT_NOTIFICATION_PATH, b.f59320i, b.f59320i, b.f...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:319 | ASYNC_IMPORT | String ASYNC_IMPORT_RINGTONE_PATH = b.O;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:320 | ASYNC_IMPORT | Intrinsics.checkNotNullExpressionValue(ASYNC_IMPORT_RINGTONE_PATH, "ASYNC_IMPORT_RINGTONE_PATH");
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:321 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath(str, DOWNLOADED_RINGTONE_PATH, META_RINGTONE_PATH, CONTENT_RINGTONE_PATH, RIGHTS_RINGTONE_PATH, BUILDIN_IMAGE_RINGTONE_PATH, ASYNC_IMPORT_RINGTONE_PATH, b.f59320i, b.f59320i, b.f59320i, b.f59320i, b.f59320i, C...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:330 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath(str, getDOWNLOADED_RESOURCE_PATH(), getMETA_RESOURCE_PATH() + strK, getCONTENT_RESOURCE_PATH() + strK, getRIGHTS_RESOURCE_PATH(), getBUILDIN_IMAGE_RESOURCE_PATH(), getASYNC_IMPORT_RESOURCE_PATH(), "theme/.down...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:349 | ASYNC_IMPORT | String ASYNC_IMPORT_RINGTONE_PATH = b.O;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:350 | ASYNC_IMPORT | Intrinsics.checkNotNullExpressionValue(ASYNC_IMPORT_RINGTONE_PATH, "ASYNC_IMPORT_RINGTONE_PATH");
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:351 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath("ringtone", DOWNLOADED_RINGTONE_PATH, META_RINGTONE_PATH, CONTENT_RINGTONE_PATH, RIGHTS_RINGTONE_PATH, BUILDIN_IMAGE_RINGTONE_PATH, ASYNC_IMPORT_RINGTONE_PATH, b.f59320i, b.f59320i, b.f59320i, b.f59320i, b.f59...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:368 | ASYNC_IMPORT | String ASYNC_IMPORT_WALLPAPER_PATH = b.M;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:369 | ASYNC_IMPORT | Intrinsics.checkNotNullExpressionValue(ASYNC_IMPORT_WALLPAPER_PATH, "ASYNC_IMPORT_WALLPAPER_PATH");
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:370 | ASYNC_IMPORT | ThemeFilePath themeFilePath = new ThemeFilePath("wallpaper", downloaded_wallpaper_path, META_WALLPAPER_PATH, CONTENT_WALLPAPER_PATH, RIGHTS_WALLPAPER_PATH, BUILDIN_IMAGE_WALLPAPER_PATH, ASYNC_IMPORT_WALLPAPER_PATH, b.f59318h, b.f59318h, b.f59318h, b.f59318h...
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:457 | ASYNC_IMPORT | public final String getASYNC_IMPORT_BOOT_AUDIO_PATH() {
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:459 | ASYNC_IMPORT | String str = ThemeFilePath.ASYNC_IMPORT_BOOT_AUDIO_PATH;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:465 | ASYNC_IMPORT | public final String getASYNC_IMPORT_RESOURCE_PATH() {
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:467 | ASYNC_IMPORT | String str = ThemeFilePath.ASYNC_IMPORT_RESOURCE_PATH;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:473 | ASYNC_IMPORT_THEME_PATH, ASYNC_IMPORT, IMPORT_THEME | public final String getASYNC_IMPORT_THEME_PATH() {
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:475 | ASYNC_IMPORT_THEME_PATH, ASYNC_IMPORT, IMPORT_THEME | String str = ThemeFilePath.ASYNC_IMPORT_THEME_PATH;
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:790 | ASYNC_IMPORT | ASYNC_IMPORT_RESOURCE_PATH = str2 + "theme/.data/import/theme/";
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:791 | ASYNC_IMPORT_THEME_PATH, ASYNC_IMPORT, IMPORT_THEME | ASYNC_IMPORT_THEME_PATH = str2 + "theme/.data/import/theme/";
+- com/android/thememanager/basemodule/model/ThemeFilePath.java:792 | ASYNC_IMPORT | ASYNC_IMPORT_BOOT_AUDIO_PATH = str2 + "ringtone/";
+- com/android/thememanager/basemodule/miuixcompat/MiuixCheckProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/basemodule/miuixcompat/MiuixCheckProvider.java:105 | ContentValues | public Uri insert(@o0 Uri uri, @q0 ContentValues values) {
+- com/android/thememanager/basemodule/miuixcompat/MiuixCheckProvider.java:136 | ContentValues | public int update(@o0 Uri uri, @q0 ContentValues values, @q0 String selection, @q0 String[] selectionArgs) {
+- com/android/thememanager/basemodule/ai/AiSupportProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/basemodule/ai/AiSupportProvider.java:67 | ContentValues | public Uri insert(@l Uri uri, @m ContentValues contentValues) {
+- com/android/thememanager/basemodule/ai/AiSupportProvider.java:100 | ContentValues | public int update(@l Uri uri, @m ContentValues contentValues, @m String str, @m String[] strArr) {
+- com/android/thememanager/basemodule/privacy/e.java:17 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/privacy/e.java:185 | getContentResolver, ContentResolver | int i10 = Settings.Secure.getInt(m3.a.b().getContentResolver(), e.f59239d, 0);
+- com/android/thememanager/basemodule/privacy/a.java:14 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/h5/h.java:12 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/h5/n.java:11 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/h5/o.java:47 | theme.{0,40}local | public static final String f59096k = "file://h5.theme.com/index.html?type=%s&errorLocalEntry=%s";
+- com/android/thememanager/basemodule/controller/s.java:7 | theme.{0,40}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+- com/android/thememanager/basemodule/controller/s.java:1119 | local.{0,40}theme | boolean z10 = com.android.thememanager.basemodule.utils.device.h.f60403a.equals(localId) || com.android.thememanager.basemodule.utils.device.h.f60405c.equals(localId) || com.android.thememanager.basemodule.utils.device.h.f60404b.equals(localId) || com.andro...
+- com/android/thememanager/basemodule/controller/u.java:4 | theme.{0,40}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+- com/android/thememanager/basemodule/controller/c.java:8 | SQLiteDatabase | import android.database.sqlite.SQLiteDatabaseCorruptException;
+- com/android/thememanager/basemodule/controller/c.java:9 | SQLiteDatabase | import android.database.sqlite.SQLiteDatabaseLockedException;
+- com/android/thememanager/basemodule/controller/c.java:57 | SQLiteDatabase | if ((th instanceof SQLiteCantOpenDatabaseException) || (th instanceof SQLiteAccessPermException) || (th instanceof SQLiteConstraintException) || (th instanceof SQLiteDatabaseCorruptException) || (th instanceof SQLiteDatabaseLockedException) || (th instanceo...
+- com/android/thememanager/basemodule/utils/a3.java:50 | theme.{0,40}local | private static final String f60150i = "theme_runtime_local_id-";
+- com/android/thememanager/basemodule/utils/p.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/basemodule/utils/p.java:32 | getContentResolver, ContentResolver | contentProviderClientAcquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(providerUri);
+- com/android/thememanager/basemodule/utils/p.java:85 | getContentResolver, ContentResolver | ContentProviderClient contentProviderClientAcquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(uri);
+- com/android/thememanager/basemodule/utils/p.java:95 | ContentValues | public static void d(Context context, Uri uri, ContentValues values) throws Throwable {
+- com/android/thememanager/basemodule/utils/p.java:100 | getContentResolver, ContentResolver | ContentProviderClient contentProviderClientAcquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(uri);
+- com/android/thememanager/basemodule/utils/s3.java:137 | getContentResolver, ContentResolver | if (Settings.Global.getInt(m3.a.b().getContentResolver(), "force_black", 0) != 1 && Settings.Global.getInt(m3.a.b().getContentResolver(), "force_black_v2", 0) != 1) {
+- com/android/thememanager/basemodule/utils/s3.java:531 | getContentResolver, ContentResolver | boolean z10 = Settings.Global.getInt(m3.a.b().getContentResolver(), "force_fsg_nav_bar", 0) != 0;
+- com/android/thememanager/basemodule/utils/s3.java:644 | getContentResolver, ContentResolver | int i10 = Settings.System.getInt(context.getContentResolver(), "miui_dkt_mode");
+- com/android/thememanager/basemodule/utils/b1.java:344 | getContentResolver, ContentResolver | boolean z10 = Settings.System.getInt(m3.a.b().getContentResolver(), G, 0) == 1;
+- com/android/thememanager/basemodule/utils/b1.java:404 | getContentResolver, ContentResolver | String string = Settings.System.getString(context.getContentResolver(), "resident_timezone");
+- com/android/thememanager/basemodule/utils/b1.java:462 | getContentResolver, ContentResolver | Settings.Global.putInt(m3.a.b().getContentResolver(), D, z10 ? 1 : 0);
+- com/android/thememanager/basemodule/utils/b1.java:525 | getContentResolver, ContentResolver | Settings.Global.putInt(m3.a.b().getContentResolver(), f60198z, !new File(com.android.thememanager.basemodule.resource.constants.f.iz).exists() ? 1 : 2);
+- com/android/thememanager/basemodule/utils/b1.java:533 | getContentResolver, ContentResolver | Settings.Global.putInt(m3.a.b().getContentResolver(), C, zExists ? 1 : 0);
+- com/android/thememanager/basemodule/utils/b1.java:624 | getContentResolver, ContentResolver | String string = MiuiSettings.System.getString(context.getContentResolver(), E() ? f60179g : f60178f);
+- com/android/thememanager/basemodule/utils/b1.java:677 | getContentResolver, ContentResolver | contentProviderClientAcquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(providerUri);
+- com/android/thememanager/basemodule/utils/b1.java:795 | getContentResolver, ContentResolver | boolean z10 = Settings.Secure.getInt(m3.a.b().getContentResolver(), e4.b(28) ? "doze_always_on" : "aod_mode", 0) != 0;
+- com/android/thememanager/basemodule/utils/b1.java:823 | getContentResolver, ContentResolver | boolean z10 = Settings.System.getInt(context.getContentResolver(), "auto_dual_clock", 0) != 0;
+- com/android/thememanager/basemodule/utils/e4.java:33 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/basemodule/utils/e4.java:234 | getCanonicalFile | file = new File(file.getParentFile().getCanonicalFile(), file.getName());
+- com/android/thememanager/basemodule/utils/e4.java:236 | getCanonicalFile | boolean z10 = !file.getCanonicalFile().equals(file.getAbsoluteFile());
+- com/android/thememanager/basemodule/utils/e4.java:514 | FileProvider | Uri uriH = FileProvider.h(m3.a.b(), com.android.thememanager.basemodule.resource.constants.c.cw, file);
+- com/android/thememanager/basemodule/utils/d2.java:86 | getContentResolver, ContentResolver, openInputStream | InputStream inputStreamOpenInputStream = contextB.getContentResolver().openInputStream(uri);
+- com/android/thememanager/basemodule/utils/d2.java:87 | openInputStream | if (inputStreamOpenInputStream != null) {
+- com/android/thememanager/basemodule/utils/d2.java:89 | openInputStream | Log.i(str, "size = " + inputStreamOpenInputStream.available() + " for uri " + uri);
+- com/android/thememanager/basemodule/utils/d2.java:90 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, null);
+- com/android/thememanager/basemodule/utils/d2.java:91 | getContentResolver, ContentResolver | outputStreamOpenOutputStream = contextB.getContentResolver().openOutputStream(uri, "wt");
+- com/android/thememanager/basemodule/utils/d2.java:109 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, th2);
+- com/android/thememanager/basemodule/utils/d2.java:114 | getContentResolver, ContentResolver | outputStreamOpenOutputStream = contextB.getContentResolver().openOutputStream(uri, "wt");
+- com/android/thememanager/basemodule/utils/d2.java:188 | getContentResolver, ContentResolver, openInputStream | InputStream inputStreamOpenInputStream = contextB.getContentResolver().openInputStream(uri);
+- com/android/thememanager/basemodule/utils/d2.java:189 | openInputStream | if (inputStreamOpenInputStream != null) {
+- com/android/thememanager/basemodule/utils/d2.java:191 | openInputStream | iAvailable = inputStreamOpenInputStream.available();
+- com/android/thememanager/basemodule/utils/d2.java:193 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, null);
+- com/android/thememanager/basemodule/utils/d2.java:198 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, th);
+- com/android/thememanager/basemodule/utils/d2.java:211 | getContentResolver, ContentResolver, openInputStream | InputStream inputStreamOpenInputStream2 = contextB.getContentResolver().openInputStream(actualDefaultRingtoneUri);
+- com/android/thememanager/basemodule/utils/d2.java:212 | openInputStream | if (inputStreamOpenInputStream2 != null) {
+- com/android/thememanager/basemodule/utils/d2.java:214 | openInputStream | int iAvailable2 = inputStreamOpenInputStream2.available();
+- com/android/thememanager/basemodule/utils/d2.java:215 | getContentResolver, ContentResolver | if (iAvailable > 0 && iAvailable > iAvailable2 && (outputStreamOpenOutputStream = contextB.getContentResolver().openOutputStream(uri, "wt")) != null) {
+- com/android/thememanager/basemodule/utils/d2.java:217 | openInputStream | miuix.core.util.k.f(inputStreamOpenInputStream2, outputStreamOpenOutputStream);
+- com/android/thememanager/basemodule/utils/d2.java:229 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream2, null);
+- com/android/thememanager/basemodule/utils/d2.java:234 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream2, th3);
+- com/android/thememanager/basemodule/utils/q2.java:67 | getContentResolver, ContentResolver | String string = Settings.Secure.getString(context.getContentResolver(), "enabled_accessibility_services");
+- com/android/thememanager/basemodule/utils/v1.java:10 | theme.{0,40}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+- com/android/thememanager/basemodule/utils/v1.java:209 | local.{0,40}theme | String str = resourceContextE.getContentFolder() + resource.getLocalId() + com.android.thememanager.basemodule.resource.constants.c.lv;
+- com/android/thememanager/basemodule/utils/v1.java:226 | local.{0,40}theme | String str = resourceContextE.getMetaFolder() + resource.getLocalId() + com.android.thememanager.basemodule.resource.constants.c.kv;
+- com/android/thememanager/basemodule/utils/v1.java:281 | LocalResource | Log.e("FixBug", "getRearScreenLocalResource: metaFile not exists !!");
+- com/android/thememanager/basemodule/utils/a4.java:10 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/basemodule/utils/a4.java:47 | getContentResolver, ContentResolver | Cursor cursorQuery = context.getContentResolver().query(uri, new String[]{column}, null, null, null);
+- com/android/thememanager/basemodule/utils/a4.java:113 | FileProvider | uriF = FileProvider.h(m3.a.b(), com.android.thememanager.basemodule.resource.constants.c.cw, new File(path));
+- com/android/thememanager/basemodule/utils/a4.java:116 | grantUriPermission | m3.a.b().grantUriPermission(callingPackage, uriF, 193);
+- com/android/thememanager/basemodule/utils/c0.java:137 | getContentResolver, ContentResolver | boolean z10 = this.f60248h.getBoolean(Z, false) || Settings.Secure.getInt(this.f60250j.getContentResolver(), T, 0) == 1;
+- com/android/thememanager/basemodule/utils/c0.java:154 | getContentResolver, ContentResolver | context.getContentResolver().call(Uri.parse(V), "changeExtremePowerMode", (String) null, bundle);
+- com/android/thememanager/basemodule/utils/c0.java:268 | getContentResolver, ContentResolver | boolean z10 = Settings.System.getInt(context.getContentResolver(), "power_supersave_mode_open") != 0;
+- com/android/thememanager/basemodule/utils/x3.java:61 | local.{0,40}theme | public b(Context context, ResourceContext resContext, String localId, String usingThemeHash, boolean isIdleUpdate, a callback) {
+- com/android/thememanager/basemodule/utils/f0.java:120 | getContentResolver, ContentResolver, openInputStream | InputStream inputStreamOpenInputStream = context.getContentResolver().openInputStream(srcPath);
+- com/android/thememanager/basemodule/utils/f0.java:122 | openInputStream | s(destPath, inputStreamOpenInputStream);
+- com/android/thememanager/basemodule/utils/f0.java:123 | openInputStream | if (inputStreamOpenInputStream != null) {
+- com/android/thememanager/basemodule/utils/f0.java:124 | openInputStream | inputStreamOpenInputStream.close();
+- com/android/thememanager/basemodule/utils/f0.java:127 | openInputStream | if (inputStreamOpenInputStream != null) {
+- com/android/thememanager/basemodule/utils/f0.java:129 | openInputStream | inputStreamOpenInputStream.close();
+- com/android/thememanager/basemodule/utils/f0.java:201 | getContentResolver, ContentResolver | Cursor cursorQuery = context.getContentResolver().query(uri, new String[]{"_size"}, null, null, null);
+- com/android/thememanager/basemodule/utils/f0.java:229 | getContentResolver, ContentResolver, openFileDescriptor | ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r");
+- com/android/thememanager/basemodule/utils/f0.java:230 | openFileDescriptor | if (parcelFileDescriptorOpenFileDescriptor == null) {
+- com/android/thememanager/basemodule/utils/f0.java:231 | openFileDescriptor | if (parcelFileDescriptorOpenFileDescriptor != null) {
+- com/android/thememanager/basemodule/utils/f0.java:232 | openFileDescriptor | parcelFileDescriptorOpenFileDescriptor.close();
+- com/android/thememanager/basemodule/utils/f0.java:238 | openFileDescriptor | long size = new FileInputStream(parcelFileDescriptorOpenFileDescriptor.getFileDescriptor()).getChannel().size();
+- com/android/thememanager/basemodule/utils/f0.java:239 | openFileDescriptor | parcelFileDescriptorOpenFileDescriptor.close();
+- com/android/thememanager/basemodule/utils/f0.java:244 | openFileDescriptor | parcelFileDescriptorOpenFileDescriptor.close();
+- com/android/thememanager/basemodule/utils/f0.java:298 | getContentResolver, ContentResolver | Cursor cursorQuery = context.getContentResolver().query(uri2, new String[]{"_size"}, "_id=?", new String[]{lastPathSegment}, null);
+- com/android/thememanager/basemodule/utils/u.java:151 | getContentResolver, ContentResolver | boolean z10 = !TextUtils.isEmpty(Settings.Global.getString(m3.a.b().getContentResolver(), "connected_game_shell"));
+- com/android/thememanager/basemodule/utils/u.java:306 | getContentResolver, ContentResolver | if (Settings.Secure.getInt(m3.a.b().getContentResolver(), "minors_mode_enabled", 0) != 1) {
+- com/android/thememanager/basemodule/utils/u.java:487 | getContentResolver, ContentResolver | if (Settings.Secure.getInt(context.getContentResolver(), "upload_log_pref", 0) > 0) {
+- com/android/thememanager/basemodule/utils/u.java:625 | getContentResolver, ContentResolver | if (Settings.Secure.getInt(m3.a.b().getContentResolver(), "minors_mode", 0) != 1) {
+- com/android/thememanager/basemodule/utils/LocaleUtils.java:305 | theme.{0,40}local | Map map = (Map) p0.c(json, new TypeToken<Map<String, String>>() { // from class: com.android.thememanager.basemodule.utils.LocaleUtils.1
+- com/android/thememanager/basemodule/analysis/h.java:11 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/analysis/n.java:8 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/analysis/g.java:7 | \.mtz\b | public static final String Rt = ".mtz";
+- com/android/thememanager/basemodule/resource/e.java:29 | theme.{0,40}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+- com/android/thememanager/basemodule/resource/e.java:72 | ZipFile | import java.util.zip.ZipFile;
+- com/android/thememanager/basemodule/resource/e.java:400 | ZipFile | ZipFile zipFile = null;
+- com/android/thememanager/basemodule/resource/e.java:402 | ZipFile | ZipFile zipFile2 = new ZipFile(zipPath);
+- com/android/thememanager/basemodule/resource/e.java:404 | ZipFile | Enumeration<? extends ZipEntry> enumerationEntries = zipFile2.entries();
+- com/android/thememanager/basemodule/resource/e.java:413 | ZipFile | String strO0 = O0(zipFile2.getInputStream(zipEntryNextElement), str, listner != null);
+- com/android/thememanager/basemodule/resource/e.java:420 | ZipFile | z3.a.a(zipFile2);
+- com/android/thememanager/basemodule/resource/e.java:424 | ZipFile | zipFile = zipFile2;
+- com/android/thememanager/basemodule/resource/e.java:425 | ZipFile | z3.a.a(zipFile);
+- com/android/thememanager/basemodule/resource/e.java:704 | \.mtz\b | return ".mtz";
+- com/android/thememanager/basemodule/resource/e.java:716 | \.mtz\b | return ".mtz";
+- com/android/thememanager/basemodule/resource/e.java:719 | \.mtz\b | return ".mtz";
+- com/android/thememanager/basemodule/resource/e.java:987 | ZipFile | public static boolean g(String sourceFilePath, String destinationZipFilePath) {
+- com/android/thememanager/basemodule/resource/e.java:990 | ZipFile | FileOutputStream fileOutputStream = new FileOutputStream(destinationZipFilePath);
+- com/android/thememanager/basemodule/resource/i.java:10 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/basemodule/resource/i.java:54 | FileProvider, grantUriPermission | context.grantUriPermission(packageName, FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, new File(com.android.thememanager.basemodule.resource.constants.b.f59304a, com.android.thememanager.basemodule.analysis.i.S9)), flag);
+- com/android/thememanager/basemodule/resource/i.java:96 | FileProvider | arrayList.add(FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, file2));
+- com/android/thememanager/basemodule/resource/i.java:100 | FileProvider | arrayList.add(FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, file));
+- com/android/thememanager/basemodule/resource/i.java:106 | grantUriPermission | context.grantUriPermission(callPackage, (Uri) arrayList.get(i11), i10);
+- com/android/thememanager/basemodule/externalresourcedownload/b.java:7 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/basemodule/externalresourcedownload/b.java:69 | FileProvider | Uri uriH = FileProvider.h(m3.a.b(), c.cw, file);
+- com/android/thememanager/basemodule/externalresourcedownload/b.java:71 | grantUriPermission | m3.a.b().grantUriPermission(str, uriH, 1);
+- com/android/thememanager/basemodule/unzip/g.java:12 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/unzip/e.java:6 | theme.{0,40}local | import com.android.thememanager.basemodule.controller.local.PersistenceException;
+- com/android/thememanager/basemodule/unzip/b.java:38 | ThemeImport | EventRecorder.a(4, "com/android/thememanager/basemodule/unzip/ThemeImportHandler$1", "onReceive");
+- com/android/thememanager/basemodule/unzip/b.java:40 | ThemeImport | LifeCycleRecorder.onTraceBegin(4, "com/android/thememanager/basemodule/unzip/ThemeImportHandler$1", "onReceive");
+- com/android/thememanager/basemodule/unzip/b.java:52 | ThemeImport | LifeCycleRecorder.onTraceEnd(4, "com/android/thememanager/basemodule/unzip/ThemeImportHandler$1", "onReceive");
+- com/android/thememanager/basemodule/unzip/c.java:61 | ThemeImport | private static final String f60018n = "ThemeImportManager";
+- com/android/thememanager/basemodule/ui/widget/i.java:255 | getContentResolver, ContentResolver | boolean z10 = MiuiSettings.System.getBoolean(com.android.thememanager.basemodule.controller.a.a().getContentResolver(), "vibrate_in_silent", true);
+- com/android/thememanager/basemodule/ui/widget/i.java:259 | getContentResolver, ContentResolver | boolean z11 = MiuiSettings.System.getBoolean(com.android.thememanager.basemodule.controller.a.a().getContentResolver(), "vibrate_in_normal", true);
+- com/android/thememanager/basemodule/model/v9/UICard.java:102 | local.{0,40}theme, theme.{0,40}local | public static final String TRACKID_THEME_SETTING_LOCAL_LOAD_MORE = "theme_setting_local_load_more";
+- com/android/thememanager/basemodule/model/v9/UICard.java:105 | local.{0,40}theme, theme.{0,40}local | public static final String TRACKID_THEME_SETTING_LOCAL_RESOURCE = "theme_settings_local_%d";
+- com/android/thememanager/basemodule/h5/feature/DeviceFeature.java:8 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/controller/online/f.java:14 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/controller/online/f.java:184 | theme.{0,40}local | String str = String.format("productId is null! Theme title [%s], localId [%s], onlineId [%s], assembleId [%s].", resource.getTitle(), resource.getLocalId(), resource.getOnlineId(), resource.getAssemblyId());
+- com/android/thememanager/basemodule/controller/online/f.java:1254 | theme.{0,40}local | String str = String.format("productId is null! Theme title [%s], localId [%s], onlineId [%s], assembleId [%s], isLogin [%b].", resource.getTitle(), resource.getLocalId(), resource.getOnlineId(), resource.getAssemblyId(), Boolean.valueOf(com.android.thememan...
+- com/android/thememanager/basemodule/controller/online/d.java:7 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/controller/local/PersistenceException.java:1 | theme.{0,40}local | package com.android.thememanager.basemodule.controller.local;
+- com/android/thememanager/basemodule/utils/lockscreen/d.java:145 | getContentResolver, ContentResolver | int iF = miuix.provider.a.C1497a.f(m3.a.b().getContentResolver(), f60704b, 3);
+- com/android/thememanager/basemodule/utils/lockscreen/d.java:223 | getContentResolver, ContentResolver | m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.systemui.keyguard.wallpaper"), f60710h, (String) null, new Bundle());
+- com/android/thememanager/basemodule/utils/image/g.java:194 | getContentResolver, ContentResolver | z10 = MiuiSettings.System.getBoolean(m3.a.b().getContentResolver(), f60558d, true);
+- com/android/thememanager/basemodule/utils/wallpaper/a0.java:137 | getContentResolver, ContentResolver | String strI = miuix.provider.a.b.i(com.android.thememanager.basemodule.controller.a.a().getContentResolver(), "lock_wallpaper_provider_authority");
+- com/android/thememanager/basemodule/utils/wallpaper/a0.java:341 | getContentResolver, ContentResolver | miuix.provider.a.b.p(com.android.thememanager.basemodule.controller.a.a().getContentResolver(), "lock_wallpaper_provider_authority", newAuthority);
+- com/android/thememanager/basemodule/utils/wallpaper/q.java:76 | getContentResolver, ContentResolver | qVar.f61087b = MiuiSettings.System.getBoolean(qVar.f61086a.getContentResolver(), q.f61085m, true);
+- com/android/thememanager/basemodule/utils/wallpaper/q.java:242 | getContentResolver, ContentResolver | boolean z10 = j10 < Settings.Global.getLong(m3.a.b().getContentResolver(), s.T, 18000L) || j10 >= Settings.Global.getLong(m3.a.b().getContentResolver(), s.U, 75600L);
+- com/android/thememanager/basemodule/utils/wallpaper/q.java:268 | getContentResolver, ContentResolver | contextB.getContentResolver().registerContentObserver(Settings.Secure.getUriFor("ui_night_mode"), false, this.f61094i);
+- com/android/thememanager/basemodule/utils/wallpaper/q.java:270 | getContentResolver, ContentResolver | this.f61086a.getContentResolver().registerContentObserver(Settings.System.getUriFor(f61085m), false, this.f61093h);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:6 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:153 | getContentResolver, ContentResolver | contentProviderClientAcquireUnstableContentProviderClient = contentProviderClientB.getContentResolver().acquireUnstableContentProviderClient(Uri.parse("content://com.miui.miwallpaper.resource.wallpaper"));
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:256 | getContentResolver, ContentResolver | int i10 = Settings.Secure.getInt(context.getContentResolver(), wpName + Q, -1);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:258 | getContentResolver, ContentResolver | i10 = Settings.Secure.getInt(context.getContentResolver(), p.m(wpName.substring(wpName.lastIndexOf(46), wpName.length() - 14)) + Q, 0);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:267 | getContentResolver, ContentResolver | int i10 = Settings.Secure.getInt(context.getContentResolver(), wpName, -1);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:269 | getContentResolver, ContentResolver | i10 = Settings.Secure.getInt(context.getContentResolver(), p.m(wpName.substring(wpName.lastIndexOf(46), wpName.length() - 14)) + Q, 0);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:278 | getContentResolver, ContentResolver | String string = Settings.Secure.getString(context.getContentResolver(), S);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:338 | getContentResolver, ContentResolver | ContentResolver contentResolver = context.getContentResolver();
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:342 | ContentResolver | boolean zPutInt = Settings.Secure.putInt(contentResolver, sb2.toString(), position);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:349 | getContentResolver, ContentResolver | boolean zPutInt = Settings.Secure.putInt(context.getContentResolver(), wpName, position);
+- com/android/thememanager/basemodule/utils/wallpaper/s.java:357 | getContentResolver, ContentResolver | Settings.Secure.putString(context.getContentResolver(), S, typeName);
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:28 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:30 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:198 | getContentResolver, ContentResolver | bundleCall = com.android.thememanager.basemodule.controller.a.a().getContentResolver().call(Uri.parse("content://com.miui.android.fashiongallery.thirdPartyWallpaperProvider"), SET_THIRD_PARTY_WALLPAPER, (String) null, bundle);
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:200 | getContentResolver, ContentResolver | bundleCall = com.android.thememanager.basemodule.controller.a.a().getContentResolver().call(Uri.parse("content://com.miui.android.fashiongallery.lockscreen_magazine_provider"), SET_WALLPAPER_AS_GLANCE, (String) null, bundle);
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:343 | FileProvider | Uri uriH = FileProvider.h(com.android.thememanager.basemodule.controller.a.a(), com.android.thememanager.basemodule.resource.constants.c.cw, file);
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:344 | grantUriPermission | com.android.thememanager.basemodule.controller.a.a().grantUriPermission("com.miui.android.fashiongallery", uriH, 1);
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:362 | getContentResolver, ContentResolver | Bundle bundleCall = com.android.thememanager.basemodule.controller.a.a().getContentResolver().call(Uri.parse("content://com.miui.android.fashiongallery.lockscreen_magazine_provider"), "getSettingsComponent", (String) null, (Bundle) null);
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:444 | getContentResolver, ContentResolver | Bundle bundleCall = com.android.thememanager.basemodule.controller.a.a().getContentResolver().call(Uri.parse("content://com.miui.android.fashiongallery.thirdPartyWallpaperProvider"), GET_WALLPAPER_CAROUSEL_INFO, (String) null, bundle);
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:564 | getContentResolver, ContentResolver | String strI = miuix.provider.a.b.i(com.android.thememanager.basemodule.controller.a.a().getContentResolver(), "lock_wallpaper_provider_authority");
+- com/android/thememanager/basemodule/utils/wallpaper/LockscreenWallpaperHelper.java:614 | getContentResolver, ContentResolver | Log.d(TAG, "logApplyThemeDisableFashion: " + com.android.thememanager.basemodule.controller.a.a().getContentResolver().call(Uri.parse("content://com.miui.android.fashiongallery.thirdPartyWallpaperProvider"), LOG_DISABLE_FASHION, (String) null, bundle));
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:16 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:302 | getContentResolver, ContentResolver | if (Settings.Secure.getInt(context.getContentResolver(), G, 0) == 1) {
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:376 | getContentResolver, ContentResolver | Bundle bundleCall = com.android.thememanager.basemodule.controller.a.a().getContentResolver().call(Uri.parse("content://com.miui.android.fashiongallery.thirdPartyWallpaperProvider"), f60941m, (String) null, bundle);
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:428 | getContentResolver, ContentResolver | boolean z10 = Settings.Secure.getInt(context.getContentResolver(), F, 0) == 1;
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:435 | getContentResolver, ContentResolver | boolean z10 = Settings.Secure.getInt(context.getContentResolver(), G, 0) == 1;
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:472 | FileProvider | Uri uriH = FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, new File(metaPath));
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:473 | grantUriPermission | context.grantUriPermission("com.miui.aod", uriH, 65);
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:481 | FileProvider | Uri uriH2 = FileProvider.h(context, com.android.thememanager.basemodule.resource.constants.c.cw, file);
+- com/android/thememanager/basemodule/utils/wallpaper/a.java:483 | grantUriPermission | context.grantUriPermission("com.miui.aod", uriH2, 65);
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:5 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:146 | getContentResolver, ContentResolver | ContentProviderClient contentProviderClientAcquireUnstableContentProviderClient = contextB.getContentResolver().acquireUnstableContentProviderClient(Uri.parse("content://com.miui.miwallpaper.wallpaper"));
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:231 | getContentResolver, ContentResolver | cursorQuery = m3.a.b().getContentResolver().query(Uri.parse(com.android.thememanager.basemodule.utils.p.f60775b + f60994k + "/screens"), null, null, null, null);
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:374 | getContentResolver, ContentResolver | ContentResolver contentResolver = m3.a.b().getContentResolver();
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:379 | ContentResolver | Bundle bundleCall = contentResolver.call(Uri.parse("content://com.miui.fliphome"), f60990g, String.valueOf(degree), bundle);
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:413 | openInputStream | InputStream inputStreamOpenInputStream = null;
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:416 | getContentResolver, ContentResolver, openInputStream | inputStreamOpenInputStream = m3.a.b().getContentResolver().openInputStream(uri);
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:417 | openInputStream | inputStreamOpenInputStream.read(bArr, 0, 3);
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:427 | openInputStream | inputStreamOpenInputStream.close();
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:435 | openInputStream | inputStreamOpenInputStream.close();
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:442 | openInputStream | if (inputStreamOpenInputStream != null) {
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:444 | openInputStream | inputStreamOpenInputStream.close();
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:454 | openInputStream | if (inputStreamOpenInputStream != null) {
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:456 | openInputStream | inputStreamOpenInputStream.close();
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:503 | getContentResolver, ContentResolver | ContentProviderClient contentProviderClientAcquireUnstableContentProviderClient = m3.a.b().getContentResolver().acquireUnstableContentProviderClient("content://com.miui.miwallpaper.wallpaper");
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:807 | getContentResolver, ContentResolver | ContentResolver contentResolver = m3.a.b().getContentResolver();
+- com/android/thememanager/basemodule/utils/wallpaper/c0.java:818 | ContentResolver | Bundle bundleCall = contentResolver.call(Uri.parse(com.android.thememanager.basemodule.utils.p.f60775b + f60994k), isLockscreen ? f60989f : f60990g, (String) null, bundle);
+- com/android/thememanager/basemodule/utils/wallpaper/f0.java:384 | getContentResolver, ContentResolver | z10 = Settings.Secure.getInt(m3.a.b().getContentResolver(), f61041q, -1) == 1;
+- com/android/thememanager/basemodule/utils/wallpaper/f0.java:388 | getContentResolver, ContentResolver | z10 = Settings.Global.getInt(m3.a.b().getContentResolver(), f61041q, -1) == 1;
+- com/android/thememanager/basemodule/utils/wallpaper/f0.java:551 | getContentResolver, ContentResolver | Settings.Secure.putInt(context.getContentResolver(), f61041q, z10 ? 1 : 0);
+- com/android/thememanager/basemodule/utils/wallpaper/f0.java:553 | getContentResolver, ContentResolver | Settings.Global.putInt(context.getContentResolver(), f61041q, z10 ? 1 : 0);
+- com/android/thememanager/basemodule/utils/device/h.java:10 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/utils/device/e.java:6 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/utils/device/a.java:470 | getContentResolver, ContentResolver | boolean z10 = Settings.Secure.getInt(contextB.getContentResolver(), "device_provisioned", 0) != 0;
+- com/android/thememanager/basemodule/utils/device/a.java:826 | getContentResolver, ContentResolver | Bundle bundleCall = m3.a.b().getContentResolver().call(Uri.parse("content://com.miui.home.launcher.bigicon.iconsize"), "supportLargeIcon", (String) null, (Bundle) null);
+- com/android/thememanager/basemodule/utils/device/b.java:8 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/basemodule/utils/widecolor/a.java:4 | ContentResolver | import android.content.ContentResolver;
+- com/android/thememanager/basemodule/utils/widecolor/a.java:66 | ContentResolver | private final ContentResolver f61222b;
+- com/android/thememanager/basemodule/utils/widecolor/a.java:387 | getContentResolver, ContentResolver | ContentResolver contentResolver = contextB.getContentResolver();
+- com/android/thememanager/basemodule/utils/widecolor/a.java:388 | getContentResolver, ContentResolver | Intrinsics.checkNotNullExpressionValue(contentResolver, "getContentResolver(...)");
+- com/android/thememanager/basemodule/utils/widecolor/a.java:389 | ContentResolver | this.f61222b = contentResolver;
+- com/android/thememanager/basemodule/resource/model/LinkedResource.java:452 | FileProvider | public final Uri getFileProviderUri() {
+- com/android/thememanager/basemodule/resource/model/LinkedResource.java:454 | FileProvider | Uri uriF = a4.f("content://com.android.thememanager.fileprovider/linked_wallpaper_videos/" + getVideoFileName());
+- com/android/thememanager/basemodule/resource/model/Resource.java:26 | CLASSIC_THEME_LOCAL_ID, theme.{0,40}local | public static final String CLASSIC_THEME_LOCAL_ID = "0";
+- com/android/thememanager/basemodule/resource/constants/e.java:30 | theme.{0,40}local | public static final String Kx = "theme.local.action.RECREATE";
+- com/android/thememanager/basemodule/resource/constants/f.java:248 | \.mtz\b | public static final String nC = ".mtz";
+- com/android/thememanager/basemodule/resource/constants/c.java:68 | FileProvider | public static final String cw = "com.android.thememanager.fileprovider";
+- com/android/thememanager/basemodule/resource/constants/c.java:86 | \.mtz\b | public static final String sv = ".mtz";
+- com/android/thememanager/basemodule/depthvideo/manager/a.java:9 | FileProvider | import androidx.core.content.FileProvider;
+- com/android/thememanager/basemodule/depthvideo/manager/a.java:85 | FileProvider | Uri uriH = FileProvider.h(m3.a.b(), com.android.thememanager.basemodule.resource.constants.c.cw, file);
+- com/android/thememanager/basemodule/depthvideo/manager/a.java:87 | grantUriPermission | m3.a.b().grantUriPermission(callingPackage, uriH, 1);
+- com/android/thememanager/wallpaper/ai/localres/a.java:1 | theme.{0,40}local | package com.android.thememanager.wallpaper.ai.localres;
+- com/android/thememanager/wallpaper/ai/localres/a.java:72 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.wallpaper.ai.localres.a$a, reason: collision with other inner class name */
+- com/android/thememanager/wallpaper/ai/localres/a.java:76 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.wallpaper.ai.localres.a$a$a, reason: collision with other inner class name */
+- com/android/thememanager/wallpaper/ai/localres/a.java:78 | theme.{0,40}local | @DebugMetadata(c = "com.android.thememanager.wallpaper.ai.localres.LocalDefaultRes$Companion$loadMtzFromDisk$2", f = "LocalDefaultRes.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {})
+- com/android/thememanager/wallpaper/ai/localres/a.java:79 | local.{0,40}theme, theme.{0,40}local | @SourceDebugExtension({"SMAP\nLocalDefaultRes.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LocalDefaultRes.kt\ncom/android/thememanager/wallpaper/ai/localres/LocalDefaultRes$Companion$loadMtzFromDisk$2\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsK...
+- com/android/thememanager/wallpaper/ai/localres/a.java:149 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.wallpaper.ai.localres.a$a$b */
+- com/android/thememanager/wallpaper/ai/localres/a.java:151 | theme.{0,40}local | @DebugMetadata(c = "com.android.thememanager.wallpaper.ai.localres.LocalDefaultRes$Companion$loadResFromDisk$2", f = "LocalDefaultRes.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {})
+- com/android/thememanager/wallpaper/ai/localres/a.java:152 | local.{0,40}theme, theme.{0,40}local | @SourceDebugExtension({"SMAP\nLocalDefaultRes.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LocalDefaultRes.kt\ncom/android/thememanager/wallpaper/ai/localres/LocalDefaultRes$Companion$loadResFromDisk$2\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsK...
+- com/android/thememanager/wallpaper/ai/core/AIWallpaperService.java:307 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.wallpaper.ai.localres.a.C0589a c0589a = com.android.thememanager.wallpaper.ai.localres.a.f85540a;
+- com/android/thememanager/wallpaper/ai/core/AIWallpaperService.java:316 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.wallpaper.ai.localres.a.C0589a c0589a2 = com.android.thememanager.wallpaper.ai.localres.a.f85540a;
+- com/android/thememanager/wallpaper/ai/core/AIWallpaperService.java:622 | local.{0,40}theme | public final void C(@mg.l String localIdentify, @mg.l com.android.thememanager.wallpaper.ai.core.a task) {
+- com/android/thememanager/wallpaper/ai/handle/e.java:101 | getContentResolver, ContentResolver, openInputStream | InputStream inputStreamOpenInputStream = m3.a.b().getContentResolver().openInputStream(e.this.f85492o);
+- com/android/thememanager/wallpaper/ai/handle/e.java:102 | openInputStream | if (inputStreamOpenInputStream == null) {
+- com/android/thememanager/wallpaper/ai/handle/e.java:107 | openInputStream | f0.s(this.$aiWallpaperPreviewFile.getAbsolutePath(), inputStreamOpenInputStream);
+- com/android/thememanager/wallpaper/ai/handle/e.java:108 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, null);
+- com/android/thememanager/wallpaper/ai/handle/e.java:116 | openInputStream | CloseableKt.closeFinally(inputStreamOpenInputStream, th);
+- com/android/thememanager/wallpaper/ai/handle/f.java:113 | getContentResolver, ContentResolver, openInputStream | f0.s(this.$aiWallpaperPreviewFile.getAbsolutePath(), m3.a.b().getContentResolver().openInputStream(this.$selectedImageUri));
+- com/android/thememanager/wallpaper/ai/handle/progress/c.java:11 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/wallpaper/ai/handle/progress/c.java:120 | local.{0,40}theme | File file3 = new File(file2, localIdentify + com.android.thememanager.basemodule.resource.constants.c.kv);
+- com/android/thememanager/wallpaper/subscription/provider/AutoChangeWallpaperProvider.java:4 | ContentValues | import android.content.ContentValues;
+- com/android/thememanager/wallpaper/subscription/provider/AutoChangeWallpaperProvider.java:112 | ContentValues | public Uri insert(@l Uri uri, @m ContentValues contentValues) {
+- com/android/thememanager/wallpaper/subscription/provider/AutoChangeWallpaperProvider.java:145 | ContentValues | public int update(@l Uri uri, @m ContentValues contentValues, @m String str, @m String[] strArr) {
+- com/android/thememanager/theme/common/a.java:30 | theme.{0,40}local | public void c0(g manager, com.android.thememanager.controller.local.a mapper) {
+- com/android/thememanager/theme/widget/BottomTabView.java:12 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/theme/landing/ResourcePageActivity.java:36 | LocalResource | public static final String f77960f = "LocalResourceList";
+- com/android/thememanager/theme/landing/OnlineLandingListFragment.java:67 | theme.{0,40}local | public com.android.thememanager.controller.local.a f77948w;
+- com/android/thememanager/theme/landing/OnlineLandingListFragment.java:402 | theme.{0,40}local | q2(new com.android.thememanager.controller.local.a(vVarL));
+- com/android/thememanager/theme/landing/OnlineLandingListFragment.java:599 | theme.{0,40}local | public final com.android.thememanager.controller.local.a i2() {
+- com/android/thememanager/theme/landing/OnlineLandingListFragment.java:601 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.f77948w;
+- com/android/thememanager/theme/landing/OnlineLandingListFragment.java:666 | theme.{0,40}local | public final void q2(@mg.l com.android.thememanager.controller.local.a aVar) {
+- com/android/thememanager/theme/main/category/j.java:68 | theme.{0,40}local | public com.android.thememanager.controller.local.a f78025z;
+- com/android/thememanager/theme/main/category/j.java:435 | theme.{0,40}local | z2(new com.android.thememanager.controller.local.a(vVarL));
+- com/android/thememanager/theme/main/category/j.java:631 | theme.{0,40}local | public final com.android.thememanager.controller.local.a m2() {
+- com/android/thememanager/theme/main/category/j.java:633 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.f78025z;
+- com/android/thememanager/theme/main/category/j.java:719 | theme.{0,40}local | public final void z2(@l com.android.thememanager.controller.local.a aVar) {
+- com/android/thememanager/theme/main/home/holder/f.java:29 | theme.{0,40}local | private com.android.thememanager.controller.local.a f78242c;
+- com/android/thememanager/theme/main/home/holder/f.java:31 | theme.{0,40}local | public f(@l com.android.thememanager.basemodule.ui.c mFragment, @l g mRingtoneManager, @l com.android.thememanager.controller.local.a localDataMapper) {
+- com/android/thememanager/theme/main/home/holder/f.java:60 | theme.{0,40}local | public final com.android.thememanager.controller.local.a b() {
+- com/android/thememanager/theme/main/home/holder/f.java:62 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.f78242c;
+- com/android/thememanager/theme/main/home/holder/f.java:75 | theme.{0,40}local | public final void d(@l com.android.thememanager.controller.local.a aVar) {
+- com/android/thememanager/theme/main/home/channel/v.java:53 | theme.{0,40}local | public com.android.thememanager.controller.local.a I;
+- com/android/thememanager/theme/main/home/channel/v.java:196 | theme.{0,40}local | public com.android.thememanager.controller.local.a b() {
+- com/android/thememanager/theme/main/home/channel/v.java:198 | theme.{0,40}local | com.android.thememanager.controller.local.a aVarD2 = v.this.D2();
+- com/android/thememanager/theme/main/home/channel/v.java:587 | theme.{0,40}local | public final com.android.thememanager.controller.local.a D2() {
+- com/android/thememanager/theme/main/home/channel/v.java:589 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.I;
+- com/android/thememanager/theme/main/home/channel/v.java:619 | local.{0,40}theme, theme.{0,40}local | S2(new com.android.thememanager.controller.local.a(com.android.thememanager.basemodule.controller.a.e().g().l(com.android.thememanager.basemodule.controller.a.e().g().e("ringtone"))));
+- com/android/thememanager/theme/main/home/channel/v.java:644 | theme.{0,40}local | public final void S2(@mg.l com.android.thememanager.controller.local.a aVar) {
+- com/android/thememanager/theme/main/home/channel/e0.java:48 | theme.{0,40}local | private com.android.thememanager.controller.local.a E;
+- com/android/thememanager/theme/main/home/channel/e0.java:155 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = e0.this.E;
+- com/android/thememanager/theme/main/home/channel/e0.java:183 | theme.{0,40}local | public com.android.thememanager.controller.local.a b() {
+- com/android/thememanager/theme/main/home/channel/e0.java:185 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = e0.this.E;
+- com/android/thememanager/theme/main/home/channel/e0.java:338 | local.{0,40}theme, theme.{0,40}local | this.E = new com.android.thememanager.controller.local.a(com.android.thememanager.basemodule.controller.a.e().g().l(this.f59561i));
+- com/android/thememanager/theme/main/home/channel/e0.java:340 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.E;
+- com/android/thememanager/theme/main/home/channel/e0.java:623 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.E;
+- com/android/thememanager/theme/main/home/helper/b.java:10 | theme.{0,40}local | com.android.thememanager.controller.local.a b();
+- com/android/thememanager/push/local/PushDeeplinkModel.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/push/local/LocalPushWorker.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/push/local/LocalPushWorker.java:20 | theme.{0,40}local | import com.android.thememanager.basemodule.utils.LocaleUtils;
+- com/android/thememanager/push/local/LocalPushWorker.java:63 | local.{0,40}theme, theme.{0,40}local | @SourceDebugExtension({"SMAP\nLocalPushWorker.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LocalPushWorker.kt\ncom/android/thememanager/push/local/LocalPushWorker\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,836:1\n1#2:837\n*E\n"})
+- com/android/thememanager/push/local/LocalPushWorker.java:147 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.push.local.b.a aVar = com.android.thememanager.push.local.b.f77295m;
+- com/android/thememanager/push/local/LocalPushWorker.java:159 | theme.{0,40}local | this.f77293h = LazyKt.lazy(new Function0() { // from class: com.android.thememanager.push.local.c
+- com/android/thememanager/push/local/LocalPushWorker.java:685 | theme.{0,40}local | String strA = g().A(com.android.thememanager.push.local.b.f77298p);
+- com/android/thememanager/push/local/LocalPushWorker.java:727 | theme.{0,40}local | Iterator<NotificationContentModel> it = com.android.thememanager.push.local.b.f77295m.a().F().iterator();
+- com/android/thememanager/push/local/DailyContentModel.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/push/local/NotificationContentModel.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/push/local/PushTextModel.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/push/local/PushContentModel.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/push/local/b.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/push/local/b.java:58 | local.{0,40}theme, theme.{0,40}local | @SourceDebugExtension({"SMAP\nLocalPushMgr.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LocalPushMgr.kt\ncom/android/thememanager/push/local/LocalPushMgr\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n...
+- com/android/thememanager/push/local/b.java:150 | theme.{0,40}local | /* JADX INFO: renamed from: com.android.thememanager.push.local.b$b, reason: collision with other inner class name */
+- com/android/thememanager/push/local/b.java:201 | theme.{0,40}local | @DebugMetadata(c = "com.android.thememanager.push.local.LocalPushMgr$start$1", f = "LocalPushMgr.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {})
+- com/android/thememanager/push/local/b.java:247 | theme.{0,40}local | f77302t = LazyKt.lazy(LazyThreadSafetyMode.SYNCHRONIZED, new Function0() { // from class: com.android.thememanager.push.local.a
+- com/android/thememanager/push/local/PushProductModel.java:1 | theme.{0,40}local | package com.android.thememanager.push.local;
+- com/android/thememanager/v9/adapter/m.java:246 | theme.{0,40}local | public com.android.thememanager.controller.local.a b() {
+- com/android/thememanager/v9/adapter/m.java:248 | local.{0,40}theme, theme.{0,40}local | com.android.thememanager.controller.local.a aVar = ((com.android.thememanager.v9.o) m.this.f79014i).G;
+- com/android/thememanager/v9/holder/v0.java:22 | local.{0,40}theme | intentF.putExtra(l3.c.PF, S().getResources().getString(R.string.present_local_themes));
+- com/android/thememanager/v9/holder/q0.java:22 | local.{0,40}theme | intentF.putExtra(l3.c.PF, S().getResources().getString(R.string.present_local_themes));
+- com/android/thememanager/v9/holder/b.java:155 | theme.{0,40}local | com.android.thememanager.controller.local.a aVarB = this.f79208o.b();
+- com/android/thememanager/v9/holder/d1.java:65 | theme.{0,40}local | private com.android.thememanager.controller.local.a f79278u;
+- com/android/thememanager/v9/holder/d1.java:190 | theme.{0,40}local | com.android.thememanager.controller.local.a aVar = this.f79278u;
+- com/android/thememanager/v9/holder/d1.java:474 | theme.{0,40}local | public final void v0(@mg.l com.android.thememanager.v9.g manager, @mg.l com.android.thememanager.controller.local.a mapper) {
