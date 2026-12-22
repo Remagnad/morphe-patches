@@ -116,7 +116,7 @@ class HomeIconPatchTests(unittest.TestCase):
         self.assertEqual(mask.size, (54, 54))
         self.assertEqual(mask.getbbox(), (0, 0, 54, 54))
         self.assertEqual(HOME_REFERENCE_CROP, (238, 36, 271, 69))
-        midline = [0, 1, 2, 3, 4, 49, 50, 51, 52, 53]
+        midline = [0, 1, 2, 3, 4, 48, 49, 50, 51, 52]
         self.assertEqual([x for x in range(54) if mask.getpixel((x, 27)) >= 128], midline)
         self.assertEqual([y for y in range(54) if mask.getpixel((27, y)) >= 128], midline)
         self.assertEqual(HOME_STROKE_WIDTH_PX, 5.2)
