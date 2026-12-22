@@ -46,18 +46,18 @@ jobs:
             --candidate input/working-1.0.29.mtz \
             --output analysis/source
 
-      - name: Build 1.0.36 with a near-circular Home superellipse
+      - name: Build 1.0.37 with a near-circular Home superellipse and clean transparent RGB
         run: |
           python tools/build_spaced_release_mtz.py \
             --source input/working-1.0.29.mtz \
-            --output dist/samsung-squircle-1.0.36-near-circular-home.mtz \
+            --output dist/samsung-squircle-1.0.37-near-circular-home-clean-rgb.mtz \
             --manifest dist/change-manifest.json
 
       - name: Analyze generated MTZ and compare against release
         run: |
           python tools/analyze_navigation_theme.py \
             --reference input/working-1.0.29.mtz \
-            --candidate dist/samsung-squircle-1.0.36-near-circular-home.mtz \
+            --candidate dist/samsung-squircle-1.0.37-near-circular-home-clean-rgb.mtz \
             --output analysis/compare
 
       - name: Run unit tests
@@ -79,9 +79,9 @@ jobs:
       - name: Upload final MTZ and analysis
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-squircle-1.0.36-near-circular-home
+          name: samsung-squircle-1.0.37-near-circular-home-clean-rgb
           path: |
-            dist/samsung-squircle-1.0.36-near-circular-home.mtz
+            dist/samsung-squircle-1.0.37-near-circular-home-clean-rgb.mtz
             dist/change-manifest.json
             analysis/source/report.md
             analysis/source/analysis.json
