@@ -254,3 +254,5 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# CI run for screenshot-matched Home icon geometry.
