@@ -4,21 +4,21 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
 import io
 import json
+import math
 import re
 import zipfile
 from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 RELEASE_SHA256 = "cbbbc77de3b2fb62c4ddd2a3c8fec4feb578db36e4319469c93de2a941a9633c"
 SOURCE_VERSION = "1.0.29"
-TARGET_VERSION = "1.0.35"
+TARGET_VERSION = "1.0.36"
 COMPONENT_NAME = "com.android.systemui"
 THEME_VALUE_PATHS = ("theme_values.xml", "nightmode/theme_values.xml")
 HOME_ICON_NAMES = (
@@ -28,11 +28,12 @@ HOME_ICON_NAMES = (
 HOME_ICON_PATHS = HOME_ICON_NAMES + tuple("nightmode/" + name for name in HOME_ICON_NAMES)
 HOME_CANVAS_SIZE = 120
 HOME_BOUNDS = (33, 33, 87, 87)
-HOME_REFERENCE_CROP = (238, 36, 271, 69)
-HOME_REFERENCE_MASK_SHA256 = "718786c016c0bcd7a62c3007a6a40e8298528ac6d0f254f0abb46ecc6a512d6e"
-HOME_REFERENCE_MASK_PATH = Path(__file__).resolve().parent / "assets" / "home-reference-mask.png.b64"
+HOME_REFERENCE_FIT_EXPONENT = 2.48
+HOME_SUPERELLIPSE_EXPONENT = 2.5
 HOME_STROKE_WIDTH_PX = 5.2
-HOME_CENTERLINE_SMOOTHING_DEGREES = 0.8
+HOME_OUTER_RADIUS_PX = 26.5
+HOME_RENDER_SCALE = 12
+HOME_SAMPLE_COUNT = 4096
 
 ICON_NAMES = (
     "res/drawable-xxhdpi/ic_sysbar_back.png",
@@ -106,37 +107,51 @@ def patch_theme_values(data: bytes) -> bytes:
 
 
 
-def load_home_reference_mask() -> Image.Image:
-    """Load the 54px Home outline sampled from the user's reference screenshot."""
-    encoded = HOME_REFERENCE_MASK_PATH.read_text(encoding="ascii").strip()
-    try:
-        raw = base64.b64decode(encoded, validate=True)
-    except ValueError as error:
-        raise ValueError("Home reference mask is not valid base64") from error
-    if hashlib.sha256(raw).hexdigest() != HOME_REFERENCE_MASK_SHA256:
-        raise ValueError("Home reference mask SHA-256 does not match")
+def build_home_superellipse_mask() -> Image.Image:
+    """Render a continuous, rounded-square centerline with a constant-width stroke."""
+    scale = HOME_RENDER_SCALE
+    center = HOME_CANVAS_SIZE / 2
+    centerline_radius = HOME_OUTER_RADIUS_PX - HOME_STROKE_WIDTH_PX / 2
+    exponent = HOME_SUPERELLIPSE_EXPONENT
+    power = 2 / exponent
 
-    with Image.open(io.BytesIO(raw)) as reference:
-        if reference.format != "PNG" or reference.size != (54, 54):
-            raise ValueError("Unexpected Home reference mask format or dimensions")
-        mask = reference.convert("L")
-    if mask.getbbox() != (0, 0, 54, 54):
-        raise ValueError("Home reference mask has unexpected content bounds")
+    points: list[tuple[int, int]] = []
+    for index in range(HOME_SAMPLE_COUNT):
+        angle = 2 * math.pi * index / HOME_SAMPLE_COUNT
+        cosine = math.cos(angle)
+        sine = math.sin(angle)
+        x = center + centerline_radius * math.copysign(abs(cosine) ** power, cosine)
+        y = center + centerline_radius * math.copysign(abs(sine) ** power, sine)
+        points.append((round(x * scale), round(y * scale)))
 
-    expected_midline = [0, 1, 2, 3, 4, 48, 49, 50, 51, 52]
-    horizontal = [
-        x for x in range(54) if mask.getpixel((x, 27)) >= 128
-    ]
-    vertical = [
-        y for y in range(54) if mask.getpixel((27, y)) >= 128
-    ]
-    if horizontal != expected_midline or vertical != expected_midline:
-        raise ValueError("Home reference mask does not have a uniform 5px straight stroke")
-    return mask
+    high_resolution = Image.new(
+        "L",
+        (HOME_CANVAS_SIZE * scale, HOME_CANVAS_SIZE * scale),
+        0,
+    )
+    draw = ImageDraw.Draw(high_resolution)
+    draw.line(
+        points + [points[0]],
+        fill=255,
+        width=round(HOME_STROKE_WIDTH_PX * scale),
+        joint="curve",
+    )
+    mask = high_resolution.resize(
+        (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE),
+        Image.Resampling.LANCZOS,
+    )
+
+    # Remove resampling halos outside the original icon footprint.
+    cropped = mask.crop(HOME_BOUNDS)
+    clipped = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
+    clipped.paste(cropped, HOME_BOUNDS[:2])
+    if clipped.getbbox() != HOME_BOUNDS:
+        raise ValueError("Rendered Home glyph does not match the source bounds")
+    return clipped
 
 
 def patch_home_icon(data: bytes) -> bytes:
-    """Apply the screenshot's real outline while preserving color, scale and opacity."""
+    """Use a near-circular superellipse while preserving color, size and opacity."""
     with Image.open(io.BytesIO(data)) as source:
         if source.size != (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE):
             raise ValueError("Unexpected Home icon canvas size")
@@ -160,10 +175,9 @@ def patch_home_icon(data: bytes) -> bytes:
         if opacity not in {204, 229}:
             raise ValueError("Unexpected Home icon opacity")
 
-    full_mask = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
-    full_mask.paste(load_home_reference_mask(), HOME_BOUNDS[:2])
     output = rgba.copy()
-    output.putalpha(full_mask.point(lambda value: (value * opacity + 127) // 255))
+    mask = build_home_superellipse_mask()
+    output.putalpha(mask.point(lambda value: (value * opacity + 127) // 255))
 
     buffer = io.BytesIO()
     output.save(buffer, format="PNG", optimize=False)
@@ -310,12 +324,12 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
         },
         "home_reference": {
             "source": "user-provided image(1).webp",
-            "crop_box": list(HOME_REFERENCE_CROP),
-            "mask_sha256": HOME_REFERENCE_MASK_SHA256,
-            "mask_size": [54, 54],
-            "method": "smoothed reference centerline with constant-width stroke",
+            "method": "continuous superellipse fitted to the reference contour",
+            "reference_fit_exponent": HOME_REFERENCE_FIT_EXPONENT,
+            "output_superellipse_exponent": HOME_SUPERELLIPSE_EXPONENT,
             "stroke_width_px": HOME_STROKE_WIDTH_PX,
-            "centerline_smoothing_sigma_degrees": HOME_CENTERLINE_SMOOTHING_DEGREES,
+            "render_scale": HOME_RENDER_SCALE,
+            "sample_count": HOME_SAMPLE_COUNT,
         },
         "home_icons": {
             path: {
@@ -323,8 +337,7 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
                 "output_sha256": hashlib.sha256(output_component[path]).hexdigest(),
                 "canvas": [HOME_CANVAS_SIZE, HOME_CANVAS_SIZE],
                 "bounds": list(HOME_BOUNDS),
-                "reference_mask_sha256": HOME_REFERENCE_MASK_SHA256,
-                "reference_crop_box": list(HOME_REFERENCE_CROP),
+                "superellipse_exponent": HOME_SUPERELLIPSE_EXPONENT,
                 "stroke_width_px": HOME_STROKE_WIDTH_PX,
             }
             for path in HOME_ICON_PATHS
