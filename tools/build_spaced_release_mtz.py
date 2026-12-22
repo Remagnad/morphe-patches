@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 
 RELEASE_SHA256 = "cbbbc77de3b2fb62c4ddd2a3c8fec4feb578db36e4319469c93de2a941a9633c"
 SOURCE_VERSION = "1.0.29"
-TARGET_VERSION = "1.0.36"
+TARGET_VERSION = "1.0.37"
 COMPONENT_NAME = "com.android.systemui"
 THEME_VALUE_PATHS = ("theme_values.xml", "nightmode/theme_values.xml")
 HOME_ICON_NAMES = (
@@ -168,14 +168,20 @@ def patch_home_icon(data: bytes) -> bytes:
         }
         if len(colors) != 1:
             raise ValueError("Home icon must contain one solid foreground color")
-        if next(iter(colors)) not in {(255, 255, 255), (0, 0, 0)}:
+        foreground = next(iter(colors))
+        if foreground not in {(255, 255, 255), (0, 0, 0)}:
             raise ValueError("Unexpected Home icon foreground color")
 
         opacity = max(source_alpha.getdata())
         if opacity not in {204, 229}:
             raise ValueError("Unexpected Home icon opacity")
 
-    output = rgba.copy()
+    # Rebuild RGB as well as alpha: transparent source pixels may contain stale colors.
+    output = Image.new(
+        "RGBA",
+        (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE),
+        (*foreground, 0),
+    )
     mask = build_home_superellipse_mask()
     output.putalpha(mask.point(lambda value: (value * opacity + 127) // 255))
 
