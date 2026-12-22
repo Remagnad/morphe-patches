@@ -283,3 +283,5 @@ if __name__ == "__main__":
     unittest.main()
 
 # CI: validate the near-circular Home superellipse.
+
+# CI: ensure clean alpha/color data on the near-circular Home outline.
