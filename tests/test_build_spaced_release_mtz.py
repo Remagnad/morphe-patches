@@ -271,3 +271,5 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# CI: validate the near-circular Home superellipse.
