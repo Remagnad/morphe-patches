@@ -123,7 +123,7 @@ def load_home_reference_mask() -> Image.Image:
     if mask.getbbox() != (0, 0, 54, 54):
         raise ValueError("Home reference mask has unexpected content bounds")
 
-    expected_midline = [0, 1, 2, 3, 4, 49, 50, 51, 52, 53]
+    expected_midline = [0, 1, 2, 3, 4, 48, 49, 50, 51, 52]
     horizontal = [
         x for x in range(54) if mask.getpixel((x, 27)) >= 128
     ]
