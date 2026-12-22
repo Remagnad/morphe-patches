@@ -16,6 +16,8 @@ from tools.build_spaced_release_mtz import (
     HOME_ICON_PATHS,
     HOME_REFERENCE_CROP,
     HOME_REFERENCE_MASK_SHA256,
+    HOME_STROKE_WIDTH_PX,
+    HOME_CENTERLINE_SMOOTHING_DEGREES,
     ICON_NAMES,
     TARGET_VERSION,
     THEME_VALUE_PATHS,
@@ -114,6 +116,11 @@ class HomeIconPatchTests(unittest.TestCase):
         self.assertEqual(mask.size, (54, 54))
         self.assertEqual(mask.getbbox(), (0, 0, 54, 54))
         self.assertEqual(HOME_REFERENCE_CROP, (238, 36, 271, 69))
+        midline = [0, 1, 2, 3, 4, 49, 50, 51, 52, 53]
+        self.assertEqual([x for x in range(54) if mask.getpixel((x, 27)) >= 128], midline)
+        self.assertEqual([y for y in range(54) if mask.getpixel((27, y)) >= 128], midline)
+        self.assertEqual(HOME_STROKE_WIDTH_PX, 5.2)
+        self.assertEqual(HOME_CENTERLINE_SMOOTHING_DEGREES, 0.8)
 
     def test_home_icon_uses_reference_shape_and_keeps_native_bounds(self):
         source_bytes = make_home_icon((255, 255, 255), 204, radius=12)
@@ -215,6 +222,18 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
             self.assertEqual(len(manifest["home_icons"]), 4)
             self.assertEqual(manifest["home_reference"]["mask_sha256"], HOME_REFERENCE_MASK_SHA256)
             self.assertEqual(manifest["home_reference"]["crop_box"], list(HOME_REFERENCE_CROP))
+            self.assertEqual(
+                manifest["home_reference"]["method"],
+                "smoothed reference centerline with constant-width stroke",
+            )
+            self.assertEqual(
+                manifest["home_reference"]["stroke_width_px"],
+                HOME_STROKE_WIDTH_PX,
+            )
+            self.assertEqual(
+                manifest["home_reference"]["centerline_smoothing_sigma_degrees"],
+                HOME_CENTERLINE_SMOOTHING_DEGREES,
+            )
             self.assertEqual(len(manifest["unchanged"]["unchanged_navigation_png_paths"]), 8)
             self.assertTrue(manifest["unchanged"]["unchanged_navigation_pngs_byte_identical"])
 
