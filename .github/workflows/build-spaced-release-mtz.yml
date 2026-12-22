@@ -46,18 +46,18 @@ jobs:
             --candidate input/working-1.0.29.mtz \
             --output analysis/source
 
-      - name: Build 1.0.31 directly from the released MTZ
+      - name: Build 1.0.32 with softer Home corners from the working release
         run: |
           python tools/build_spaced_release_mtz.py \
             --source input/working-1.0.29.mtz \
-            --output dist/samsung-squircle-1.0.31-tiny-spacing.mtz \
+            --output dist/samsung-squircle-1.0.32-soft-home-corners.mtz \
             --manifest dist/change-manifest.json
 
       - name: Analyze generated MTZ and compare against release
         run: |
           python tools/analyze_navigation_theme.py \
             --reference input/working-1.0.29.mtz \
-            --candidate dist/samsung-squircle-1.0.31-tiny-spacing.mtz \
+            --candidate dist/samsung-squircle-1.0.32-soft-home-corners.mtz \
             --output analysis/compare
 
       - name: Run unit tests
@@ -79,9 +79,9 @@ jobs:
       - name: Upload final MTZ and analysis
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-squircle-1.0.31-tiny-spacing
+          name: samsung-squircle-1.0.32-soft-home-corners
           path: |
-            dist/samsung-squircle-1.0.31-tiny-spacing.mtz
+            dist/samsung-squircle-1.0.32-soft-home-corners.mtz
             dist/change-manifest.json
             analysis/source/report.md
             analysis/source/analysis.json
