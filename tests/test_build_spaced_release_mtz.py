@@ -241,3 +241,5 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# Keep this test file as the CI entry point for the release-derived icon build.
