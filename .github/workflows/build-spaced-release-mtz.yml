@@ -46,18 +46,18 @@ jobs:
             --candidate input/working-1.0.29.mtz \
             --output analysis/source
 
-      - name: Build 1.0.35 with uniform Home stroke and softened joins
+      - name: Build 1.0.36 with a near-circular Home superellipse
         run: |
           python tools/build_spaced_release_mtz.py \
             --source input/working-1.0.29.mtz \
-            --output dist/samsung-squircle-1.0.35-uniform-home-stroke.mtz \
+            --output dist/samsung-squircle-1.0.36-near-circular-home.mtz \
             --manifest dist/change-manifest.json
 
       - name: Analyze generated MTZ and compare against release
         run: |
           python tools/analyze_navigation_theme.py \
             --reference input/working-1.0.29.mtz \
-            --candidate dist/samsung-squircle-1.0.35-uniform-home-stroke.mtz \
+            --candidate dist/samsung-squircle-1.0.36-near-circular-home.mtz \
             --output analysis/compare
 
       - name: Run unit tests
@@ -79,9 +79,9 @@ jobs:
       - name: Upload final MTZ and analysis
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-squircle-1.0.35-uniform-home-stroke
+          name: samsung-squircle-1.0.36-near-circular-home
           path: |
-            dist/samsung-squircle-1.0.35-uniform-home-stroke.mtz
+            dist/samsung-squircle-1.0.36-near-circular-home.mtz
             dist/change-manifest.json
             analysis/source/report.md
             analysis/source/analysis.json
@@ -89,6 +89,5 @@ jobs:
             analysis/compare/analysis.json
             analysis/source/navigation-assets.zip
             analysis/compare/navigation-assets.zip
-            tools/assets/home-reference-mask.png.b64
           if-no-files-found: error
           retention-days: 30
