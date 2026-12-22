@@ -18,7 +18,7 @@ from PIL import Image
 
 RELEASE_SHA256 = "cbbbc77de3b2fb62c4ddd2a3c8fec4feb578db36e4319469c93de2a941a9633c"
 SOURCE_VERSION = "1.0.29"
-TARGET_VERSION = "1.0.34"
+TARGET_VERSION = "1.0.35"
 COMPONENT_NAME = "com.android.systemui"
 THEME_VALUE_PATHS = ("theme_values.xml", "nightmode/theme_values.xml")
 HOME_ICON_NAMES = (
@@ -29,8 +29,10 @@ HOME_ICON_PATHS = HOME_ICON_NAMES + tuple("nightmode/" + name for name in HOME_I
 HOME_CANVAS_SIZE = 120
 HOME_BOUNDS = (33, 33, 87, 87)
 HOME_REFERENCE_CROP = (238, 36, 271, 69)
-HOME_REFERENCE_MASK_SHA256 = "756e5065c2774b8943a6470a10d4c1e35ffc82ea5baf342035f7927811fa6e0c"
+HOME_REFERENCE_MASK_SHA256 = "718786c016c0bcd7a62c3007a6a40e8298528ac6d0f254f0abb46ecc6a512d6e"
 HOME_REFERENCE_MASK_PATH = Path(__file__).resolve().parent / "assets" / "home-reference-mask.png.b64"
+HOME_STROKE_WIDTH_PX = 5.2
+HOME_CENTERLINE_SMOOTHING_DEGREES = 0.8
 
 ICON_NAMES = (
     "res/drawable-xxhdpi/ic_sysbar_back.png",
@@ -120,6 +122,16 @@ def load_home_reference_mask() -> Image.Image:
         mask = reference.convert("L")
     if mask.getbbox() != (0, 0, 54, 54):
         raise ValueError("Home reference mask has unexpected content bounds")
+
+    expected_midline = [0, 1, 2, 3, 4, 49, 50, 51, 52, 53]
+    horizontal = [
+        x for x in range(54) if mask.getpixel((x, 27)) >= 128
+    ]
+    vertical = [
+        y for y in range(54) if mask.getpixel((27, y)) >= 128
+    ]
+    if horizontal != expected_midline or vertical != expected_midline:
+        raise ValueError("Home reference mask does not have a uniform 5px straight stroke")
     return mask
 
 
@@ -301,6 +313,9 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
             "crop_box": list(HOME_REFERENCE_CROP),
             "mask_sha256": HOME_REFERENCE_MASK_SHA256,
             "mask_size": [54, 54],
+            "method": "smoothed reference centerline with constant-width stroke",
+            "stroke_width_px": HOME_STROKE_WIDTH_PX,
+            "centerline_smoothing_sigma_degrees": HOME_CENTERLINE_SMOOTHING_DEGREES,
         },
         "home_icons": {
             path: {
@@ -310,6 +325,7 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
                 "bounds": list(HOME_BOUNDS),
                 "reference_mask_sha256": HOME_REFERENCE_MASK_SHA256,
                 "reference_crop_box": list(HOME_REFERENCE_CROP),
+                "stroke_width_px": HOME_STROKE_WIDTH_PX,
             }
             for path in HOME_ICON_PATHS
         },
