@@ -25,8 +25,6 @@ HOME_ICON_NAMES = (
     "res/drawable-xxhdpi/ic_sysbar_home_darkmode.png",
 )
 HOME_ICON_PATHS = HOME_ICON_NAMES + tuple("nightmode/" + name for name in HOME_ICON_NAMES)
-NAV_PNG_PATHS = set(ICON_NAMES) | {"nightmode/" + name for name in ICON_NAMES}
-UNCHANGED_NAV_PNG_PATHS = NAV_PNG_PATHS - set(HOME_ICON_PATHS)
 HOME_CANVAS_SIZE = 120
 HOME_BOUNDS = (33, 33, 87, 87)
 HOME_CORNER_RADIUS = 15
@@ -40,6 +38,8 @@ ICON_NAMES = (
     "res/drawable-xxhdpi/ic_sysbar_recent.png",
     "res/drawable-xxhdpi/ic_sysbar_recent_darkmode.png",
 )
+NAV_PNG_PATHS = set(ICON_NAMES) | {"nightmode/" + name for name in ICON_NAMES}
+UNCHANGED_NAV_PNG_PATHS = NAV_PNG_PATHS - set(HOME_ICON_PATHS)
 EXPECTED_COMPONENT_ENTRIES = set(ICON_NAMES) | {
     f"nightmode/{name}" for name in ICON_NAMES
 } | set(THEME_VALUE_PATHS)
@@ -147,6 +147,9 @@ def patch_home_icon(data: bytes) -> bytes:
         (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE),
         Image.Resampling.LANCZOS,
     )
+    cropped = mask.crop(HOME_BOUNDS)
+    mask = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
+    mask.paste(cropped, HOME_BOUNDS[:2])
     alpha = mask.point(lambda value: (value * opacity + 127) // 255)
 
     output = Image.new("RGBA", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), (*color, 0))
