@@ -275,3 +275,5 @@ if __name__ == "__main__":
     unittest.main()
 
 # CI run for screenshot-matched Home icon geometry.
+
+# CI run: verify constant-width Home stroke and softened transitions.
