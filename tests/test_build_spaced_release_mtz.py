@@ -277,3 +277,5 @@ if __name__ == "__main__":
 # CI run for screenshot-matched Home icon geometry.
 
 # CI run: verify constant-width Home stroke and softened transitions.
+
+# CI rerun after correcting the antialiased edge pixel guard.
