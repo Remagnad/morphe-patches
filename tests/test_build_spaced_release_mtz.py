@@ -14,17 +14,19 @@ from tools.build_spaced_release_mtz import (
     HOME_BOUNDS,
     HOME_CANVAS_SIZE,
     HOME_ICON_PATHS,
-    HOME_REFERENCE_CROP,
-    HOME_REFERENCE_MASK_SHA256,
+    HOME_OUTER_RADIUS_PX,
+    HOME_REFERENCE_FIT_EXPONENT,
+    HOME_RENDER_SCALE,
+    HOME_SAMPLE_COUNT,
     HOME_STROKE_WIDTH_PX,
-    HOME_CENTERLINE_SMOOTHING_DEGREES,
+    HOME_SUPERELLIPSE_EXPONENT,
     ICON_NAMES,
     TARGET_VERSION,
     THEME_VALUE_PATHS,
     UNCHANGED_NAV_PNG_PATHS,
+    build_home_superellipse_mask,
     build_theme,
     expected_layouts,
-    load_home_reference_mask,
     package_entries,
     patch_home_icon,
     patch_theme_values,
@@ -47,7 +49,7 @@ def make_values(margin=".2W"):
         "</MIUI_Theme_Values>",
         "",
     ]
-    return "\n".join(lines).encode()
+    return "\\n".join(lines).encode()
 
 
 def make_home_icon(color, opacity, radius=12):
@@ -100,8 +102,8 @@ def make_fixture(path: Path):
         icons.writestr("transform_config.xml", b"approved transform")
 
     description = (
-        b"<?xml version='1.0' encoding='utf-8'?>\n"
-        b"<theme><version>1.0.29</version><uiVersion>17</uiVersion></theme>\n"
+        b"<?xml version='1.0' encoding='utf-8'?>\\n"
+        b"<theme><version>1.0.29</version><uiVersion>17</uiVersion></theme>\\n"
     )
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as mtz:
         mtz.writestr("description.xml", description)
@@ -111,25 +113,27 @@ def make_fixture(path: Path):
 
 
 class HomeIconPatchTests(unittest.TestCase):
-    def test_reference_mask_is_the_expected_screenshot_crop(self):
-        mask = load_home_reference_mask()
-        self.assertEqual(mask.size, (54, 54))
-        self.assertEqual(mask.getbbox(), (0, 0, 54, 54))
-        self.assertEqual(HOME_REFERENCE_CROP, (238, 36, 271, 69))
-        midline = [0, 1, 2, 3, 4, 48, 49, 50, 51, 52]
-        self.assertEqual([x for x in range(54) if mask.getpixel((x, 27)) >= 128], midline)
-        self.assertEqual([y for y in range(54) if mask.getpixel((27, y)) >= 128], midline)
+    def test_superellipse_is_fitted_to_the_reference_and_has_no_square_segments(self):
+        self.assertAlmostEqual(HOME_REFERENCE_FIT_EXPONENT, 2.48, places=2)
+        self.assertEqual(HOME_SUPERELLIPSE_EXPONENT, 2.5)
+        self.assertEqual(HOME_OUTER_RADIUS_PX, 26.5)
         self.assertEqual(HOME_STROKE_WIDTH_PX, 5.2)
-        self.assertEqual(HOME_CENTERLINE_SMOOTHING_DEGREES, 0.8)
+        self.assertEqual(HOME_RENDER_SCALE, 12)
+        self.assertEqual(HOME_SAMPLE_COUNT, 4096)
 
-    def test_home_icon_uses_reference_shape_and_keeps_native_bounds(self):
+        mask = build_home_superellipse_mask()
+        self.assertEqual(mask.size, (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE))
+        self.assertEqual(mask.getbbox(), HOME_BOUNDS)
+        # At 45 degrees the contour should remain rounded, not meet a straight edge.
+        self.assertGreater(mask.getpixel((41, 41)), 0)
+        self.assertGreater(mask.getpixel((42, 42)), 0)
+
+    def test_home_icon_uses_superellipse_and_preserves_canvas_and_opacity(self):
         source_bytes = make_home_icon((255, 255, 255), 204, radius=12)
         output_bytes = patch_home_icon(source_bytes)
-        reference = load_home_reference_mask()
-        expected = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
-        expected.paste(reference, HOME_BOUNDS[:2])
-        expected = expected.point(lambda value: (value * 204 + 127) // 255)
-
+        expected = build_home_superellipse_mask().point(
+            lambda value: (value * 204 + 127) // 255
+        )
         with Image.open(io.BytesIO(source_bytes)) as source, Image.open(io.BytesIO(output_bytes)) as output:
             source_alpha = source.getchannel("A")
             output_alpha = output.getchannel("A")
@@ -220,19 +224,13 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
                 sorted((*THEME_VALUE_PATHS, *HOME_ICON_PATHS)),
             )
             self.assertEqual(len(manifest["home_icons"]), 4)
-            self.assertEqual(manifest["home_reference"]["mask_sha256"], HOME_REFERENCE_MASK_SHA256)
-            self.assertEqual(manifest["home_reference"]["crop_box"], list(HOME_REFERENCE_CROP))
             self.assertEqual(
-                manifest["home_reference"]["method"],
-                "smoothed reference centerline with constant-width stroke",
+                manifest["home_reference"]["output_superellipse_exponent"],
+                HOME_SUPERELLIPSE_EXPONENT,
             )
             self.assertEqual(
                 manifest["home_reference"]["stroke_width_px"],
                 HOME_STROKE_WIDTH_PX,
-            )
-            self.assertEqual(
-                manifest["home_reference"]["centerline_smoothing_sigma_degrees"],
-                HOME_CENTERLINE_SMOOTHING_DEGREES,
             )
             self.assertEqual(len(manifest["unchanged"]["unchanged_navigation_png_paths"]), 8)
             self.assertTrue(manifest["unchanged"]["unchanged_navigation_pngs_byte_identical"])
@@ -273,9 +271,3 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-# CI run for screenshot-matched Home icon geometry.
-
-# CI run: verify constant-width Home stroke and softened transitions.
-
-# CI rerun after correcting the antialiased edge pixel guard.
