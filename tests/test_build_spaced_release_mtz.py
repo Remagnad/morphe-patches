@@ -73,7 +73,12 @@ def make_home_icon(color, opacity, radius=12):
     clipped = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
     clipped.paste(crop, HOME_BOUNDS[:2])
     alpha = clipped.point(lambda value: (value * opacity + 127) // 255)
-    image = Image.new("RGBA", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), (*color, 0))
+    stale = (0, 0, 0) if color == (255, 255, 255) else (255, 255, 255)
+    image = Image.new("RGBA", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), (*stale, 0))
+    for y in range(HOME_CANVAS_SIZE):
+        for x in range(HOME_CANVAS_SIZE):
+            if alpha.getpixel((x, y)) > 0:
+                image.putpixel((x, y), (*color, 0))
     image.putalpha(alpha)
     output = io.BytesIO()
     image.save(output, format="PNG", optimize=False)
@@ -143,6 +148,11 @@ class HomeIconPatchTests(unittest.TestCase):
             self.assertEqual(output_alpha.tobytes(), expected.tobytes())
             self.assertNotEqual(output_alpha.tobytes(), source_alpha.tobytes())
             self.assertEqual(max(output_alpha.getdata()), 204)
+            self.assertEqual(output.getpixel((60, 60))[3], 0)
+            visible_rgb = {
+                pixel[:3] for pixel in output.getdata() if pixel[3] > 0
+            }
+            self.assertEqual(visible_rgb, {(255, 255, 255)})
 
     def test_darkmode_home_icon_keeps_black_foreground_and_opacity(self):
         source = make_home_icon((0, 0, 0), 229, radius=12)
