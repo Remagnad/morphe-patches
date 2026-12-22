@@ -13,11 +13,24 @@ from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 
+from PIL import Image, ImageDraw
+
 RELEASE_SHA256 = "cbbbc77de3b2fb62c4ddd2a3c8fec4feb578db36e4319469c93de2a941a9633c"
 SOURCE_VERSION = "1.0.29"
-TARGET_VERSION = "1.0.31"
+TARGET_VERSION = "1.0.32"
 COMPONENT_NAME = "com.android.systemui"
 THEME_VALUE_PATHS = ("theme_values.xml", "nightmode/theme_values.xml")
+HOME_ICON_NAMES = (
+    "res/drawable-xxhdpi/ic_sysbar_home.png",
+    "res/drawable-xxhdpi/ic_sysbar_home_darkmode.png",
+)
+HOME_ICON_PATHS = HOME_ICON_NAMES + tuple("nightmode/" + name for name in HOME_ICON_NAMES)
+NAV_PNG_PATHS = set(ICON_NAMES) | {"nightmode/" + name for name in ICON_NAMES}
+UNCHANGED_NAV_PNG_PATHS = NAV_PNG_PATHS - set(HOME_ICON_PATHS)
+HOME_CANVAS_SIZE = 120
+HOME_BOUNDS = (33, 33, 87, 87)
+HOME_CORNER_RADIUS = 15
+HOME_STROKE_WIDTH = 6
 
 ICON_NAMES = (
     "res/drawable-xxhdpi/ic_sysbar_back.png",
@@ -88,8 +101,63 @@ def patch_theme_values(data: bytes) -> bytes:
     return patched
 
 
+
+def patch_home_icon(data: bytes) -> bytes:
+    """Slightly soften the Home glyph corners without changing size or stroke."""
+    with Image.open(io.BytesIO(data)) as source:
+        if source.size != (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE):
+            raise ValueError("Unexpected Home icon canvas size")
+        rgba = source.convert("RGBA")
+        source_alpha = rgba.getchannel("A")
+        if source_alpha.getbbox() != HOME_BOUNDS:
+            raise ValueError("Unexpected Home icon bounds")
+
+        colors = {
+            rgba.getpixel((x, y))[:3]
+            for y in range(HOME_CANVAS_SIZE)
+            for x in range(HOME_CANVAS_SIZE)
+            if source_alpha.getpixel((x, y)) > 0
+        }
+        if len(colors) != 1:
+            raise ValueError("Home icon must contain one solid foreground color")
+        color = next(iter(colors))
+        if color not in {(255, 255, 255), (0, 0, 0)}:
+            raise ValueError("Unexpected Home icon foreground color")
+
+        opacity = max(source_alpha.getdata())
+        if opacity not in {204, 229}:
+            raise ValueError("Unexpected Home icon opacity")
+
+    scale = 8
+    mask = Image.new("L", (HOME_CANVAS_SIZE * scale, HOME_CANVAS_SIZE * scale), 0)
+    draw = ImageDraw.Draw(mask)
+    left, top, right, bottom = HOME_BOUNDS
+    outer = tuple(value * scale for value in (left, top, right, bottom))
+    inset = HOME_STROKE_WIDTH
+    inner = tuple(value * scale for value in (
+        left + inset, top + inset, right - inset, bottom - inset
+    ))
+    draw.rounded_rectangle(outer, radius=HOME_CORNER_RADIUS * scale, fill=255)
+    draw.rounded_rectangle(
+        inner,
+        radius=(HOME_CORNER_RADIUS - inset) * scale,
+        fill=0,
+    )
+    mask = mask.resize(
+        (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE),
+        Image.Resampling.LANCZOS,
+    )
+    alpha = mask.point(lambda value: (value * opacity + 127) // 255)
+
+    output = Image.new("RGBA", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), (*color, 0))
+    output.putalpha(alpha)
+    buffer = io.BytesIO()
+    output.save(buffer, format="PNG", optimize=False)
+    return buffer.getvalue()
+
+
 def rewrite_component(data: bytes) -> tuple[bytes, dict[str, str]]:
-    """Rewrite only both theme-values XML entries in SystemUI's nested ZIP."""
+    """Rewrite both layout XMLs and the four Home PNG variants."""
     source_buffer = io.BytesIO(data)
     output_buffer = io.BytesIO()
     before: dict[str, str] = {}
@@ -112,19 +180,21 @@ def rewrite_component(data: bytes) -> tuple[bytes, dict[str, str]]:
                     continue
                 original = source.read(item.filename)
                 before[item.filename] = hashlib.sha256(original).hexdigest()
-                content = (
-                    patch_theme_values(original)
-                    if item.filename in THEME_VALUE_PATHS
-                    else original
-                )
+                if item.filename in THEME_VALUE_PATHS:
+                    content = patch_theme_values(original)
+                elif item.filename in HOME_ICON_PATHS:
+                    content = patch_home_icon(original)
+                else:
+                    content = original
                 after[item.filename] = hashlib.sha256(content).hexdigest()
                 output.writestr(item, content)
 
-    return output_buffer.getvalue(), {
+    changed_paths = {
         name: after[name]
-        for name in THEME_VALUE_PATHS
+        for name in (*THEME_VALUE_PATHS, *HOME_ICON_PATHS)
         if before[name] != after[name]
     }
+    return output_buffer.getvalue(), changed_paths
 
 
 def rewrite_description(data: bytes) -> bytes:
@@ -184,8 +254,12 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
     changed_component = sorted(
         name for name in source_component if source_component[name] != output_component[name]
     )
-    if changed_component != sorted(THEME_VALUE_PATHS):
-        raise ValueError(f"Only the two theme-values XMLs may change: {changed_component}")
+    expected_changed = sorted((*THEME_VALUE_PATHS, *HOME_ICON_PATHS))
+    if changed_component != expected_changed:
+        raise ValueError(
+            "Only both layout XMLs and the four Home PNG variants may change: "
+            + str(changed_component)
+        )
 
     for path in THEME_VALUE_PATHS:
         if read_layouts(source_component[path]) != expected_layouts(".2W"):
@@ -193,9 +267,13 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
         if read_layouts(output_component[path]) != expected_layouts(".175W"):
             raise ValueError(f"Unexpected output layout in {path}")
 
-    for path in EXPECTED_COMPONENT_ENTRIES - set(THEME_VALUE_PATHS):
+    for path in HOME_ICON_PATHS:
+        if output_component[path] != patch_home_icon(source_component[path]):
+            raise ValueError(f"Unexpected Home icon edit: {path}")
+
+    for path in UNCHANGED_NAV_PNG_PATHS:
         if source_component[path] != output_component[path]:
-            raise ValueError(f"Navigation artwork or another SystemUI entry changed: {path}")
+            raise ValueError(f"Another navigation icon changed: {path}")
 
     if ET.fromstring(output["description.xml"]).findtext("version") != TARGET_VERSION:
         raise ValueError("Wrong output theme version")
@@ -217,11 +295,23 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
             }
             for path in THEME_VALUE_PATHS
         },
+        "home_icons": {
+            path: {
+                "source_sha256": hashlib.sha256(source_component[path]).hexdigest(),
+                "output_sha256": hashlib.sha256(output_component[path]).hexdigest(),
+                "canvas": [HOME_CANVAS_SIZE, HOME_CANVAS_SIZE],
+                "bounds": list(HOME_BOUNDS),
+                "corner_radius_px": HOME_CORNER_RADIUS,
+                "stroke_width_px": HOME_STROKE_WIDTH,
+            }
+            for path in HOME_ICON_PATHS
+        },
         "unchanged": {
             "app_icons_archive_sha256": hashlib.sha256(output["icons"]).hexdigest(),
             "preview_sha256": hashlib.sha256(output["preview/preview_icons_0.jpg"]).hexdigest(),
-            "navigation_png_count": len(EXPECTED_COMPONENT_ENTRIES - set(THEME_VALUE_PATHS)),
-            "navigation_pngs_byte_identical": True,
+            "unchanged_navigation_png_count": len(UNCHANGED_NAV_PNG_PATHS),
+            "unchanged_navigation_png_paths": sorted(UNCHANGED_NAV_PNG_PATHS),
+            "unchanged_navigation_pngs_byte_identical": True,
         },
     }
 
