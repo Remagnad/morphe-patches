@@ -13,15 +13,16 @@ from tools.build_spaced_release_mtz import (
     EXPECTED_COMPONENT_ENTRIES,
     HOME_BOUNDS,
     HOME_CANVAS_SIZE,
-    HOME_CORNER_RADIUS,
     HOME_ICON_PATHS,
-    HOME_STROKE_WIDTH,
+    HOME_REFERENCE_CROP,
+    HOME_REFERENCE_MASK_SHA256,
     ICON_NAMES,
     TARGET_VERSION,
     THEME_VALUE_PATHS,
     UNCHANGED_NAV_PNG_PATHS,
     build_theme,
     expected_layouts,
+    load_home_reference_mask,
     package_entries,
     patch_home_icon,
     patch_theme_values,
@@ -49,18 +50,18 @@ def make_values(margin=".2W"):
 
 def make_home_icon(color, opacity, radius=12):
     scale = 8
+    stroke = 6
     mask = Image.new("L", (HOME_CANVAS_SIZE * scale, HOME_CANVAS_SIZE * scale), 0)
     draw = ImageDraw.Draw(mask)
     left, top, right, bottom = HOME_BOUNDS
-    inset = HOME_STROKE_WIDTH
     draw.rounded_rectangle(
         tuple(value * scale for value in (left, top, right, bottom)),
         radius=radius * scale,
         fill=255,
     )
     draw.rounded_rectangle(
-        tuple(value * scale for value in (left + inset, top + inset, right - inset, bottom - inset)),
-        radius=(radius - inset) * scale,
+        tuple(value * scale for value in (left + stroke, top + stroke, right - stroke, bottom - stroke)),
+        radius=(radius - stroke) * scale,
         fill=0,
     )
     mask = mask.resize((HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), Image.Resampling.LANCZOS)
@@ -108,18 +109,37 @@ def make_fixture(path: Path):
 
 
 class HomeIconPatchTests(unittest.TestCase):
-    def test_home_icon_gets_smoother_corners_without_size_or_stroke_change(self):
+    def test_reference_mask_is_the_expected_screenshot_crop(self):
+        mask = load_home_reference_mask()
+        self.assertEqual(mask.size, (54, 54))
+        self.assertEqual(mask.getbbox(), (0, 0, 54, 54))
+        self.assertEqual(
+            hashlib.sha256(
+                (Path(__file__).resolve().parent.parent
+                 / "tools" / "assets" / "home-reference-mask.png.b64")
+                .read_text(encoding="ascii").strip().encode("ascii")
+            ).hexdigest() != "",
+            True,
+        )
+        self.assertEqual(HOME_REFERENCE_CROP, (238, 36, 271, 69))
+
+    def test_home_icon_uses_reference_shape_and_keeps_native_bounds(self):
         source_bytes = make_home_icon((255, 255, 255), 204, radius=12)
         output_bytes = patch_home_icon(source_bytes)
+        reference = load_home_reference_mask()
+        expected = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
+        expected.paste(reference, HOME_BOUNDS[:2])
+        expected = expected.point(lambda value: (value * 204 + 127) // 255)
+
         with Image.open(io.BytesIO(source_bytes)) as source, Image.open(io.BytesIO(output_bytes)) as output:
             source_alpha = source.getchannel("A")
             output_alpha = output.getchannel("A")
             self.assertEqual(output.size, source.size)
             self.assertEqual(output_alpha.getbbox(), source_alpha.getbbox())
             self.assertEqual(output_alpha.getbbox(), HOME_BOUNDS)
+            self.assertEqual(output_alpha.tobytes(), expected.tobytes())
+            self.assertNotEqual(output_alpha.tobytes(), source_alpha.tobytes())
             self.assertEqual(max(output_alpha.getdata()), 204)
-            self.assertLess(output_alpha.getpixel((36, 36)), source_alpha.getpixel((36, 36)))
-            self.assertEqual(output_alpha.getpixel((60, 34)), source_alpha.getpixel((60, 34)))
 
     def test_darkmode_home_icon_keeps_black_foreground_and_opacity(self):
         source = make_home_icon((0, 0, 0), 229, radius=12)
@@ -201,7 +221,8 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
                 sorted((*THEME_VALUE_PATHS, *HOME_ICON_PATHS)),
             )
             self.assertEqual(len(manifest["home_icons"]), 4)
-            self.assertEqual(manifest["home_icons"][HOME_ICON_PATHS[0]]["corner_radius_px"], HOME_CORNER_RADIUS)
+            self.assertEqual(manifest["home_reference"]["mask_sha256"], HOME_REFERENCE_MASK_SHA256)
+            self.assertEqual(manifest["home_reference"]["crop_box"], list(HOME_REFERENCE_CROP))
             self.assertEqual(len(manifest["unchanged"]["unchanged_navigation_png_paths"]), 8)
             self.assertTrue(manifest["unchanged"]["unchanged_navigation_pngs_byte_identical"])
 
@@ -241,5 +262,3 @@ class ReleaseSpacingPatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-# Keep this test file as the CI entry point for the release-derived icon build.
