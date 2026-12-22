@@ -49,7 +49,7 @@ def make_values(margin=".2W"):
         "</MIUI_Theme_Values>",
         "",
     ]
-    return "\\n".join(lines).encode()
+    return "\n".join(lines).encode()
 
 
 def make_home_icon(color, opacity, radius=12):
@@ -102,8 +102,8 @@ def make_fixture(path: Path):
         icons.writestr("transform_config.xml", b"approved transform")
 
     description = (
-        b"<?xml version='1.0' encoding='utf-8'?>\\n"
-        b"<theme><version>1.0.29</version><uiVersion>17</uiVersion></theme>\\n"
+        b"<?xml version='1.0' encoding='utf-8'?>\n"
+        b"<theme><version>1.0.29</version><uiVersion>17</uiVersion></theme>\n"
     )
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as mtz:
         mtz.writestr("description.xml", description)
