@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -13,11 +14,11 @@ from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 RELEASE_SHA256 = "cbbbc77de3b2fb62c4ddd2a3c8fec4feb578db36e4319469c93de2a941a9633c"
 SOURCE_VERSION = "1.0.29"
-TARGET_VERSION = "1.0.32"
+TARGET_VERSION = "1.0.34"
 COMPONENT_NAME = "com.android.systemui"
 THEME_VALUE_PATHS = ("theme_values.xml", "nightmode/theme_values.xml")
 HOME_ICON_NAMES = (
@@ -27,8 +28,9 @@ HOME_ICON_NAMES = (
 HOME_ICON_PATHS = HOME_ICON_NAMES + tuple("nightmode/" + name for name in HOME_ICON_NAMES)
 HOME_CANVAS_SIZE = 120
 HOME_BOUNDS = (33, 33, 87, 87)
-HOME_CORNER_RADIUS = 15
-HOME_STROKE_WIDTH = 6
+HOME_REFERENCE_CROP = (238, 36, 271, 69)
+HOME_REFERENCE_MASK_SHA256 = "9681eaf76450a1fc831e852c15f7bc2a4ae0f5909378103173fb50a0e72ead2d"
+HOME_REFERENCE_MASK_PATH = Path(__file__).resolve().parent / "assets" / "home-reference-mask.png.b64"
 
 ICON_NAMES = (
     "res/drawable-xxhdpi/ic_sysbar_back.png",
@@ -102,8 +104,27 @@ def patch_theme_values(data: bytes) -> bytes:
 
 
 
+def load_home_reference_mask() -> Image.Image:
+    """Load the 54px Home outline sampled from the user's reference screenshot."""
+    encoded = HOME_REFERENCE_MASK_PATH.read_text(encoding="ascii").strip()
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+    except ValueError as error:
+        raise ValueError("Home reference mask is not valid base64") from error
+    if hashlib.sha256(raw).hexdigest() != HOME_REFERENCE_MASK_SHA256:
+        raise ValueError("Home reference mask SHA-256 does not match")
+
+    with Image.open(io.BytesIO(raw)) as reference:
+        if reference.format != "PNG" or reference.size != (54, 54):
+            raise ValueError("Unexpected Home reference mask format or dimensions")
+        mask = reference.convert("L")
+    if mask.getbbox() != (0, 0, 54, 54):
+        raise ValueError("Home reference mask has unexpected content bounds")
+    return mask
+
+
 def patch_home_icon(data: bytes) -> bytes:
-    """Slightly soften the Home glyph corners without changing size or stroke."""
+    """Apply the screenshot's real outline while preserving color, scale and opacity."""
     with Image.open(io.BytesIO(data)) as source:
         if source.size != (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE):
             raise ValueError("Unexpected Home icon canvas size")
@@ -120,44 +141,21 @@ def patch_home_icon(data: bytes) -> bytes:
         }
         if len(colors) != 1:
             raise ValueError("Home icon must contain one solid foreground color")
-        color = next(iter(colors))
-        if color not in {(255, 255, 255), (0, 0, 0)}:
+        if next(iter(colors)) not in {(255, 255, 255), (0, 0, 0)}:
             raise ValueError("Unexpected Home icon foreground color")
 
         opacity = max(source_alpha.getdata())
         if opacity not in {204, 229}:
             raise ValueError("Unexpected Home icon opacity")
 
-    scale = 8
-    mask = Image.new("L", (HOME_CANVAS_SIZE * scale, HOME_CANVAS_SIZE * scale), 0)
-    draw = ImageDraw.Draw(mask)
-    left, top, right, bottom = HOME_BOUNDS
-    outer = tuple(value * scale for value in (left, top, right, bottom))
-    inset = HOME_STROKE_WIDTH
-    inner = tuple(value * scale for value in (
-        left + inset, top + inset, right - inset, bottom - inset
-    ))
-    draw.rounded_rectangle(outer, radius=HOME_CORNER_RADIUS * scale, fill=255)
-    draw.rounded_rectangle(
-        inner,
-        radius=(HOME_CORNER_RADIUS - inset) * scale,
-        fill=0,
-    )
-    mask = mask.resize(
-        (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE),
-        Image.Resampling.LANCZOS,
-    )
-    cropped = mask.crop(HOME_BOUNDS)
-    mask = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
-    mask.paste(cropped, HOME_BOUNDS[:2])
-    alpha = mask.point(lambda value: (value * opacity + 127) // 255)
+    full_mask = Image.new("L", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), 0)
+    full_mask.paste(load_home_reference_mask(), HOME_BOUNDS[:2])
+    output = rgba.copy()
+    output.putalpha(full_mask.point(lambda value: (value * opacity + 127) // 255))
 
-    output = Image.new("RGBA", (HOME_CANVAS_SIZE, HOME_CANVAS_SIZE), (*color, 0))
-    output.putalpha(alpha)
     buffer = io.BytesIO()
     output.save(buffer, format="PNG", optimize=False)
     return buffer.getvalue()
-
 
 def rewrite_component(data: bytes) -> tuple[bytes, dict[str, str]]:
     """Rewrite both layout XMLs and the four Home PNG variants."""
@@ -298,14 +296,20 @@ def validate_package(source_data: bytes, output_data: bytes) -> dict[str, Any]:
             }
             for path in THEME_VALUE_PATHS
         },
+        "home_reference": {
+            "source": "user-provided image(1).webp",
+            "crop_box": list(HOME_REFERENCE_CROP),
+            "mask_sha256": HOME_REFERENCE_MASK_SHA256,
+            "mask_size": [54, 54],
+        },
         "home_icons": {
             path: {
                 "source_sha256": hashlib.sha256(source_component[path]).hexdigest(),
                 "output_sha256": hashlib.sha256(output_component[path]).hexdigest(),
                 "canvas": [HOME_CANVAS_SIZE, HOME_CANVAS_SIZE],
                 "bounds": list(HOME_BOUNDS),
-                "corner_radius_px": HOME_CORNER_RADIUS,
-                "stroke_width_px": HOME_STROKE_WIDTH,
+                "reference_mask_sha256": HOME_REFERENCE_MASK_SHA256,
+                "reference_crop_box": list(HOME_REFERENCE_CROP),
             }
             for path in HOME_ICON_PATHS
         },
