@@ -113,14 +113,6 @@ class HomeIconPatchTests(unittest.TestCase):
         mask = load_home_reference_mask()
         self.assertEqual(mask.size, (54, 54))
         self.assertEqual(mask.getbbox(), (0, 0, 54, 54))
-        self.assertEqual(
-            hashlib.sha256(
-                (Path(__file__).resolve().parent.parent
-                 / "tools" / "assets" / "home-reference-mask.png.b64")
-                .read_text(encoding="ascii").strip().encode("ascii")
-            ).hexdigest() != "",
-            True,
-        )
         self.assertEqual(HOME_REFERENCE_CROP, (238, 36, 271, 69))
 
     def test_home_icon_uses_reference_shape_and_keeps_native_bounds(self):
