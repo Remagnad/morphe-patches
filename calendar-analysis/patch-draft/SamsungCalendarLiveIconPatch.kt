@@ -1,10 +1,26 @@
 package org.ungoogled.patches.samsunglauncher.misc
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
-import org.ungoogled.patches.samsunglauncher.SamsungLauncherConstants.COMPATIBILITY_SAMSUNG_LAUNCHER
+
+private val COMPATIBILITY_SAMSUNG_CALENDAR_LIVE_ICON = Compatibility(
+    name = "One UI Home - Samsung Calendar live icon",
+    packageName = "com.sec.android.app.launcher",
+    apkFileType = ApkFileType.APK,
+    appIconColor = 0x3E91FF,
+    targets = listOf(
+        AppTarget(
+            version = "15.1.03.75",
+            minSdk = 33,
+            description = "analysed One UI Home build",
+        ),
+    ),
+)
 
 private const val SAMSUNG_CALENDAR_PACKAGE = "com.samsung.android.calendar"
 private const val LIVE_ICON_SUPPLIER_COMPANION =
@@ -16,7 +32,7 @@ val samsungCalendarLiveIconPatch = bytecodePatch(
     description = "Uses Samsung Calendar's native LiveIconLoader for One UI Home's live app icon.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SAMSUNG_LAUNCHER)
+    compatibleWith(COMPATIBILITY_SAMSUNG_CALENDAR_LIVE_ICON)
     dependsOn(enableNonOneUiPatch)
 
     execute {
