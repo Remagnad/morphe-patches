@@ -44,6 +44,6 @@ The separate analysis folder and workflow are intentionally kept on \`investigat
 
 Workflow: \`.github/workflows/build-samsung-calendar-live-icon.yml\`
 
-The investigation branch deliberately has no Gradle patcher source tree. The build workflow therefore checks out \`main\` read-only into a temporary GitHub Actions workspace, checks out \`investigate/oneui\` alongside it, overlays only the two draft source files, and runs the repository's normal \`./gradlew :patches:buildAndroid clean --no-daemon\` command.
+The investigation branch deliberately has no Gradle patcher source tree. The build workflow therefore checks out \`main\` read-only into a temporary GitHub Actions workspace, checks out \`investigate/oneui\` alongside it, overlays only the two draft source files, and runs the repository's normal \`./gradlew clean :patches:buildAndroid --no-daemon\` command.
 
 The resulting \`patches-*.mpp\` file is uploaded as a 30-day artifact for testing. This is a build-only overlay: it does not commit or push anything to \`main\`, \`moscas-caidas\`, or \`mexicam-flys-rebirth\`.
