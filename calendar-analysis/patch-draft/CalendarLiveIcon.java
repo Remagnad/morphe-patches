@@ -12,6 +12,7 @@ public final class CalendarLiveIcon {
     private static final String CALENDAR_PACKAGE = "com.samsung.android.calendar";
     private static final String LOADER_CLASS = "com.samsung.android.calendar.LiveIconLoader";
 
+    private static boolean attemptLogged;
     private static boolean successLogged;
     private static boolean failureLogged;
 
@@ -22,10 +23,12 @@ public final class CalendarLiveIcon {
      * Returns null when Calendar's live-icon loader is unavailable.
      *
      * The launcher context is passed to Samsung's loader so its icon density and theme metrics
-     * match One UI Home. LiveIconLoader obtains Calendar's own resources through PackageManager.
+     * match One UI Home. The extension manifest explicitly exposes Calendar to PackageManager
+     * because the native loader calls getApplicationInfo() and getResourcesForApplication().
      */
     public static Drawable getSamsungCalendarIcon(Context launcherContext) {
         if (launcherContext == null) return null;
+        logAttempt();
 
         try {
             Context calendarContext = launcherContext.createPackageContext(
@@ -41,7 +44,7 @@ public final class CalendarLiveIcon {
                 return null;
             }
 
-            logSuccess();
+            logSuccess(icon.getClass().getName());
             return (Drawable) icon;
         } catch (Exception | LinkageError error) {
             logFailure("Could not load Samsung Calendar LiveIconLoader", error);
@@ -49,10 +52,16 @@ public final class CalendarLiveIcon {
         }
     }
 
-    private static synchronized void logSuccess() {
+    private static synchronized void logAttempt() {
+        if (attemptLogged) return;
+        attemptLogged = true;
+        Log.i(TAG, "Samsung Calendar live-icon hook reached");
+    }
+
+    private static synchronized void logSuccess(String drawableType) {
         if (successLogged) return;
         successLogged = true;
-        Log.i(TAG, "Samsung Calendar live icon loader is active");
+        Log.i(TAG, "Samsung Calendar live icon loader is active; drawable=" + drawableType);
     }
 
     private static synchronized void logFailure(String message, Throwable error) {
