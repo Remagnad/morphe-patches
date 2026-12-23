@@ -15,14 +15,14 @@ permissions:
 
 jobs:
   build:
-    name: Compile Calendar live-icon patch overlay
+    name: Build Calendar patch on clean integration base
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - name: Checkout patcher source baseline (read-only)
+      - name: Checkout latest clean patcher baseline (read-only)
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: mexicam-flys-rebirth
           path: source
 
       - name: Checkout investigation draft
@@ -30,6 +30,21 @@ jobs:
         with:
           ref: investigate/oneui
           path: investigation
+
+      - name: Record clean baseline revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_SHA="$(git -C source rev-parse HEAD)"
+          echo "BASE_SHA=$BASE_SHA" >> "$GITHUB_ENV"
+          {
+            echo "## Build baseline"
+            echo ""
+            echo "- Branch: mexicam-flys-rebirth (clean / no-debug)"
+            echo "- Commit: $BASE_SHA"
+            echo "- Checkout is read-only; the Calendar overlay is applied only in this temporary runner."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Building against mexicam-flys-rebirth at $BASE_SHA"
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -46,11 +61,15 @@ jobs:
 
           python3 investigation/calendar-analysis/patch-draft/integrate_calendar_live_icon.py "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/investigation"
 
+          # Guard against accidentally building on main or another stale source tree.
+          test -f source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/LiveIcon.java
+          grep -q 'getSamsungClockIcon' source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/LiveIcon.java
+          grep -q 'getSamsungClockIcon' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
           grep -q 'calendarPackageQueryName = "com.samsung.android.calendar"' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
           grep -q 'CalendarLiveIcon;->getSamsungCalendarIcon' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
           grep -q 'Samsung Calendar live-icon hook reached' source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
 
-          echo "Calendar target-manifest query and hook integrated into the existing launcher patches."
+          echo "Calendar integration applied on the clean mexicam-flys-rebirth baseline."
 
       - name: Compile patcher bundle
         working-directory: source
@@ -62,7 +81,7 @@ jobs:
       - name: Upload compiled Morphe patch bundle
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-calendar-live-icon-patcher-${{ github.run_number }}
+          name: samsung-calendar-live-icon-clean-${{ github.run_number }}
           path: source/patches/build/libs/patches-*.mpp
           if-no-files-found: error
           retention-days: 30
