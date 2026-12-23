@@ -2,7 +2,7 @@
 """Integrate the Calendar live-icon bridge into a temporary Morphe source checkout.
 
 This script only edits SOURCE_ROOT. CI checks out mexicam-flys-rebirth into a disposable directory,
-overlays these changes, and builds an artifact without committing to main or release branches.
+overlays these changes, and builds an artifact without committing to any source or release branch.
 """
 from pathlib import Path
 import shutil
@@ -29,6 +29,8 @@ clock_source = clock_helper.read_text(encoding="utf-8")
 patch = patch_path.read_text(encoding="utf-8")
 if "getSamsungClockIcon" not in clock_source or "getSamsungClockIcon" not in patch:
     raise SystemExit("base checkout is missing the existing Samsung Clock live-icon implementation; expected mexicam-flys-rebirth baseline")
+if "android.util.Log" in helper_source.read_text(encoding="utf-8"):
+    raise SystemExit("clean Calendar helper must not add debug logging")
 
 helper_target.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(helper_source, helper_target)
