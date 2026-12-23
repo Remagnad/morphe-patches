@@ -47,7 +47,7 @@ jobs:
           python3 investigation/calendar-analysis/patch-draft/integrate_calendar_live_icon.py "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/investigation"
 
           grep -q 'calendarPackageQueryName = "com.samsung.android.calendar"' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
-          grep -q 'CalendarLiveIcon->getSamsungCalendarIcon' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
+          grep -q 'CalendarLiveIcon;->getSamsungCalendarIcon' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
           grep -q 'Samsung Calendar live-icon hook reached' source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
 
           echo "Calendar target-manifest query and hook integrated into the existing launcher patches."
