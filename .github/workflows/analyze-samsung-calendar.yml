@@ -6,7 +6,8 @@ on:
     branches:
       - investigate/oneui
     paths:
-      - "calendar-analysis/**"
+      - "calendar-analysis/analyze.sh"
+      - "calendar-analysis/summarize.py"
       - ".github/workflows/analyze-samsung-calendar.yml"
 
 permissions:
