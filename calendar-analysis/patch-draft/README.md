@@ -38,3 +38,12 @@ This draft is not yet compiled as part of the Morphe patcher and is not device-t
 5. If the Calendar package or loader is missing, the launcher falls back to the original icon and does not crash.
 
 The separate analysis folder and workflow are intentionally kept on \`investigate/oneui\`.
+
+
+## Reproducible build workflow
+
+Workflow: \`.github/workflows/build-samsung-calendar-live-icon.yml\`
+
+The investigation branch deliberately has no Gradle patcher source tree. The build workflow therefore checks out \`main\` read-only into a temporary GitHub Actions workspace, checks out \`investigate/oneui\` alongside it, overlays only the two draft source files, and runs the repository's normal \`./gradlew :patches:buildAndroid clean --no-daemon\` command.
+
+The resulting \`patches-*.mpp\` file is uploaded as a 30-day artifact for testing. This is a build-only overlay: it does not commit or push anything to \`main\`, \`moscas-caidas\`, or \`mexicam-flys-rebirth\`.

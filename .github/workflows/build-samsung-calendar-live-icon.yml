@@ -1,0 +1,79 @@
+name: Build Samsung Calendar live icon patch
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - investigate/oneui
+    paths:
+      - "calendar-analysis/patch-draft/**"
+      - ".github/workflows/build-samsung-calendar-live-icon.yml"
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    name: Compile Calendar live-icon patch overlay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout patcher source baseline (read-only)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source
+
+      - name: Checkout investigation draft
+        uses: actions/checkout@v4
+        with:
+          ref: investigate/oneui
+          path: investigation
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+          cache-dependency-path: source/gradle/libs.versions.toml
+
+      - name: Overlay isolated Calendar patch sources
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -f source/extensions/samsunglauncher/src/main/AndroidManifest.xml
+          test -f source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
+          grep -q 'val enableNonOneUiPatch' \
+            source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
+
+          install -D -m 0644 \
+            investigation/calendar-analysis/patch-draft/CalendarLiveIcon.java \
+            source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
+
+          install -D -m 0644 \
+            investigation/calendar-analysis/patch-draft/SamsungCalendarLiveIconPatch.kt \
+            source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/SamsungCalendarLiveIconPatch.kt
+
+          echo "Calendar live-icon helper and patch source overlaid into the temporary main-branch checkout."
+          grep -q 'getLiveIcon", Context.class' \
+            source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
+          grep -q 'LiveIconSupplier.*getIconFromLauncherApps' \
+            source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/SamsungCalendarLiveIconPatch.kt
+
+      - name: Compile patcher bundle
+        working-directory: source
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: \${{ github.actor }}
+        run: ./gradlew :patches:buildAndroid clean --no-daemon
+
+      - name: Upload compiled Morphe patch bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: samsung-calendar-live-icon-patcher-\${{ github.run_number }}
+          path: source/patches/build/libs/patches-*.mpp
+          if-no-files-found: error
+          retention-days: 30
