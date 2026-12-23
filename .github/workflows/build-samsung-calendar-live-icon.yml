@@ -39,41 +39,34 @@ jobs:
           cache: gradle
           cache-dependency-path: source/gradle/libs.versions.toml
 
-      - name: Overlay isolated Calendar patch sources
+      - name: Integrate Calendar hook into the existing launcher patch
         shell: bash
         run: |
           set -euo pipefail
 
-          test -f source/extensions/samsunglauncher/src/main/AndroidManifest.xml
-          test -f source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
-          grep -q 'val enableNonOneUiPatch' \
+          python3 investigation/calendar-analysis/patch-draft/integrate_calendar_live_icon.py \
+            "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/investigation"
+
+          grep -q 'android:name="com.samsung.android.calendar"' \
+            source/extensions/samsunglauncher/src/main/AndroidManifest.xml
+          grep -q 'CalendarLiveIcon->getSamsungCalendarIcon' \
             source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
-
-          install -D -m 0644 \
-            investigation/calendar-analysis/patch-draft/CalendarLiveIcon.java \
+          grep -q 'Samsung Calendar live-icon hook reached' \
             source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
 
-          install -D -m 0644 \
-            investigation/calendar-analysis/patch-draft/SamsungCalendarLiveIconPatch.kt \
-            source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/SamsungCalendarLiveIconPatch.kt
-
-          echo "Calendar live-icon helper and patch source overlaid into the temporary main-branch checkout."
-          grep -q 'getLiveIcon", Context.class' \
-            source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
-          grep -q 'LiveIconSupplier.*getIconFromLauncherApps' \
-            source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/SamsungCalendarLiveIconPatch.kt
+          echo "Calendar hook integrated into systemPrivilegesPatch; no separately selectable patch is required."
 
       - name: Compile patcher bundle
         working-directory: source
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: \${{ github.actor }}
         run: ./gradlew clean :patches:buildAndroid --no-daemon
 
       - name: Upload compiled Morphe patch bundle
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-calendar-live-icon-patcher-${{ github.run_number }}
+          name: samsung-calendar-live-icon-patcher-\${{ github.run_number }}
           path: source/patches/build/libs/patches-*.mpp
           if-no-files-found: error
           retention-days: 30
