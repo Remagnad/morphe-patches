@@ -73,7 +73,7 @@ hook = r'''
         // from Samsung Calendar itself; keep the launcher's cache, formatter and timer intact.
         // This is integrated into the required compatibility patch, not a separate optional patch.
         if (oneUi61Build) {
-            val calendarLiveIconCompanion = "Lcom/honeyspace/ui/common/iconview/LiveIconSupplier\\$Companion;"
+            val calendarLiveIconCompanion = "Lcom/honeyspace/ui/common/iconview/LiveIconSupplier\$Companion;"
             val calendarLiveIconSupplier = mutableClassDefByOrNull(calendarLiveIconCompanion)
                 ?: throw PatchException("LiveIconSupplier.Companion not found for Calendar live icon")
             val calendarLiveIconMethod = calendarLiveIconSupplier.methods.firstOrNull {
