@@ -67,7 +67,8 @@ jobs:
           grep -q 'getSamsungClockIcon' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
           grep -q 'calendarPackageQueryName = "com.samsung.android.calendar"' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
           grep -q 'CalendarLiveIcon;->getSamsungCalendarIcon' source/patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt
-          grep -q 'Samsung Calendar live-icon hook reached' source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
+          grep -q 'getLiveIcon", Context.class' source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
+          ! grep -q 'android.util.Log' source/extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java
 
           echo "Calendar integration applied on the clean mexicam-flys-rebirth baseline."
 
