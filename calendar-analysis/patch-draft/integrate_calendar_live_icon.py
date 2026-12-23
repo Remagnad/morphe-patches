@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Integrate the Calendar live-icon bridge into a temporary Morphe source checkout.
 
-This script only edits SOURCE_ROOT. CI checks out main into a disposable directory,
+This script only edits SOURCE_ROOT. CI checks out mexicam-flys-rebirth into a disposable directory,
 overlays these changes, and builds an artifact without committing to main or release branches.
 """
 from pathlib import Path
@@ -16,16 +16,23 @@ investigation = Path(sys.argv[2]).resolve()
 
 helper_source = investigation / "calendar-analysis/patch-draft/CalendarLiveIcon.java"
 helper_target = source / "extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java"
+clock_helper = source / "extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/LiveIcon.java"
 patch_path = source / "patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt"
 
-for path in (helper_source, patch_path):
+for path in (helper_source, clock_helper, patch_path):
     if not path.is_file():
         raise SystemExit(f"required file missing: {path}")
+
+# The clean baseline must preserve the already integrated Samsung Clock live-icon path.
+# This guard prevents another accidental build against main or an incomplete baseline.
+clock_source = clock_helper.read_text(encoding="utf-8")
+patch = patch_path.read_text(encoding="utf-8")
+if "getSamsungClockIcon" not in clock_source or "getSamsungClockIcon" not in patch:
+    raise SystemExit("base checkout is missing the existing Samsung Clock live-icon implementation; expected mexicam-flys-rebirth baseline")
 
 helper_target.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(helper_source, helper_target)
 
-patch = patch_path.read_text(encoding="utf-8")
 if "CalendarLiveIcon->getSamsungCalendarIcon" in patch:
     raise SystemExit("Calendar live-icon hook already present; refusing duplicate injection")
 if "calendarPackageQuery" in patch:
@@ -127,6 +134,7 @@ hook = r'''
 patch = patch.replace(hook_marker, hook + "\n" + hook_marker, 1)
 patch_path.write_text(patch, encoding="utf-8")
 
+print("Verified base preserves the existing Samsung Clock live-icon implementation.")
 print(f"Overlaid helper: {helper_target}")
 print("Added Calendar package visibility to the target One UI Home APK manifest resource patch.")
 print(f"Integrated Calendar hook into: {patch_path}")
