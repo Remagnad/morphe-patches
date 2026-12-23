@@ -66,14 +66,14 @@ jobs:
       - name: Compile patcher bundle
         working-directory: source
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          GITHUB_ACTOR: \${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.actor }}
         run: ./gradlew :patches:buildAndroid clean --no-daemon
 
       - name: Upload compiled Morphe patch bundle
         uses: actions/upload-artifact@v4
         with:
-          name: samsung-calendar-live-icon-patcher-\${{ github.run_number }}
+          name: samsung-calendar-live-icon-patcher-${{ github.run_number }}
           path: source/patches/build/libs/patches-*.mpp
           if-no-files-found: error
           retention-days: 30
