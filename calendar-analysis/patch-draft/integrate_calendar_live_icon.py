@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Overlay the Calendar live-icon bridge into a temporary Morphe source checkout.
+"""Integrate the Calendar live-icon bridge into a temporary Morphe source checkout.
 
-This script only edits the directory passed as SOURCE_ROOT. In CI that is a disposable,
-read-only checkout used to produce an artifact; no protected branch is changed.
+This script only edits SOURCE_ROOT. CI checks out main into a disposable directory,
+overlays these changes, and builds an artifact without committing to main or release branches.
 """
 from pathlib import Path
 import shutil
@@ -16,59 +16,64 @@ investigation = Path(sys.argv[2]).resolve()
 
 helper_source = investigation / "calendar-analysis/patch-draft/CalendarLiveIcon.java"
 helper_target = source / "extensions/samsunglauncher/src/main/java/org/ungoogled/samsunglauncher/CalendarLiveIcon.java"
-manifest_path = source / "extensions/samsunglauncher/src/main/AndroidManifest.xml"
 patch_path = source / "patches/src/main/kotlin/org/ungoogled/patches/samsunglauncher/misc/EnableNonOneUiPatch.kt"
 
-for path in (helper_source, manifest_path, patch_path):
+for path in (helper_source, patch_path):
     if not path.is_file():
         raise SystemExit(f"required file missing: {path}")
 
 helper_target.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(helper_source, helper_target)
 
-# LiveIconLoader.getCalendarResources() calls getApplicationInfo() and
-# getResourcesForApplication() for this exact package. Android 11+ package
-# visibility can make those calls behave like the package is not installed
-# unless the launcher declares the package in <queries>.
-manifest = manifest_path.read_text(encoding="utf-8")
-package_query = '<package android:name="com.samsung.android.calendar" />'
-if package_query not in manifest:
-    if "<manifest/>" in manifest:
-        manifest = manifest.replace(
-            "<manifest/>",
-            '<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n'
-            "    <queries>\n"
-            f"        {package_query}\n"
-            "    </queries>\n"
-            "</manifest>\n",
-            1,
-        )
-    elif "</queries>" in manifest:
-        manifest = manifest.replace("</queries>", f"        {package_query}\n    </queries>", 1)
-    elif "</manifest>" in manifest:
-        manifest = manifest.replace(
-            "</manifest>",
-            f"    <queries>\n        {package_query}\n    </queries>\n</manifest>",
-            1,
-        )
-    else:
-        raise SystemExit("could not add Calendar package visibility query to extension manifest")
-    manifest_path.write_text(manifest, encoding="utf-8")
-
 patch = patch_path.read_text(encoding="utf-8")
-marker = "        val windows = redirectCalls(WINDOW_CALLS)"
-if patch.count(marker) != 1:
-    raise SystemExit("expected exactly one systemPrivilegesPatch insertion point")
 if "CalendarLiveIcon->getSamsungCalendarIcon" in patch:
     raise SystemExit("Calendar live-icon hook already present; refusing duplicate injection")
+if "calendarPackageQuery" in patch:
+    raise SystemExit("Calendar package-visibility query already present; refusing duplicate injection")
+
+# The extension manifest is only part of the .mpe bundle; it is NOT merged into the
+# patched One UI Home APK. Add package visibility through the launcher's actual resourcePatch.
+manifest_marker = '        document("AndroidManifest.xml").use { manifest ->'
+if patch.count(manifest_marker) != 1:
+    raise SystemExit("expected exactly one resourcePatch AndroidManifest.xml document block")
+
+manifest_injection = r'''
+        // Calendar's native LiveIconLoader asks One UI Home's PackageManager for
+        // ApplicationInfo and Resources. Add the package visibility declaration to
+        // the TARGET LAUNCHER APK manifest (the .mpe extension manifest is not merged).
+        val calendarPackageQueryName = "com.samsung.android.calendar"
+        val calendarApplicationNode = manifest.getElementsByTagName("application").item(0)
+            ?: throw PatchException("no <application> in the manifest for Calendar package visibility")
+        val calendarQueriesNodes = manifest.getElementsByTagName("queries")
+        val calendarQueries = if (calendarQueriesNodes.length > 0) {
+            calendarQueriesNodes.item(0) as Element
+        } else {
+            val newQueries = manifest.createElement("queries")
+            manifest.documentElement.insertBefore(newQueries, calendarApplicationNode)
+            newQueries
+        }
+        val calendarPackageNodes = calendarQueries.getElementsByTagName("package")
+        val calendarPackageAlreadyVisible = (0 until calendarPackageNodes.length).any {
+            (calendarPackageNodes.item(it) as Element).getAttribute("android:name") == calendarPackageQueryName
+        }
+        if (!calendarPackageAlreadyVisible) {
+            val calendarPackageQuery = manifest.createElement("package")
+            calendarPackageQuery.setAttribute("android:name", calendarPackageQueryName)
+            calendarQueries.appendChild(calendarPackageQuery)
+        }
+'''
+patch = patch.replace(manifest_marker, manifest_marker + "\n" + manifest_injection, 1)
+
+hook_marker = "        val windows = redirectCalls(WINDOW_CALLS)"
+if patch.count(hook_marker) != 1:
+    raise SystemExit("expected exactly one systemPrivilegesPatch insertion point")
 
 hook = r'''
         // One UI Home 15.1 already schedules Calendar's date-key refresh. Supply the drawable
-        // from Samsung Calendar itself; keep the launcher cache, date formatter and timer intact.
-        // This is part of the existing system-privileges patch so it cannot be missed as a
-        // separately selectable compatibility patch.
+        // from Samsung Calendar itself; keep the launcher's cache, formatter and timer intact.
+        // This is integrated into the required compatibility patch, not a separate optional patch.
         if (oneUi61Build) {
-            val calendarLiveIconCompanion = "Lcom/honeyspace/ui/common/iconview/LiveIconSupplier\$Companion;"
+            val calendarLiveIconCompanion = "Lcom/honeyspace/ui/common/iconview/LiveIconSupplier\\$Companion;"
             val calendarLiveIconSupplier = mutableClassDefByOrNull(calendarLiveIconCompanion)
                 ?: throw PatchException("LiveIconSupplier.Companion not found for Calendar live icon")
             val calendarLiveIconMethod = calendarLiveIconSupplier.methods.firstOrNull {
@@ -119,9 +124,9 @@ hook = r'''
             log.info("Samsung Calendar native live-icon hook installed in systemPrivilegesPatch")
         }
 '''
-patch = patch.replace(marker, hook + "\n" + marker, 1)
+patch = patch.replace(hook_marker, hook + "\n" + hook_marker, 1)
 patch_path.write_text(patch, encoding="utf-8")
 
 print(f"Overlaid helper: {helper_target}")
-print(f"Added package visibility query: {package_query}")
+print("Added Calendar package visibility to the target One UI Home APK manifest resource patch.")
 print(f"Integrated Calendar hook into: {patch_path}")
