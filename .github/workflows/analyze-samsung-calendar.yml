@@ -1,0 +1,73 @@
+name: Analyze Samsung Calendar APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - investigate/oneui
+    paths:
+      - "calendar-analysis/**"
+      - ".github/workflows/analyze-samsung-calendar.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Decode Samsung Calendar live-icon implementation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout investigation branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Download pinned Samsung Calendar APK
+        shell: bash
+        env:
+          CALENDAR_APK_URL: https://github.com/Remagnad/morphe-patches/releases/download/Calendar/com.samsung.android.calendar_12.5.06.5-1250605000_minAPI33.arm64-v8a.armeabi-v7a.nodpi._apkmirror.com.apk
+          CALENDAR_APK_SHA256: c910586aa81b63ca1605ec06d1264fc1b4f9d37d1a90b4924e72b4fd38267707
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/calendar-tools" "$RUNNER_TEMP/calendar-analysis" "$RUNNER_TEMP/calendar-work"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "$CALENDAR_APK_URL" \
+            --output "$RUNNER_TEMP/samsung-calendar.apk"
+          echo "$CALENDAR_APK_SHA256  $RUNNER_TEMP/samsung-calendar.apk" | sha256sum --check
+
+      - name: Download APKTool and JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar \
+            --output "$RUNNER_TEMP/calendar-tools/apktool.jar"
+          curl --fail --location --retry 3 \
+            https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip \
+            --output "$RUNNER_TEMP/calendar-tools/jadx.zip"
+          unzip -q "$RUNNER_TEMP/calendar-tools/jadx.zip" -d "$RUNNER_TEMP/calendar-tools/jadx"
+          chmod +x "$RUNNER_TEMP/calendar-tools/jadx/bin/jadx"
+
+      - name: Decode resources, manifest, smali and DEX
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKTOOL_JAR="$RUNNER_TEMP/calendar-tools/apktool.jar" \
+          JADX_BIN="$RUNNER_TEMP/calendar-tools/jadx/bin/jadx" \
+            bash calendar-analysis/analyze.sh \
+              "$RUNNER_TEMP/samsung-calendar.apk" \
+              "$RUNNER_TEMP/calendar-analysis" \
+              "$RUNNER_TEMP/calendar-work"
+
+      - name: Upload focused analysis artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: samsung-calendar-analysis-\${{ github.run_number }}
+          path: \${{ runner.temp }}/calendar-analysis/
+          if-no-files-found: error
+          retention-days: 30
