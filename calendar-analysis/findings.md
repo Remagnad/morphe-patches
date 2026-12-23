@@ -101,3 +101,26 @@ APKTool decoded the manifest, resources and smali successfully. JADX exited with
 - [ ] Verify midnight refresh, themed icons, badges, and fallback behavior.
 
 The patch is a source-level draft; it has not yet been built into a patched APK or device-tested.
+
+
+## Why the first device test could remain static
+
+Inspection of `LiveIconLoader.getLiveIcon(Context)` confirms that the method obtains Calendar resources by calling `context.getPackageManager().getApplicationInfo("com.samsung.android.calendar", 8192)`, then `getResourcesForApplication(...)`. If Android's package-visibility filter hides Calendar from One UI Home, the loader catches `NameNotFoundException` and returns `null`. The original extension manifest did not declare a package-specific `<queries>` entry for Calendar. The first helper would then fall through to the platform icon without crashing, exactly matching a static icon.
+
+This is a strong, code-supported failure hypothesis, not yet a confirmed device log. The revised build adds the explicit Calendar package query.
+
+A second reliability issue was patch selection: the initial implementation shipped as a standalone patch. The revised workflow inserts the Calendar hook into the existing `systemPrivilegesPatch`, so it runs whenever the normal One UI Home compatibility patch is applied.
+
+## Revised validation
+
+- [x] Confirmed the Calendar loader uses PackageManager to query its own package resources.
+- [x] Identified the missing explicit Calendar package query in the previous extension manifest.
+- [x] Added a build-time integration script that changes only the temporary CI checkout.
+- [x] Moved the hook into the existing launcher compatibility patch.
+- [x] Added runtime diagnostics under the `OneUiLiveIcon` log tag.
+- [ ] Compile revised integration.
+- [ ] Confirm runtime log shows the hook was reached.
+- [ ] Confirm loader returns a Drawable showing the current day.
+- [ ] Confirm date refresh, theme handling, badges, and static fallback.
+
+The revised build must not be treated as verified until the device test passes.
